@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>时空穿越神器 4.0 · CHRONO TERMINAL</title>
+<title>时空穿越神器 5.0 · CHRONO TERMINAL</title>
 <style>
     /* 默认：荧绿矩阵 */
     :root{
@@ -13,9 +13,9 @@
         --scan:rgba(0,255,65,.025); --glow-soft:rgba(0,255,65,.07); --glow:0 0 10px rgba(0,255,65,.9);
         --shadow:0 0 20px rgba(0,255,65,.2); --panel-shadow:0 20px 60px rgba(0,0,0,.5);
         --focus:0 0 0 2px rgba(0,255,65,.12); --glow-btn:0 0 18px rgba(0,255,65,.3);
-        --abort-line:#6e3a3a; --abort-bg:rgba(255,123,114,.08);
+        --abort-line:#6e3a3a; --abort-bg:rgba(255,123,114,.08); --sheet:#4d7a5a; --stage:#325c42; --sheet-line:#9ed9ae; --sheet-ink:#ffffff; --sheet-sub:#f2fbf4; --sheet-shadow:0 1px 0 rgba(0,0,0,.45);
     }
-    /* 赛博蓝 */
+    /* 赛博深蓝 */
     [data-theme="cyber"]{
         --bg:#050b1a; --panel:#0c1730; --line:#1e3a5f; --text:#cfe3ff;
         --accent:#38bdf8; --red:#ff8a8a; --dim:#7f9dc4; --muted:#3f5a7d; --warn:#fbbf24;
@@ -23,7 +23,7 @@
         --scan:rgba(56,189,248,.03); --glow-soft:rgba(56,189,248,.1); --glow:0 0 10px rgba(56,189,248,.9);
         --shadow:0 0 22px rgba(56,189,248,.25); --panel-shadow:0 20px 60px rgba(0,0,0,.6);
         --focus:0 0 0 2px rgba(56,189,248,.16); --glow-btn:0 0 18px rgba(56,189,248,.35);
-        --abort-line:#5a3a52; --abort-bg:rgba(255,138,138,.08);
+        --abort-line:#5a3a52; --abort-bg:rgba(255,138,138,.08); --sheet:#3b62a0; --stage:#1e4278; --sheet-line:#8cb4e8; --sheet-ink:#ffffff; --sheet-sub:#eef6ff; --sheet-shadow:0 1px 0 rgba(0,0,12,.5);
     }
     /* 琥珀终端 */
     [data-theme="amber"]{
@@ -33,7 +33,7 @@
         --scan:rgba(255,176,0,.03); --glow-soft:rgba(255,176,0,.09); --glow:0 0 10px rgba(255,176,0,.85);
         --shadow:0 0 22px rgba(255,176,0,.22); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
         --focus:0 0 0 2px rgba(255,176,0,.15); --glow-btn:0 0 18px rgba(255,176,0,.32);
-        --abort-line:#6b3a24; --abort-bg:rgba(255,123,107,.08);
+        --abort-line:#6b3a24; --abort-bg:rgba(255,123,107,.08); --sheet:#8a6f38; --stage:#5a4522; --sheet-line:#d8bd78; --sheet-ink:#ffffff; --sheet-sub:#fffdf5; --sheet-shadow:0 1px 0 rgba(0,0,0,.45);
     }
     /* 霓虹紫粉 */
     [data-theme="neon"]{
@@ -43,7 +43,7 @@
         --scan:rgba(255,92,244,.03); --glow-soft:rgba(255,92,244,.09); --glow:0 0 10px rgba(255,92,244,.85);
         --shadow:0 0 22px rgba(255,92,244,.25); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
         --focus:0 0 0 2px rgba(255,92,244,.16); --glow-btn:0 0 18px rgba(255,92,244,.35);
-        --abort-line:#6b2f52; --abort-bg:rgba(255,122,156,.08);
+        --abort-line:#6b2f52; --abort-bg:rgba(255,122,156,.08); --sheet:#7d56a4; --stage:#4a2c68; --sheet-line:#d0a2e8; --sheet-ink:#ffffff; --sheet-sub:#f8efff; --sheet-shadow:0 1px 0 rgba(0,0,0,.45);
     }
     /* 极简纸白（浅色·纯黑字） */
     [data-theme="ice"]{
@@ -53,7 +53,7 @@
         --scan:rgba(0,0,0,.012); --glow-soft:rgba(0,0,0,.04); --glow:0 0 10px rgba(0,0,0,.18);
         --shadow:0 0 22px rgba(0,0,0,.1); --panel-shadow:0 20px 60px rgba(30,50,80,.12);
         --focus:0 0 0 2px rgba(0,0,0,.1); --glow-btn:0 0 18px rgba(0,0,0,.18);
-        --abort-line:#e0b4b0; --abort-bg:rgba(208,69,59,.06);
+        --abort-line:#e0b4b0; --abort-bg:rgba(208,69,59,.06); --sheet:#ffffff; --stage:#868a91; --sheet-line:#9fb0c8; --sheet-ink:#111111; --sheet-sub:#333333; --sheet-shadow:none;
     }
     /* 深红警报 */
     [data-theme="blood"]{
@@ -63,7 +63,7 @@
         --scan:rgba(255,77,77,.03); --glow-soft:rgba(255,77,77,.09); --glow:0 0 10px rgba(255,77,77,.85);
         --shadow:0 0 22px rgba(255,77,77,.22); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
         --focus:0 0 0 2px rgba(255,77,77,.15); --glow-btn:0 0 18px rgba(255,77,77,.32);
-        --abort-line:#7a3030; --abort-bg:rgba(255,154,138,.08);
+        --abort-line:#7a3030; --abort-bg:rgba(255,154,138,.08); --sheet:#9c4a58; --stage:#632c38; --sheet-line:#e09a9f; --sheet-ink:#ffffff; --sheet-sub:#fff2f3; --sheet-shadow:0 1px 0 rgba(0,0,0,.45);
     }
     *{box-sizing:border-box}
     body{
@@ -98,13 +98,19 @@
     .dot{
         display:inline-block; width:7px; height:7px; border-radius:50%;
         background:var(--accent); box-shadow:var(--glow);
-        margin-right:6px; animation:blink 1.6s infinite;
+        margin-right:6px; /* 5.0：改由摩斯时间轴硬切 opacity，不再用均匀 blink */
     }
     @keyframes blink{50%{opacity:.35}}
     h1{
         color:var(--accent); text-align:center; text-shadow:var(--glow);
         font-size:22px; letter-spacing:2px; margin:0 0 22px;
+        user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:default;
     }
+    /* 5.0 品牌名：中文主名 + 一行英文小字 */
+    #brandTitle{margin-bottom:7px}
+    .brand-en{text-align:center;color:var(--dim);font-size:9px;letter-spacing:4px;
+        line-height:1.4;margin:0 0 4px;opacity:.75;white-space:nowrap;
+        user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
     .input-group{margin:18px 0}
     label{display:block;margin-bottom:8px;font-size:13px}
     label .idx{color:var(--accent);opacity:.8;margin-right:8px}
@@ -118,7 +124,9 @@
         font-size:12px;cursor:pointer;transition:.25s;
     }
     .mode-tab.active{color:var(--accent);border-color:var(--accent);box-shadow:var(--focus)}
-    .mode-hint{font-size:11px;color:var(--dim);margin-top:8px}
+    /* 5.0：时区小字跟在选中的「日期」标签旁，输入框左上角 */
+    .mode-hint{font-size:10px;color:var(--dim);letter-spacing:.3px;align-self:center;white-space:nowrap}
+    .mode-hint[hidden]{display:none}
     /* 自绘选择层：替代系统原生的日历 / 单选弹窗，完全跟随主题变量 */
     .fake-select{
         width:100%; padding:11px 28px 11px 12px; background:var(--bg);
@@ -310,21 +318,27 @@
         background:var(--bg);
     }
     #finaleMask.open{display:flex}
-    /* 像素烟花：低分辨率画布放大到整页，每格就是一个实色方块，不做抗锯齿 */
-    #fnFireworks,#fnPetals,#fnStars,#fnRain{
+    /* 特效画布层：终章与第二页共用，随当前宿主搬家，始终压在内容下层 */
+    #fxLayer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+    #fxLayer.on{display:block}
+    /* 信纸页：特效优先级在纸卡之上（.p-content 是 z:1），画布不吃点击，输入框照常可写 */
+    #slowPage.paper #fxLayer{z-index:2}
+    /* 像素画：低分辨率画布放大到整页，每格就是一个实色方块，不做抗锯齿 */
+    #fnFireworks,#fnPetals,#fnStars,#fnRain,#fnBubbles{
         position:absolute; inset:0; width:100%; height:100%;
         pointer-events:none; z-index:0;
         image-rendering:pixelated; image-rendering:crisp-edges;
     }
-    #fnPetals[hidden],#fnStars[hidden],#fnRain[hidden]{display:none}
-    /* 卡片是半透明观察窗；去掉柔焦模糊，改硬边像素投影，跟方块烟花同调 */
+    #fnPetals[hidden],#fnStars[hidden],#fnRain[hidden],#fnBubbles[hidden]{display:none}
+    /* 卡片是透明观察窗；去掉柔焦模糊，改硬边像素投影，跟方块烟花同调 */
     #finaleCard{
         position:relative; z-index:1;
         width:100%; max-width:360px; max-height:calc(100dvh - 76px);
         overflow-y:auto; overscroll-behavior:contain;
         border:1px solid var(--accent); border-radius:4px;
+        /* 观察窗玻璃改为全透：不再把下层特效压暗成灰，五种特效两页同色 */
         background:var(--panel);
-        background:color-mix(in srgb, var(--panel) 58%, transparent);
+        background:transparent;
         box-shadow:var(--shadow),var(--panel-shadow),0 0 0 1px var(--bg),6px 6px 0 var(--glow-soft);
         padding:20px 18px 18px; animation:achIn .4s ease-out;
         transition:background-color .35s,border-color .35s;
@@ -360,28 +374,29 @@
     .fn-foot .replay{background:var(--btn);border:none;color:#fff;font-weight:bold}
     .fn-foot .replay:hover{background:var(--btn-hover);box-shadow:var(--glow-btn)}
     /* 右上角效果控制：下拉多选（可叠加）+ 紧贴的总开关 */
-    #fnFxBar{
+    #fnFxBar,#spFxBar{
         position:absolute; top:12px; right:12px; z-index:10;
         display:flex; gap:4px; align-items:flex-start;
         padding:3px; border-radius:6px; background:var(--bg);
         isolation:isolate;
     }
-    #fnFxSel,#fnFwToggle,#fnSfxBtn{
-        padding:6px 9px; background:var(--panel); border:1px solid var(--line);
+    #fnFxSel,#fnFwToggle,#fnSfxBtn,#spFxSel,#spFwToggle,#spSfxBtn{
+        height:26px; padding:0 9px; background:var(--panel); border:1px solid var(--line);
         border-radius:4px; color:var(--accent); font-family:inherit;
         font-size:10px; letter-spacing:1px; cursor:pointer; transition:.2s;
-        white-space:nowrap;
+        white-space:nowrap; display:inline-flex; align-items:center; justify-content:center;
+        line-height:normal; text-align:center;
     }
-    #fnFxSel:hover,#fnFwToggle:hover,#fnSfxBtn:hover{border-color:var(--accent);box-shadow:var(--focus)}
-    #fnFxSel{background:var(--panel);border-color:var(--accent)}
-    #fnFwToggle.off,#fnSfxBtn.off{color:var(--muted);border-color:var(--line)}
-    #fnFwToggle.off:hover,#fnSfxBtn.off:hover{color:var(--dim);box-shadow:none}
-    #fnFxPop{
+    #fnFxSel:hover,#fnFwToggle:hover,#fnSfxBtn:hover,#spFxSel:hover,#spFwToggle:hover,#spSfxBtn:hover{border-color:var(--accent);box-shadow:var(--focus)}
+    #fnFxSel,#spFxSel{background:var(--panel);border-color:var(--accent)}
+    #fnFwToggle.off,#fnSfxBtn.off,#spFwToggle.off,#spSfxBtn.off{color:var(--muted);border-color:var(--line)}
+    #fnFwToggle.off:hover,#fnSfxBtn.off:hover,#spFwToggle.off:hover,#spSfxBtn.off:hover{color:var(--dim);box-shadow:none}
+    #fnFxPop,#spFxPop{
         position:absolute; top:38px; right:0; width:172px; z-index:11;
         background:var(--panel); border:1px solid var(--accent); border-radius:4px;
         box-shadow:var(--shadow),var(--panel-shadow); padding:8px;
     }
-    #fnFxPop[hidden]{display:none}
+    #fnFxPop[hidden],#spFxPop[hidden]{display:none}
     .fx-pop-title{
         font-size:9px; letter-spacing:1px; color:var(--dim);
         padding:2px 4px 7px; border-bottom:1px dashed var(--line); margin-bottom:5px;
@@ -416,6 +431,10 @@
     input:focus,select:focus{border-color:var(--accent);box-shadow:var(--focus)}
     input::placeholder{color:var(--muted)}
     #startCmd::placeholder{color:var(--dim);opacity:.85;letter-spacing:1px}
+    /* 5.0：上下内距对称，空态光标与框中心重合；padding 总和恒为 22px，框高不跳 */
+    #amount,#startCmd{padding-top:11px;padding-bottom:11px}
+    /* 中文占位符墨迹字形偏上，只微调占位符本身，不动行盒 → 光标仍严格居中 */
+    #amount::placeholder,#startCmd::placeholder{transform:translateY(2px)}
     /* 右上角音效 + 成就 + 主题按钮 + 浮层 */
     .bar-btns{display:flex;align-items:center;gap:6px}
     #themeBtn,#achBtn,#sfxBtn{
@@ -539,7 +558,7 @@
     .progress[data-pg="a"] .cell.cur{background:var(--text);opacity:1;box-shadow:var(--glow);animation:pgBlink .7s steps(1) infinite}
     @keyframes pgBlink{50%{opacity:.25}}
 
-    /* B 赛博蓝 · 水平扫描轨：水平细纹 + 双层拖影 + 周期横扫，与竖刻度彻底分开 */
+    /* B 赛博深蓝 · 水平扫描轨：水平细纹 + 双层拖影 + 周期横扫，与竖刻度彻底分开 */
     .progress[data-pg="b"]{height:10px;border-radius:2px}
     .progress[data-pg="b"] .scan{position:absolute;inset:0;
         background:repeating-linear-gradient(0deg,transparent 0 2px,var(--line) 2px 3px);opacity:.9}
@@ -612,7 +631,34 @@
     .hist li{padding:3px 0;display:flex;justify-content:space-between;gap:10px}
     .hist li span:last-child{color:var(--accent);opacity:.85;white-space:nowrap}
     /* 成就弹窗 */
-    #achMask{
+        /* 时序代签发票：不是成就卡、不是撕票票根，方角细线票据、无 ◈ 徽记 */
+    /* 时序代签发票：方角细线票据，表头 + 两行明细 + 一句正文 + 合计，档位轻、不压暗遮罩 */
+    #alignMask{position:fixed;inset:0;z-index:34;display:none;
+        align-items:center;justify-content:center;padding:20px;background:transparent}
+    #alignMask.open{display:flex}
+    #alignBar{width:100%;max-width:320px;box-sizing:border-box;
+        background:var(--panel);border:1px solid var(--line);
+        border-top:2px solid var(--accent);border-radius:0;
+        padding:14px 16px 12px;text-align:left;
+        box-shadow:var(--panel-shadow);animation:alIn .35s ease-out}
+    @keyframes alIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .al-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+        font-size:9px;letter-spacing:1.1px;color:var(--accent);white-space:nowrap}
+    .al-no{font-size:9px;letter-spacing:.8px;color:var(--dim)}
+    .al-rule{border-top:1px dashed var(--line);margin:10px 0}
+    .al-row{display:flex;justify-content:space-between;gap:10px;
+        font-size:10px;line-height:1.9;letter-spacing:.3px;color:var(--dim)}
+    .al-row b{color:var(--text);font-weight:normal;white-space:nowrap}
+    .al-line{font-size:12px;line-height:1.9;color:var(--text)}
+    .al-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+        margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+    .al-total{font-size:9px;letter-spacing:.4px;color:var(--dim)}
+    #alAck{margin:0;padding:7px 14px;background:transparent;border:1px solid var(--line);
+        border-radius:3px;color:var(--dim);font-family:inherit;font-size:10px;letter-spacing:.5px;
+        cursor:pointer;transition:.2s;white-space:nowrap}
+    #alAck:hover{color:var(--accent);border-color:var(--accent)}
+
+#achMask{
         position:fixed; inset:0; z-index:30; display:none;
         align-items:center; justify-content:center; padding:20px;
         background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
@@ -628,9 +674,10 @@
     }
     @keyframes achIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
     #achCard .badge{
-        font-size:34px; line-height:1; color:var(--accent); text-shadow:var(--glow);
-        margin-bottom:10px; animation:blink 1.6s infinite;
+        font-size:34px; line-height:1; color:var(--muted); text-shadow:none;
+        margin-bottom:10px; /* 5.0：平时灰色，点亮时硬切到主题色，同 SYS 圆点 */
     }
+    #achCard .badge.morse-lit{color:var(--accent);text-shadow:var(--glow)}
     #achCard .tag{font-size:10px;letter-spacing:2px;color:var(--accent)}
     #achCard h2{
         font-size:18px; letter-spacing:2px; color:var(--accent);
@@ -664,15 +711,39 @@
     #achCard .desc .ach-locked:hover{background:none;border-color:transparent;color:var(--muted);box-shadow:none}
     #achCard .desc .ach-locked .dia{flex:0 0 auto;width:12px;text-align:left;color:var(--muted)}
     #achCard .desc .ach-locked .nm{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    /* 5.0：档案两区改成标签切换，一次只显示一区 */
+    #achCard .ach-tabs{display:flex; gap:4px; margin-bottom:10px}
+    #achCard .ach-tabs[hidden]{display:none}
+    #achCard .ach-tab{
+        flex:1; width:100%; padding:7px 4px; background:transparent;
+        border:1px solid var(--line); border-radius:4px; color:var(--dim);
+        font-family:inherit; font-size:10px; font-weight:normal; letter-spacing:.5px;
+        cursor:pointer; transition:.2s;
+    }
+    #achCard .ach-tab span{opacity:.7}
+    #achCard .ach-tab:hover,#achCard .ach-tab[aria-pressed="true"]{
+        border-color:var(--accent); color:var(--accent);
+        background:var(--glow-soft); box-shadow:var(--focus);
+    }
     #achCard .desc .ach-section{
         display:flex; align-items:center; justify-content:space-between;
         font-size:10px; letter-spacing:1.5px; color:var(--accent);
         padding:9px 6px 4px; margin:6px 0 2px; border-top:1px dashed var(--line);
-        position:sticky; top:0; z-index:1; background:var(--panel);
     }
+    /* 5.0：分区标签随内容正常滚动；吸顶会卡在列表中间，下方条目滚过时与它交叠 */
     #achCard .desc .ach-section:first-child{border-top:0;margin-top:0;padding-top:2px}
     #achCard .desc .ach-section .cnt{font-size:10px;letter-spacing:1px;color:var(--dim)}
     #achCard .desc .ach-empty{font-size:10px;letter-spacing:1px;color:var(--muted);padding:8px 6px;text-align:left}
+    /* 5.0：滑到未解锁区最底端才露出来的一行提示 */
+    /* 两条虚线之间是一个完整视觉区域：去掉 desc 的下内边距，让下虚线正好贴住提示块底 */
+    #achCard .desc.with-tip{padding-bottom:0}
+    #achCard .desc .ach-tip{
+        font-size:10px; letter-spacing:.5px; color:var(--muted);
+        /* 双向居中：按真机截图里 35:27 的上下留白微调过，字比几何中心略上 1.5px；
+           padding 总和不变，块高与两条虚线位置都不动 */
+        padding:7.5px 6px 4.5px; margin-top:6px; border-top:1px dashed var(--line);
+        text-align:center; text-indent:.5px;
+    }
     #achCard .ach-back{
         display:block; width:100%; margin:0 0 10px; padding:6px;
         background:transparent; border:1px dashed var(--line); border-radius:4px;
@@ -708,6 +779,14 @@
     #hintCard .hint-body{font-size:12px;line-height:1.9;color:var(--text);text-align:left;margin-top:6px}
     #hintCard .hint-meta{font-size:10px;letter-spacing:1px;color:var(--dim);text-align:left;margin-top:10px}
     #hintCard .hint-meta[hidden]{display:none}
+    /* 只剩「恰逢其时」时，提示卡下方浮出的代签入口；细边框弱一级，不与 ACK 抢主按钮 */
+    #hintCard button.hint-align{
+        margin-top:12px; background:transparent; border:1px solid var(--accent);
+        color:var(--accent); font-weight:normal; font-size:11px; letter-spacing:.5px;
+        box-shadow:var(--focus);
+    }
+    #hintCard button.hint-align[hidden]{display:none}
+    #hintCard button.hint-align:hover{background:var(--glow-soft)}
     #hintCard button{
         width:100%; padding:9px; margin-top:14px; background:var(--btn); color:#fff;
         border:none; border-radius:4px; cursor:pointer; font-weight:bold;
@@ -749,13 +828,22 @@
     #eggTicket .egg-rule{border-top:1px dashed var(--line);margin:13px 94px 10px 0}
     #eggTicket .egg-body{font-size:12px;line-height:1.9;color:var(--text)}
     #eggTicket .egg-meta{font-size:9px;letter-spacing:.6px;line-height:1.8;color:var(--dim);margin-top:10px}
-    #eggTicket #eggAck{
-        display:inline-block; margin:14px 0 0; padding:7px 16px;
-        background:transparent; border:1px solid var(--line); color:var(--dim);
-        font-family:inherit; font-size:10px; letter-spacing:1px;
-        font-weight:normal; cursor:pointer; transition:.25s;
+    /* 票根双按钮：确认 + 时光胶囊，等大、同款细边框、文字上下左右居中 */
+    #eggTicket .egg-acts{display:flex;gap:8px;margin:14px 0 2px}  /* 3px 还原原 inline-block 行盒的基线空隙 */
+    #eggTicket .egg-acts button{
+        flex:1 1 0; min-width:0; height:30px; box-sizing:border-box;
+        display:flex; align-items:center; justify-content:center;
+        padding:0 4px; background:transparent; border:1px solid var(--line); color:var(--dim);
+        font-family:inherit; font-size:8px; letter-spacing:-.4px; line-height:1;
+        font-weight:normal; text-align:center; cursor:pointer; transition:.25s;
     }
-    #eggTicket #eggAck:hover{color:var(--accent);border-color:var(--accent)}
+    #eggTicket #eggCapsule{color:var(--accent);border-color:var(--accent);box-shadow:var(--focus)}
+    #eggTicket .egg-acts button[hidden]{display:none}
+    /* 中文字形墨迹在行盒里天然偏上约 2px，按用户截图像素量得 1.8px，统一补偿 */
+    #eggTicket .egg-acts .btn-lbl{display:block;line-height:1;white-space:nowrap;transform:translateY(1px)}
+    /* 胶囊英文回到同一行；两枚按钮统一收到 8px / -.4px，字号一致且都不折行 */
+    #eggTicket .egg-acts .btn-lbl{white-space:nowrap}
+    #eggTicket .egg-acts button:hover{color:var(--accent);border-color:var(--accent)}
     /* 副券：竖排票号 + 条码 + 撕票线齿孔列（紧接两端浅弧）
        竖虚线恢复，但与齿孔列同起同止（上下各让 6px），弧口到首孔之间不露线头 */
     .egg-stub{
@@ -800,6 +888,510 @@
     @keyframes eggStamp{from{transform:rotate(-12deg) scale(1.25);opacity:0}}
     @media(max-width:420px){.terminal{padding:1.2rem}h1{font-size:19px}.selwrap{flex-basis:104px}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    /* ---------- 5.0 慢递彩蛋：信封 / 胶片共用舞台 ---------- */
+    #slowMask{position:fixed;inset:0;z-index:37;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+    #slowMask.open{display:flex}
+    #slowVeil{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+    #slowBox{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:center}
+    #slowMask.no-anim *{animation:none!important;transition:none!important}
+    @keyframes envIn{from{transform:rotate(-1deg) translateY(20px);opacity:0}to{transform:rotate(-1deg);opacity:1}}
+    /* ---------- 慢递信封 ---------- */
+    .env{position:relative;width:min(86vw,360px);background:var(--panel);
+        border:1px solid var(--line);
+        box-shadow:var(--panel-shadow),inset 0 0 0 1px var(--glow-soft);
+        transform:rotate(-1deg);animation:envIn .32s ease-out;overflow:hidden}
+    /* 上翻盖：真 V 形盖，从左右上角斜向中央下方，折痕由 drop-shadow 勾出 */
+    .env-flap{position:relative;height:96px;background:var(--glow-soft);
+        clip-path:polygon(0 0,100% 0,100% 26px,50% 96px,0 26px);
+        filter:drop-shadow(0 1px 0 var(--line));
+        display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9px}
+    .env-flap .f-in{display:flex;align-items:center;gap:12px}
+    .env-flap .f-tag{font-size:9px;letter-spacing:2px;color:var(--dim)}
+    .env-flap .f-no{font-size:9px;letter-spacing:1px;color:var(--muted)}
+    /* [ EGG SIGNAL ] · LOCAL POST 紧跟慢递那行；收一档字号避让 V 盖斜边 */
+    .env-flap .f-sub{font-size:8px;letter-spacing:1px;color:var(--muted);
+        margin-top:5px;line-height:1.3;white-space:nowrap}
+    /* 主体：底部两片折角在中央汇成 V，是信封下折片 */
+    .env-body{position:relative;height:164px;padding:10px 14px 12px;overflow:visible;
+        display:flex;align-items:flex-start;gap:10px}
+    .env-body::before,.env-body::after{content:'';position:absolute;bottom:0;width:50%;height:34px;
+        background:var(--glow-soft);opacity:.6;pointer-events:none;z-index:0}
+    .env-body::before{left:0;clip-path:polygon(0 100%,100% 100%,0 0)}
+    .env-body::after{right:0;clip-path:polygon(0 100%,100% 100%,100% 0)}
+    .e-inner{position:relative;z-index:2;flex:1 1 auto;min-width:0;
+        transform:translateY(-18px)}
+    /* 右列：邮票在上、按钮在下，随信纸一起收窄 */
+    .env-side{position:relative;z-index:3;flex:0 0 92px;width:92px;
+        transform:translateY(-24px);   /* 邮票与按钮整体上移一点，不动布局盒 */
+        display:flex;flex-direction:column;align-items:center;gap:6px}
+    .e-tag{font-size:9px;letter-spacing:2px;color:var(--dim)}
+    .e-word{font-size:22px;letter-spacing:7px;color:var(--accent);text-shadow:var(--glow);margin:6px 0 9px}
+    .e-ink{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+    .e-ink .ltr{display:flex;align-items:center;gap:3px}
+    .e-ink i{display:block;height:10px;background:var(--accent);box-shadow:var(--glow);border-radius:1px}
+    .e-ink i.d{width:9px} .e-ink i.h{width:27px}
+    .e-ink .lg{width:7px;flex:0 0 7px}
+    .e-rule{border-top:1px dashed var(--line);margin:0 0 7px}
+    .e-copy{font-size:12px;line-height:1.65;color:var(--text)}
+    .e-meta{font-size:10px;color:var(--muted);margin-top:6px}
+    .e-to{font-size:10px;letter-spacing:1px;color:var(--dim);margin-top:8px}
+    .e-to b{color:var(--dim);font-weight:normal}  /* 收件人不高亮，与票根正文语汇一致 */
+
+    /* 右上角邮票空缺：纸面留白、齿孔感虚线框、不裁纸面 */
+    .stamp-slot{position:relative;width:72px;height:86px;z-index:3;flex:0 0 auto;
+        border:2px dashed var(--dim);background:var(--panel);
+        display:flex;align-items:center;justify-content:center;text-align:center;
+        color:var(--muted);font-size:9px;letter-spacing:1px;line-height:1.7}
+    .stamp-slot .ph{opacity:.85}
+    /* 贴上的邮票：与空缺同父级同原点同尺寸 */
+    .stamp{position:absolute;top:0;left:10px;width:72px;height:86px;z-index:4;
+        background:var(--panel);border:2px dashed var(--accent);
+        box-shadow:0 0 0 1px var(--bg),var(--glow-soft);
+        display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:3px;
+        animation:stampIn .65s ease-out}
+    .stamp::before{content:'';position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+    @keyframes stampIn{from{transform:scale(1.3) rotate(-9deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+    .stamp .sym{font-size:34px;line-height:1;color:var(--accent);text-shadow:var(--glow)}
+    [data-theme="matrix"] .stamp .sym::after{content:'✯'}
+    [data-theme="cyber"]  .stamp .sym::after{content:'✩'}
+    [data-theme="amber"]  .stamp .sym::after{content:'✫'}
+    [data-theme="neon"]   .stamp .sym::after{content:'✬'}
+    [data-theme="ice"]    .stamp .sym::after{content:'✭'}
+    [data-theme="blood"]  .stamp .sym::after{content:'✮'}
+    .stamp .post{font-size:8px;letter-spacing:.6px;color:var(--dim)}
+    .stamp .val{font-size:8px;letter-spacing:1px;color:var(--accent)}
+
+    .e-acts{position:relative;z-index:4;width:100%;display:flex;flex-direction:column;gap:5px;
+        margin-top:0;padding-top:6px;border-top:1px solid var(--line)}
+    .affix,.e-ack{width:100%;height:30px;display:flex;align-items:center;justify-content:center;
+        border-radius:3px;padding:0 2px;font-size:7.5px;letter-spacing:-.3px;line-height:1.35;
+        background:var(--glow-soft)}
+    .affix{border:1px solid var(--accent);color:var(--accent)}
+    .affix:hover{box-shadow:var(--focus)}
+    .affix[disabled]{opacity:.5;cursor:default;box-shadow:none}
+    .e-ack{border:1px solid var(--line);color:var(--dim);cursor:pointer}
+    .e-ack:hover{color:var(--accent);border-color:var(--accent)}
+    /* 中文字形墨迹在行盒里天然偏上约 2px，像素实测后统一下移 1px 补偿 */
+    .btn-lbl{display:block;line-height:1;white-space:nowrap;transform:translateY(1px)}
+
+    /* ---------- PRESENT · 斜置长条电影胶片 ---------- */
+    .film{position:relative;width:min(120vw,520px);flex:0 0 auto;background:var(--panel);
+        border:1px solid var(--line);box-shadow:var(--panel-shadow),inset 0 0 0 1px var(--glow-soft);
+        transform:rotate(-5deg);animation:filmIn .32s ease-out;overflow:hidden}
+    @keyframes filmIn{from{transform:rotate(-5deg) translateY(24px);opacity:0}
+        to{transform:rotate(-5deg);opacity:1}}
+    .film-edge{height:28px;display:flex;align-items:center;justify-content:center;
+        background:var(--glow-soft);position:relative;overflow:hidden}
+    .film-edge.top{border-bottom:1px dashed var(--line)}
+    .film-edge.bottom{border-top:1px dashed var(--line);height:22px}
+    /* 摩斯方块沿上边缘铺开，按字母分组；胶片变长后同步放大 */
+    .f-ink{display:flex;align-items:center;gap:4px}
+    .f-ink .ltr{display:flex;align-items:center;gap:4px}
+    .f-ink i{display:block;height:10px;background:var(--accent);box-shadow:var(--glow);border-radius:1px}
+    .f-ink i.d{width:10px} .f-ink i.h{width:27px}
+    .f-ink .lg{width:10px;flex:0 0 10px}
+    /* 下沿满幅方齿孔 */
+    .film-edge.bottom::after{content:'';position:absolute;inset:7px 0;
+        background:repeating-linear-gradient(90deg,transparent 0 13px,var(--muted) 13px 21px,transparent 21px 28px);
+        opacity:.55;pointer-events:none}
+    /* 中间：等距小方块画格，空的，只有现有主题色的细边与内衬 */
+    .film-main{display:flex;align-items:center;justify-content:center;gap:11px;position:relative;
+        padding:10px 0 12px}  /* 画格序列连续，两端被画面裁掉但依然存在 */
+    .film-main .cell{flex:0 0 auto;width:104px;height:104px;position:relative;
+        border:1px solid var(--line);background:var(--glow-soft);
+        box-shadow:inset 0 0 0 1px var(--glow-soft)}
+    /* 画格内容：连续三帧叙事，语汇参考信封，全部沿用现有主题色 */
+    .cell .c-in{position:absolute;inset:6px 6px 18px;display:flex;flex-direction:column;
+        gap:4px;font-size:9px;line-height:1.45;color:var(--dim);overflow:hidden}
+    .c-tag{font-size:6.8px;letter-spacing:.5px;color:var(--muted);line-height:1.55}
+    .c-word{font-size:21px;font-weight:700;letter-spacing:0;color:var(--accent);text-shadow:var(--glow);
+        white-space:nowrap;margin:0;line-height:1.25}
+    .c-in.c-word-frame{inset:6px 5px 18px;gap:3px;justify-content:space-between;align-items:center}
+    .c-word-frame .c-word{width:100%;text-align:center}
+    .c-word-frame .c-tag{width:100%;text-align:center;font-size:8px;letter-spacing:.4px}
+    /* FR.01：主题星徽完整落在格内作底纹，口令词压在星上、灰小字仍贴底 */
+    .c-star{position:absolute;inset:6px 5px 18px;display:flex;align-items:center;justify-content:center;
+        font-size:48px;line-height:1;color:var(--accent);text-shadow:var(--glow);
+        opacity:.5;pointer-events:none;z-index:0}
+    .c-word-frame .c-word,.c-word-frame .c-tag{position:relative;z-index:1;
+        text-shadow:0 0 5px var(--bg),0 0 9px var(--bg)}
+    [data-theme="matrix"] .c-star::after{content:'✯'}
+    [data-theme="cyber"]  .c-star::after{content:'✩'}
+    [data-theme="amber"]  .c-star::after{content:'✫'}
+    [data-theme="neon"]   .c-star::after{content:'✬'}
+    [data-theme="ice"]    .c-star::after{content:'✭'}
+    [data-theme="blood"]  .c-star::after{content:'✮'}
+    .c-btn{color:var(--accent);height:21px;display:flex;align-items:center;justify-content:center;
+        padding:0 3px;border:1px solid var(--line);border-radius:2px;
+        font-size:7px;letter-spacing:-.2px;line-height:1.5;
+        text-align:center;background:var(--glow-soft)}
+    /* 放映完成态：与信封「✓ 邮票已贴」同族，退回浮层仍看得到 */
+    .c-btn.done{color:var(--muted);opacity:.55;cursor:default;pointer-events:none}
+    .c-meta{font-size:8px;color:var(--muted);line-height:1.5}
+    /* FR.01：词、彩蛋标记、回执小字自上而下排满整格 */
+    .c-word-frame .c-meta{width:100%;text-align:center;white-space:nowrap;overflow:hidden;
+        font-size:6px;letter-spacing:-.3px;line-height:1.3;color:var(--muted)}
+    /* FR.02：没有内层文字框，描述与收件直接落在格子里 */
+    .c-in.c-desc-frame{justify-content:center;align-items:center;gap:12px;text-align:center}
+    /* FR.02：描述收到 11px，仍不折行，灰状态与空行保留 */
+    .c-desc-frame .c-copy{width:100%;font-size:11px;letter-spacing:-.3px;line-height:1.5;
+        white-space:nowrap;color:var(--text);text-align:center}
+    .c-desc-frame .c-to{width:100%;text-align:center;color:var(--dim)}
+    /* 收件人不高亮，只有描述用主题色 */
+    .c-to b{color:inherit;font-weight:normal}
+
+    .c-to{font-size:8.5px;letter-spacing:.5px;color:var(--dim);line-height:1.5}
+    .c-ack{height:21px;display:flex;align-items:center;justify-content:center;
+        font-size:7px;letter-spacing:-.2px;color:var(--dim);text-align:center;line-height:1.5;
+        border:1px solid var(--line);border-radius:2px;padding:0 3px;background:var(--glow-soft)}
+    /* FR.03：两枚按钮紧挨、垂直居中，不再分列格子上下两端 */
+    .c-in.c-btn-frame{justify-content:center;gap:6px}
+    .c-fr{position:absolute;right:6px;bottom:2px;font-size:7px;letter-spacing:1px;
+        color:var(--dim);opacity:1;line-height:1}
+    /* 过片动画：画格向左走一帧 */
+    .film.rolling .film-main{animation:filmRun .5s ease-in-out}
+    @keyframes filmRun{0%{transform:translateX(0)}45%{transform:translateX(-16px);filter:brightness(1.35)}
+        100%{transform:translateX(0);filter:none}}
+    .film.rolling .f-ink{animation:inkFlash .5s steps(2)}
+    @keyframes inkFlash{50%{opacity:.25}}
+    #slowMask.no-anim .film.rolling *{animation:none!important}
+
+    /* ---------- 第二页：贴票后进入 ---------- */
+    #slowPage{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;
+        align-items:center;justify-content:center;padding:24px;text-align:center;
+        background:var(--bg);animation:pageIn .4s ease-out}
+    #slowPage.open{display:flex}
+    @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .p-tag{font-size:10px;letter-spacing:3px;color:var(--dim)}
+    .p-mark{font-size:40px;letter-spacing:10px;color:var(--accent);text-shadow:var(--glow);margin:18px 0 8px}
+    .p-en{font-size:11px;letter-spacing:3px;color:var(--dim);margin-bottom:24px}
+    .p-line{font-size:12px;line-height:2;color:var(--text)}
+    .p-line span{color:var(--accent)}
+    .p-todo{margin:26px auto 0;max-width:320px;border:1px dashed var(--line);
+        border-radius:6px;padding:16px 14px;font-size:11px;line-height:1.9;color:var(--dim)}
+    .p-todo b{color:var(--accent);font-weight:normal}
+    .p-back{margin-top:26px;background:transparent;border:1px dashed var(--line);color:var(--dim);
+        border-radius:4px;padding:8px 16px;font-size:11px;letter-spacing:1px}
+    .p-back:hover{border-color:var(--accent);color:var(--accent)}
+    .p-content{position:relative;z-index:1}   /* 内容在特效画布之上 */
+    /* ---------- 信纸：居中纸卡露出四周背景，横线在行首，字落在行间 ---------- */
+    #slowPage.paper{
+        align-items:center; justify-content:flex-start; text-align:center;
+        padding:62px 20px 44px;
+        background:var(--stage);
+        box-shadow:none;
+        overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch;
+    }
+    #slowPage.paper .p-content{
+        position:relative; z-index:1; flex-shrink:0;
+        width:min(366px,94vw); min-height:770px;
+        padding:32px 20px 32px 14px; text-align:left; overflow:hidden; display:flex; flex-direction:column;
+        border:1px solid var(--sheet-line); border-radius:2px;
+        /* 横线与首尾微亮都用 32px 小图平铺/定位，不再按整张纸高生成渐变位图：
+           纸写多长只生成多一张小图，内存与绘制成本随可视区而非随字数增长 */
+        background:
+            repeating-linear-gradient(to bottom, var(--sheet-line) 0 1px, transparent 1px 32px),
+            linear-gradient(to bottom, rgba(255,255,255,.16), transparent 32px),
+            linear-gradient(to bottom, transparent, rgba(255,255,255,.10)),
+            var(--sheet);
+        background-origin:padding-box, padding-box, padding-box, padding-box;
+        background-position:0 32px, 0 0, 0 100%, 0 0;
+        background-size:auto, 100% 32px, 100% 32px, auto;
+        background-repeat:no-repeat, no-repeat, no-repeat, no-repeat;
+        box-shadow:inset 0 0 80px rgba(0,0,0,.07), var(--panel-shadow);
+    }
+    #slowPage.paper .p-content > *{
+        height:32px; line-height:29px; margin:0; padding:3px 0 0; border:0;
+        border-radius:0; box-shadow:none; background:transparent; overflow:hidden;
+        white-space:nowrap; text-overflow:ellipsis; font-size:12px; letter-spacing:1px;
+        flex-shrink:0;
+        color:var(--sheet-ink); text-shadow:var(--sheet-shadow);
+    }
+    #slowPage.paper .p-tag{font-size:10px;letter-spacing:2px;color:var(--sheet-sub)}
+    #slowPage.paper .p-mark{font-size:20px;letter-spacing:6px;font-weight:bold;
+        text-shadow:var(--glow);color:var(--accent)}
+    #slowPage.paper .p-en{font-size:10px;letter-spacing:2px;color:var(--sheet-sub)}
+    #slowPage.paper .p-line span{color:var(--accent)}
+    #slowPage.paper .p-todo{color:var(--sheet-sub)}
+    /* 信纸右上角实时时钟：位置不变，文字在行带格子内上下居中 */
+    #slowPage:not(.paper) .p-clock{display:none}
+    #slowPage.paper .p-clock{
+        position:absolute; top:3px; right:14px; z-index:3;
+        display:flex; align-items:center; justify-content:center;
+        width:auto; height:26px; margin:0; padding:0;
+        border:0; border-radius:0; box-shadow:none; background:transparent;
+        font-size:10px; line-height:1; letter-spacing:1px; white-space:nowrap;
+        color:var(--sheet-ink); text-shadow:var(--sheet-shadow);
+        font-variant-numeric:tabular-nums;
+    }
+    /* 返回键挪到第一行靠左：带边框按钮样式，与 ▸ 同族的小三角 ◂ */
+    /* 返回键落在纸卡第一行（第一行间中心 16px），绝对定位不挤动其余行盒 */
+    #slowPage.paper #sBack{
+        position:absolute; top:3px; left:7px; z-index:3;
+        width:auto; height:26px; margin:0;
+        display:inline-flex; align-items:center; justify-content:center;
+        line-height:1; padding:0 10px; border:1px solid rgba(255,255,255,.42); border-radius:3px;
+        background:var(--btn); color:#ffffff; font-size:10px;
+        text-shadow:0 0 6px rgba(255,255,255,.55);
+        text-align:center; cursor:pointer;
+    }
+    /* 文字单独成盒，行高固定为 1em：不再随系统字体 ascent/descent 漂移；
+       margin-right 抵消 letter-spacing 在末字后多出的 1px，视觉重心才真居中 */
+    #slowPage.paper #sBack>span{
+        display:inline-block; line-height:1; letter-spacing:1px; margin-right:-1px;
+    }
+    #slowPage.paper #sBack:hover{border-color:#ffffff;color:#ffffff;
+        box-shadow:0 0 12px rgba(255,255,255,.35)}
+    /* 超长稿纸（约 600 行以上）：横线改 32px 小图纵向平铺、撤掉大面积内阴影，
+       避免少数 WebView 按整纸高生成渐变位图导致内存暴涨；几千字不会触发 */
+    #slowPage.paper .p-content.sheet-huge{
+        background:
+            linear-gradient(to bottom, var(--sheet-line) 0 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,.16), transparent 32px),
+            linear-gradient(to bottom, transparent, rgba(255,255,255,.10)),
+            var(--sheet);
+        background-origin:padding-box, padding-box, padding-box, padding-box;
+        background-position:0 32px, 0 0, 0 100%, 0 0;
+        background-size:100% 32px, 100% 32px, 100% 32px, auto;
+        background-repeat:repeat-y, no-repeat, no-repeat, no-repeat;
+        box-shadow:var(--panel-shadow);
+    }
+    /* ---------- 信纸输入框：从 19 个行格起步，随内容自动延长 ---------- */
+    #slowPage:not(.paper) .p-letter{display:none}
+    #slowPage.paper #sLine, #slowPage.paper .p-todo{display:none}
+    #slowPage.paper .p-letter{
+        display:block; width:100%; min-height:606.5px; height:auto; flex-shrink:0;
+        margin:1.5px 0 0; padding:0; border:0; border-radius:0; outline:0; box-shadow:none;
+        background:transparent; resize:none; overflow:hidden; -webkit-overflow-scrolling:touch;
+        font-family:inherit; font-size:12px; line-height:32px;
+        letter-spacing:0; white-space:pre-wrap; text-overflow:clip; word-break:break-word;
+        color:var(--sheet-ink); text-shadow:var(--sheet-shadow);
+        caret-color:var(--accent);
+    }
+    #slowPage.paper .p-letter::placeholder{color:var(--sheet-sub);text-shadow:none;letter-spacing:0}
+    #slowPage.paper .p-letter[readonly]{cursor:default}
+    /* 键盘弹起时给纸页补可滚空间，光标行可自行滚出，不硬跳 */
+    #slowPage.paper.editing{padding-bottom:340px}
+    /* ---------- 返回确认弹层：确认是否把这封信寄出去 ---------- */
+    #letterMask{position:fixed;inset:0;z-index:46;display:none;
+        align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.42)}
+    #letterMask.open{display:flex}
+    #letterCard{width:100%;max-width:320px;box-sizing:border-box;
+        background:var(--panel);border:1px solid var(--line);
+        border-top:2px solid var(--accent);border-radius:0;
+        padding:14px 16px 12px;text-align:left;
+        box-shadow:var(--panel-shadow);animation:ltIn .35s ease-out}
+    @keyframes ltIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .lt-head{font-size:9px;letter-spacing:1.1px;color:var(--accent);white-space:nowrap}
+    .lt-rule{border-top:1px dashed var(--line);margin:10px 0}
+    .lt-line{font-size:12px;line-height:1.9;color:var(--text)}
+    .lt-meta{font-size:9px;letter-spacing:.4px;color:var(--dim);margin-top:4px;line-height:1.8}
+    .lt-acts{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+    .lt-acts button{flex:1 1 0;margin:0;padding:7px 4px;background:transparent;
+        border:1px solid var(--line);border-radius:3px;color:var(--dim);
+        font-family:inherit;font-size:9px;letter-spacing:.2px;cursor:pointer;white-space:nowrap;transition:.2s}
+    .lt-acts button:hover{color:var(--accent);border-color:var(--accent)}
+    #ltSave{color:var(--accent);border-color:var(--accent)}
+    /* ---------- 放映：老电影屏闪（整幅曝光按帧时钟跳，颗粒同帧） ---------- */
+    #reelFx{display:none;position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+    #slowPage.reel #reelFx{display:block}
+
+
+
+    /* ================= 拍摄玩法 / PRESENT SHOTS ================= */
+    /* 取景框浅色调：每主题一套低饱和亮线 + 极淡同色填充，纸白主题反过来压浅灰 */
+    :root{--shot-ink:#e9e6dc;--shot-fill:rgba(123,237,159,.055);--sf-grid:rgba(123,237,159,.10);--sf-line:#7bed9f;
+        --held-matte:#04070a;--held-wash:rgba(0,255,65,.055);--held-glow:rgba(0,255,65,.14);--fh-ink:#ffffff;
+        --matte-line:var(--line)}
+    [data-theme="matrix"]{--shot-fill:rgba(123,237,159,.055);--sf-grid:rgba(123,237,159,.10);--sf-line:#7bed9f;
+        --held-matte:#04070a;--held-wash:rgba(0,255,65,.055);--held-glow:rgba(0,255,65,.14);--fh-ink:#ffffff}
+    [data-theme="cyber"] {--shot-fill:rgba(142,203,255,.06); --sf-grid:rgba(142,203,255,.11);--sf-line:#8ecbff;
+        --held-matte:#02050e;--held-wash:rgba(56,189,248,.075);--held-glow:rgba(56,189,248,.18);--fh-ink:#ffffff}
+    [data-theme="amber"] {--shot-fill:rgba(255,213,138,.055);--sf-grid:rgba(255,213,138,.10);--sf-line:#ffd58a;
+        --held-matte:#0a0703;--held-wash:rgba(251,191,36,.065);--held-glow:rgba(251,191,36,.16);--fh-ink:#ffffff}
+    [data-theme="neon"]  {--shot-fill:rgba(244,168,236,.06); --sf-grid:rgba(244,168,236,.11);--sf-line:#f4a8ec;
+        --held-matte:#0a0510;--held-wash:rgba(232,121,249,.07);--held-glow:rgba(232,121,249,.17);--fh-ink:#ffffff}
+    [data-theme="blood"] {--shot-fill:rgba(255,154,154,.055);--sf-grid:rgba(255,154,154,.10);--sf-line:#ff9a9a;
+        --held-matte:#0a0405;--held-wash:rgba(248,113,113,.07);--held-glow:rgba(248,113,113,.16);--fh-ink:#ffffff}
+    /* 纸白主题的"黑边"用明显压暗一档的石板灰：白底上与银幕拉开色差，遮幅不再隐形 */
+    [data-theme="ice"]   {--shot-ink:#2b3040;--shot-fill:rgba(43,48,64,.06);--sf-grid:rgba(43,48,64,.09);--sf-line:#8d97ad;
+        --held-matte:#aab6c8;--held-wash:rgba(96,130,180,.075);--held-glow:rgba(96,130,180,.13);
+        --fh-ink:#111111;--matte-line:#8d97ad}
+    /* 拍摄态：文字块上移，把画面中央腾出来给被拍物 */
+    #slowPage.reel.shooting{justify-content:flex-start;padding-top:clamp(24px,8.3vh,70px)}
+    #slowPage.reel.shooting .p-content{margin-top:0}
+    #slowPage.reel.shooting .p-todo{display:none}
+    /* 返回键移到取景框下方：与取景框同族浅色，红圈区域只留文字块与一个合并框 */
+    #slowPage.reel #sBack{
+        position:absolute;left:0;top:0;visibility:hidden;z-index:11;
+        height:34px;margin:0;padding:0 14px;transform:none;
+        display:inline-flex;align-items:center;justify-content:center;
+        border-color:var(--sf-line);color:var(--sf-line)}
+    /* 精确坐标由 layoutTray 按取景框底边实算；不用 fixed，避免页面入场动画
+       的 transform 让 fixed 的包含块短暂变化、按钮闪到上方再跳回来 */
+    /* 提示语与进度合并在同一框：上行提示/计数，下行十格已取景缩略。
+       尺寸按内容自然撑开，不再硬压到 40~72px，否则字与格子都憋屈 */
+    #shotTray{position:absolute;left:4.6%;right:7.1%;
+        display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 11px;
+        border:1px solid var(--sf-line);background:var(--shot-fill);pointer-events:none;
+        overflow:hidden;text-align:left}
+    .st-tip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+        font-size:13px;line-height:1.6;letter-spacing:1px;color:var(--dim);overflow:hidden}
+    .st-main{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .st-tip b{color:var(--sf-line);font-weight:normal}
+    .st-tip i{font-style:normal;font-size:10px;letter-spacing:1px;color:var(--dim);
+        opacity:.75;align-self:flex-start}
+    .st-cells{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%}
+    .st-cell{height:var(--st-cell-h,22px);display:flex;align-items:center;justify-content:center;
+        border:1px dashed var(--line);border-radius:2px;color:var(--shot-ink);overflow:hidden}
+    .st-cell.on{border-style:solid;border-color:var(--accent);opacity:.9}
+    .st-cell svg{width:15px;height:15px;max-width:100%;max-height:100%;
+        fill:none;stroke:currentColor;stroke-width:1.6;
+        stroke-linecap:round;stroke-linejoin:round}
+    .st-cell .num{font-size:8px;letter-spacing:.5px;color:var(--dim)}
+    /* 320 级窄屏：13px 提示语会顶到边，微收一档保证不截断（仍比旧版 11px 大） */
+    @media (max-width:340px){
+        .st-tip{font-size:12px;letter-spacing:.5px}
+    }
+    [data-theme="ice"]{--card-fill:rgba(43,48,64,.07)}
+    #shotStage{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
+    #slowPage.reel #shotStage{display:block}
+    /* 取景框：被拍物只在这块区域内活动，锚点全在框内夹限，不越界 */
+    #shotFrame{position:absolute;left:4.6%;right:7.1%;top:52.5%;bottom:10%;
+        border:1px solid var(--sf-line);border-radius:0;pointer-events:none;
+        background:var(--shot-fill);box-shadow:inset 0 0 56px rgba(0,0,0,.18)}
+    /* 取景器 HUD：等分三分网格、四角取景角标、中央合焦框、底部参数条 */
+    .sf-grid{position:absolute;inset:0;
+        background-image:linear-gradient(to right,var(--sf-grid) 1px,transparent 1px),
+                         linear-gradient(to bottom,var(--sf-grid) 1px,transparent 1px);
+        background-size:33.333% 33.333%}
+    .sf-corn{position:absolute;width:14px;height:14px;border:1.5px solid var(--sf-line);opacity:.7}
+    .sf-corn.tl{left:-1px;top:-1px;border-right:0;border-bottom:0}
+    .sf-corn.tr{right:-1px;top:-1px;border-left:0;border-bottom:0}
+    .sf-corn.bl{left:-1px;bottom:-1px;border-right:0;border-top:0}
+    .sf-corn.br{right:-1px;bottom:-1px;border-left:0;border-top:0}
+    .sf-af{position:absolute;left:50%;top:50%;width:36px;height:36px;
+        transform:translate(-50%,-50%);border:1px solid var(--sf-line);opacity:.2;
+        transition:opacity .12s ease-out,border-color .12s ease-out,box-shadow .12s ease-out}
+    #shotStage.focusing .sf-af{opacity:.85;border-color:#7bed9f;box-shadow:0 0 9px rgba(123,237,159,.45)}
+    .no-anim .sf-af{transition:none}
+    .sf-hud{position:absolute;left:9px;right:9px;bottom:8px;display:flex;
+        justify-content:space-between;gap:6px;font-size:8px;letter-spacing:1px;
+        color:var(--dim);white-space:nowrap;opacity:.9}
+    .sf-hud i{font-style:normal;color:var(--sf-line)}
+    /* 取景器：中央对焦十字 + 右上角 REC 红点 */
+    .sf-cross{position:absolute;left:50%;top:50%;width:26px;height:26px;
+        transform:translate(-50%,-50%);opacity:.42;
+        background:
+            linear-gradient(var(--sf-line),var(--sf-line)) left center/10px 1px no-repeat,
+            linear-gradient(var(--sf-line),var(--sf-line)) right center/10px 1px no-repeat,
+            linear-gradient(var(--sf-line),var(--sf-line)) center top/1px 10px no-repeat,
+            linear-gradient(var(--sf-line),var(--sf-line)) center bottom/1px 10px no-repeat}
+    .sf-rec{position:absolute;right:9px;top:8px;display:flex;align-items:center;gap:5px;
+        font-size:8px;letter-spacing:1.5px;color:var(--sf-line)}
+    .sf-rec b{width:7px;height:7px;border-radius:50%;background:#ff4d4d;
+        box-shadow:0 0 6px rgba(255,77,77,.75);animation:recBlink 1.6s steps(2,end) infinite}
+    @keyframes recBlink{50%{opacity:.25}}
+    .no-anim .sf-rec b{animation:none}
+    /* 对焦瞬间：框内物件短暂模糊再回清晰，像自动对焦拉风箱 */
+    #shotStage .shot-item{transition:filter .13s ease-out,opacity .13s ease-out}
+    #shotStage.focusing .shot-item{filter:blur(2.6px);opacity:.72}
+    .no-anim #shotStage .shot-item{transition:none}
+    .sf-tag{position:absolute;left:9px;top:8px;
+        font-size:8px;letter-spacing:2px;color:var(--sf-line)}
+    .shot-item{
+        position:absolute;width:62px;height:62px;margin:0;padding:0;
+        display:flex;align-items:center;justify-content:center;
+        background:transparent;border:0;border-radius:6px;
+        color:var(--shot-ink);cursor:pointer;pointer-events:auto;
+        font-family:inherit;-webkit-tap-highlight-color:transparent;
+    }
+    .shot-item:hover{opacity:.68}
+    /* 末件礼物：定在取景框正中、放大一档，用主题浅色与柔光凸显末件礼物 */
+    .shot-item.big{width:88px;height:88px;color:var(--gift-ink,var(--sf-line))}
+    .shot-item.big svg{width:62px;height:62px;stroke-width:1.8;
+        filter:drop-shadow(0 0 5px var(--gift-ink,var(--sf-line)))}
+    .shot-item.big .fr{bottom:-16px;font-size:9px;letter-spacing:1px;color:var(--gift-ink,var(--sf-line))}
+    /* 纸白主题：浅色柔光在白底上会显得灰且糊，改用深墨实色、无阴影、略加粗 */
+    [data-theme="ice"]{--gift-ink:#111111}
+    [data-theme="ice"] .shot-item.big svg{filter:none;stroke-width:2}
+    .shot-item svg{width:40px;height:40px;display:block;fill:none;stroke:currentColor;
+        stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .shot-item .fr{position:absolute;left:0;right:0;bottom:-15px;text-align:center;
+        font-size:8px;letter-spacing:1px;color:var(--dim);white-space:nowrap}
+    /* 已拍物件仍接收指针：让它以 button 身份被泡泡命中测试跳过，
+       点旧物件既不拍摄也不误破泡（pointer-events:none 会穿透到画布层） */
+    .shot-item.done{opacity:.78;cursor:default}
+    /* 合照弹窗：复用返回弹窗那套克制语汇 */
+    #shotModal{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:24px}
+    #shotModal.open{display:flex}
+    .sm-veil{position:absolute;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(1px)}
+    .sm-card{position:relative;z-index:1;width:min(86vw,340px);padding:30px 22px 26px;text-align:center;
+        border:1px solid var(--line);border-radius:4px;background:var(--panel);box-shadow:var(--panel-shadow)}
+    .sm-tag{font-size:10px;letter-spacing:3px;color:var(--dim)}
+    .sm-title{font-size:18px;line-height:1.8;margin:18px 0 6px;color:var(--text)}
+    .sm-en{font-size:10px;letter-spacing:2px;color:var(--dim);margin-bottom:26px}
+    /* A 定格画格：上下黑边 + 片门框 + 一行定格字幕。
+       画面区（银幕）用提亮一档的 panel 色并叠一层极淡中心光，遮幅用独立 matte 色，
+       两者必须有色差，否则黑边与画面糊成一片看不出"电影黑边"。 */
+    #frameHeld{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;
+        background:var(--panel);
+        /* 整幅淡主题色 + 中心一束更浓的主题光：银幕有主题气质，黑边仍近纯黑，分界更清楚 */
+        background-image:
+            radial-gradient(ellipse 88% 66% at 50% 48%,var(--held-glow),transparent 76%),
+            linear-gradient(180deg,var(--held-wash),var(--held-wash))}
+    #frameHeld:before,#frameHeld:after{content:'';position:absolute;left:0;right:0;height:11vh;
+        background:var(--held-matte);z-index:2}
+    #frameHeld:before{top:0;border-bottom:1px solid var(--matte-line)}
+    #frameHeld:after{bottom:0;border-top:1px solid var(--matte-line)}
+    #slowPage.held #frameHeld{display:flex}
+    #slowPage.held #reelFx,#slowPage.held .p-content,#slowPage.held #shotStage,
+    #slowPage.held #spFxBar{display:none}
+    /* 片门框内恢复原本的中性底色（带极淡中心光），框外仍是主题色银幕：
+       里外有色差，框才立得住，不再糊进绿色里 */
+    .fh-gate{position:relative;z-index:1;width:min(88vw,360px);padding:26px 18px 22px;text-align:center;
+        border:1px solid var(--line);background:var(--panel);
+        background-image:radial-gradient(ellipse 82% 68% at 50% 42%,rgba(255,255,255,.045),transparent 78%)}
+    /* 片门框上下确有两条 1px 横线（片门切边），改用主题色高亮，不再灰暗 */
+    .fh-gate:before,.fh-gate:after{content:'';position:absolute;left:-1px;right:-1px;height:1px;
+        background:var(--accent);box-shadow:0 0 8px var(--accent);opacity:.85}
+    .fh-gate:before{top:-8px}.fh-gate:after{bottom:-8px}
+    .fh-tag{font-size:9px;letter-spacing:3px;color:var(--dim)}
+    .fh-sub{font-size:15px;line-height:2.1;margin:20px 0 18px;color:var(--fh-ink,#ffffff)}
+    .fh-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:0 0 20px}
+    .fh-strip span{width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+        color:var(--shot-ink);opacity:.8}
+    .fh-strip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;
+        stroke-linecap:round;stroke-linejoin:round}
+    .fh-time{font-size:11px;letter-spacing:2px;color:var(--accent)}
+    .fh-en{font-size:9px;letter-spacing:2px;color:var(--dim);margin-top:8px}
+    /* 定格后工具：返回 / 存档 / 再玩一次（复用已校准的返回键样式） */
+    #heldTools{position:absolute;left:0;right:0;bottom:calc(11vh + 18px);z-index:11;display:none;
+        gap:8px;justify-content:center;flex-wrap:nowrap}
+    #slowPage.held #heldTools{display:flex}
+    #heldTools button{margin:0}
+    /* 定格页工具按钮压在主题色银幕上，通用虚线灰字不够读：实线浅色边框 + 亮字 + 淡底 */
+    #heldTools button,#heldBack{
+        background:var(--card-fill,rgba(0,0,0,.26));
+        border:1px solid var(--sf-line);color:var(--shot-ink);
+        box-shadow:0 0 10px var(--held-glow)}
+    #heldTools button:hover,#heldBack:hover{
+        border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--held-glow)}
+    /* 定格页返回键：左上方，与信纸页返回键同一族 */
+    #heldBack{position:absolute;left:4.6%;top:calc(11vh + 14px);z-index:11;margin:0;display:none}
+    #slowPage.held #heldBack{display:inline-flex}
+    #saveCard{margin-top:16px;padding:14px 16px;display:none;text-align:left;
+        border:1px dashed var(--line);border-radius:6px;background:var(--card-fill,rgba(0,0,0,.26));
+        font-size:10px;line-height:2.1;letter-spacing:.5px;color:var(--dim)}
+    #saveCard.on{display:block}
+    #saveCard b{color:var(--accent);font-weight:normal}
+    #saveCard .sc-h{font-size:9px;letter-spacing:3px;color:var(--fh-ink,#ffffff);margin-bottom:8px}
+    #saveCard .sc-r{display:flex;justify-content:space-between;gap:10px}
+    #saveCard .sc-r span:last-child{color:var(--text);text-align:right}
+    /* 关动画 / 减弱动态：拍摄层不做任何过渡 */
+    .no-anim .shot-item,.no-anim #shotModal,.no-anim #frameHeld{animation:none!important;transition:none!important}
+
 </style>
 </head>
 <body>
@@ -821,13 +1413,15 @@
         <div class="theme-name" id="themeName"></div>
     </div>
 
-    <h1>时空穿越神器</h1>
+    <h1 id="brandTitle">时空穿越神器</h1>
+    <div class="brand-en">CHRONO TERMINAL</div>
 
     <div class="input-group">
         <label><span class="idx">01</span><span id="modeLabel">请输入穿越时长与单位：</span></label>
         <div class="mode-tabs" role="tablist" aria-label="输入模式">
             <button type="button" class="mode-tab active" id="tabSpan" role="tab" aria-selected="true">时长</button>
             <button type="button" class="mode-tab" id="tabDate" role="tab" aria-selected="false">日期</button>
+            <span class="mode-hint" id="dateHint" hidden>以本机时区为准 · 抵达时刻精确到分钟</span>
         </div>
         <div class="row" id="rowSpan">
             <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="例如：5">
@@ -847,12 +1441,11 @@
             <input type="datetime-local" id="datePick" aria-label="抵达日期与时间" autocomplete="off" hidden>
             <button type="button" id="dateBtn" class="fake-select" aria-label="选择抵达日期与时间">选择抵达日期与时间</button>
         </div>
-        <div class="mode-hint" id="dateHint" hidden>以本机时区为准 · 抵达时刻精确到分钟</div>
     </div>
 
     <div class="input-group">
         <label><span class="idx">02</span>请输入启动口令：</label>
-        <input type="text" id="startCmd" placeholder="填写「开始穿越」" autocomplete="off">
+        <input type="text" id="startCmd" placeholder="「开始穿越」" autocomplete="off">
     </div>
 
     <button id="btn" onclick="travel()">执行穿越程序</button>
@@ -873,10 +1466,29 @@
         <h2 id="achTitle">时序行者</h2>
         <div class="en" id="achEn">CHRONO WALKER</div>
         <div class="meta" id="achMeta">成功完成 5 次跃迁</div>
+        <div class="ach-tabs" id="achTabs" hidden>
+            <button type="button" class="ach-tab" data-tab="got">已解锁 <span id="tabGot">0</span></button>
+            <button type="button" class="ach-tab" data-tab="rest">未解锁 <span id="tabRest">20</span></button>
+        </div>
         <div class="desc" id="achDesc">光阴从不即刻应允，<br>以长久耐心，穿行万千岁月。</div>
         <button type="button" id="finaleBtn" hidden>▸ 查看时间胶囊 / TIME CAPSULE</button>
         <button type="button" id="achBack" class="ach-back" hidden onclick="showArchive()">← 返回成就档案</button>
         <button type="button" onclick="closeAchievement()">确认 / ACK</button>
+    </div>
+</div>
+
+<div id="alignMask" role="dialog" aria-label="时序代签发票">
+    <div id="alignBar">
+        <div class="al-head"><span>[ INVOICE / 时序代签 ]</span><span class="al-no">No. 0020</span></div>
+        <div class="al-rule"></div>
+        <div class="al-row"><span>&gt; 项目 / ITEM</span><b>恰逢其时 / ONCE ALIGNED</b></div>
+        <div class="al-row"><span>&gt; 方式 / METHOD</span><b>时序代签 · 不计入同批</b></div>
+        <div class="al-rule"></div>
+        <div class="al-line">哎，真拿你没办法啊。</div>
+        <div class="al-foot">
+            <span class="al-total">合计 / TOTAL　不计入签发</span>
+            <button type="button" id="alAck">确认 / ACK</button>
+        </div>
     </div>
 </div>
 
@@ -889,6 +1501,7 @@
         <div class="hint-label">&gt; 线索 / CLUE</div>
         <div class="hint-body" id="hintBody"></div>
         <div class="hint-meta" id="hintMeta" hidden></div>
+        <button type="button" id="hintAlign" class="hint-align" hidden>▸ 接受时序代签</button>
         <button type="button" id="hintAck">知道了 / ACK</button>
     </div>
 </div>
@@ -903,7 +1516,10 @@
             <div class="egg-rule"></div>
             <div class="egg-body" id="eggBody">权限已通过，但你翻得太快，<br>有些页角还没来得及卷起来。</div>
             <div class="egg-meta" id="eggMeta"></div>
-            <button type="button" id="eggAck">确认 / ACK</button>
+            <div class="egg-acts">
+                <button type="button" id="eggAck"><span class="btn-lbl">确认 / ACK</span></button>
+                <button type="button" id="eggCapsule" hidden><span class="btn-lbl">▸ 时光胶囊 / TIME CAPSULE</span></button>
+            </div>
         </div>
         <div class="egg-stub">
             <span class="egg-stub-no">No. 0020</span>
@@ -911,6 +1527,85 @@
             <span class="egg-stub-en">ADMIT 20 / 20</span>
         </div>
     </div>
+</div>
+
+<div id="slowMask" role="dialog" aria-label="慢递彩蛋">
+    <div id="slowVeil"></div>
+    <div id="slowBox"></div>
+</div>
+
+<div id="slowPage" role="dialog" aria-label="第二页">
+    <div id="spFxBar">
+        <button type="button" id="spFxSel" aria-expanded="false">▾ 特效 1 / 5</button>
+        <button type="button" id="spFwToggle">✦ 开 / ON</button>
+        <button type="button" id="spSfxBtn">♪ 开 / ON</button>
+        <div id="spFxPop" hidden>
+            <div class="fx-pop-title">&gt; 特效叠加 / FX LAYERS</div>
+            <button type="button" class="fx-opt" data-fx="fireworks"><span class="dia">◈</span><span class="nm">烟花</span><span class="en">FIREWORKS</span></button>
+            <button type="button" class="fx-opt" data-fx="petals"><span class="dia">◇</span><span class="nm">花瓣</span><span class="en">PETALS</span></button>
+            <button type="button" class="fx-opt" data-fx="stars"><span class="dia">◇</span><span class="nm">星星</span><span class="en">STARFIELD</span></button>
+            <button type="button" class="fx-opt" data-fx="rain"><span class="dia">◇</span><span class="nm">雨天</span><span class="en">RAIN</span></button>
+            <button type="button" class="fx-opt" data-fx="bubbles"><span class="dia">◇</span><span class="nm">泡泡</span><span class="en">BUBBLES</span></button>
+            <div class="fx-pop-hint">可多选叠加 · 点外部收起</div>
+        </div>
+    </div>
+    <div class="p-content">
+        <div class="p-tag" id="sTag">[ SLOW POST / 慢递 ] · PAGE 02</div>
+        <div class="p-mark" id="sMark">TIME</div>
+        <div class="p-en" id="sEn">SLOW POST / RECEIVED</div>
+        <div class="p-line" id="sLine">&gt; 邮票已贴 · <span>信封已寄出</span></div>
+        <button type="button" class="p-back" id="sBack"><span>◂ 返回 / BACK</span></button>
+        <div class="p-todo" id="sTodo"><b>第二页 · 内容待定</b><br>这里放什么由你定：彩蛋正文、一段回执、可交互的东西，或者只是一张空白信纸。当前只把「进入新页面」这个动作接进来。</div>
+        <textarea class="p-letter" id="sLetter" spellcheck="false" aria-label="信纸输入框" placeholder="&gt; 写点什么 / WRITE TO THE FUTURE"></textarea>
+        <div class="p-clock" id="pClock" aria-label="当前时间"></div>
+    </div>
+    <div id="shotStage" aria-label="拍摄画面"></div>
+    <div id="frameHeld" aria-hidden="true">
+        <div class="fh-gate">
+            <div class="fh-tag">[ STILL FRAME / 定格 ]</div>
+            <div class="fh-sub">时间是一份礼物，而你现在正站在它面前</div>
+            <div class="fh-strip" id="fhStrip"></div>
+            <div class="fh-time" id="fhTime"></div>
+            <div class="fh-en">FRAME HELD · LOCAL FILM</div>
+            <div id="saveCard" hidden></div>
+        </div>
+    </div>
+    <button type="button" class="p-back" id="heldBack"><span>◂ 返回 / BACK</span></button>
+    <div id="heldTools">
+        <button type="button" class="p-back" id="saveToggle"><span>▸ 存档 / SAVE</span></button>
+        <button type="button" class="p-back" id="againBtn"><span>▸ 再玩一次 / AGAIN</span></button>
+    </div>
+    <div id="shotModal" role="dialog" aria-label="合照留念">
+        <div class="sm-veil"></div>
+        <div class="sm-card">
+            <div class="sm-tag">[ GROUP PHOTO / 合照 ]</div>
+            <div class="sm-title">一起合照留念吧！</div>
+            <div class="sm-en">TEN FRAMES · ONE MOMENT</div>
+            <button type="button" class="p-back" id="smOk"><span>▸ 好 / SHOT</span></button>
+        </div>
+    </div>
+    <canvas id="reelFx" aria-hidden="true"></canvas>
+</div>
+<div id="letterMask" role="dialog" aria-label="返回确认">
+    <div id="letterCard">
+        <div class="lt-head">[ SLOW POST / 慢递 ] · DRAFT</div>
+        <div class="lt-rule"></div>
+        <div class="lt-line">要把这封信寄出去吗？</div>
+        <div class="lt-meta">&gt; 保存后，抵达时会收到此刻的自己寄来的信。</div>
+        <div class="lt-acts">
+            <button type="button" id="ltSave">▸ 保存 / SAVE</button>
+            <button type="button" id="ltDiscard">▸ 不保存 / DISCARD</button>
+            <button type="button" id="ltCancel">取消 / CANCEL</button>
+        </div>
+    </div>
+</div>
+
+<div id="fxLayer">
+    <canvas id="fnFireworks" aria-hidden="true"></canvas>
+    <canvas id="fnPetals" aria-hidden="true"></canvas>
+    <canvas id="fnStars" aria-hidden="true"></canvas>
+    <canvas id="fnRain" aria-hidden="true"></canvas>
+    <canvas id="fnBubbles" aria-hidden="true"></canvas>
 </div>
 
 <div id="pickMask" role="dialog" aria-label="选择">
@@ -921,12 +1616,8 @@
 </div>
 
 <div id="finaleMask" role="dialog" aria-label="时间胶囊">
-    <canvas id="fnFireworks" aria-hidden="true"></canvas>
-    <canvas id="fnPetals" aria-hidden="true"></canvas>
-    <canvas id="fnStars" aria-hidden="true"></canvas>
-    <canvas id="fnRain" aria-hidden="true"></canvas>
     <div id="fnFxBar">
-        <button type="button" id="fnFxSel" aria-expanded="false">▾ 特效 1 / 4</button>
+        <button type="button" id="fnFxSel" aria-expanded="false">▾ 特效 1 / 5</button>
         <button type="button" id="fnFwToggle">✦ 开 / ON</button>
         <button type="button" id="fnSfxBtn">♪ 开 / ON</button>
         <div id="fnFxPop" hidden>
@@ -935,6 +1626,7 @@
             <button type="button" class="fx-opt" data-fx="petals"><span class="dia">◇</span><span class="nm">花瓣</span><span class="en">PETALS</span></button>
             <button type="button" class="fx-opt" data-fx="stars"><span class="dia">◇</span><span class="nm">星星</span><span class="en">STARFIELD</span></button>
             <button type="button" class="fx-opt" data-fx="rain"><span class="dia">◇</span><span class="nm">雨天</span><span class="en">RAIN</span></button>
+            <button type="button" class="fx-opt" data-fx="bubbles"><span class="dia">◇</span><span class="nm">泡泡</span><span class="en">BUBBLES</span></button>
             <div class="fx-pop-hint">可多选叠加 · 点外部收起</div>
         </div>
     </div>
@@ -1006,6 +1698,10 @@
         fxRain:      [{type:'noise',freq:1200,q:1.0,dur:.035,vol:.020,delay:0},
                       [523.25, .110, 'sine', .020, .020], [392, .170, 'sine', .016, .090]],
         // 每次爆开：2637/3136Hz 铃点 + 一闪 3200Hz 噪声，300ms 节流
+        // 气泡：1046→1568Hz 一记短上滑铃，像水面冒出一枚泡
+        fxBubbles:   [[1046.5, .055, 'sine', .022, 0], [1568, .085, 'sine', .018, .050]],
+        // 点破：同族更短的一记「啵」，90ms 短节流，连点每下都有反馈
+        fxTap:       [[1318.5, .045, 'sine', .026, 0], [1760, .055, 'sine', .015, .038]],
         fwPop:       [[2637, .045, 'sine', .024, 0], [3136, .060, 'sine', .018, .030],
                       {type:'noise',freq:3200,q:1.4,dur:.018,vol:.016,delay:0}]
     };
@@ -1077,10 +1773,13 @@
         $('sfxBtn').classList.toggle('muted', !on);
         $('sfxBtn').setAttribute('aria-label', on ? '音效：开（点击静音）' : '音效：关（点击开启）');
         $('sfxBtn').title = on ? '音效：开 / SOUND ON' : '音效：关 / SOUND OFF';
-        // 终章是全屏页，顶栏够不着，特效栏里再给一枚同状态的静音键
-        $('fnSfxBtn').textContent = on ? '♪ 开 / ON' : '♪ 关 / OFF';
-        $('fnSfxBtn').classList.toggle('off', !on);
-        $('fnSfxBtn').title = on ? '音效：开 / SOUND ON' : '音效：关 / SOUND OFF';
+        // 终章与彩蛋第二页是全屏页，顶栏够不着，两页特效栏各给一枚同状态的静音键
+        ['fnSfxBtn','spSfxBtn'].forEach(id => {
+            const btn = $(id);
+            btn.textContent = on ? '♪ 开 / ON' : '♪ 关 / OFF';
+            btn.classList.toggle('off', !on);
+            btn.title = on ? '音效：开 / SOUND ON' : '音效：关 / SOUND OFF';
+        });
         try{ localStorage.setItem(SFX_STORE, on ? 'on' : 'off'); }catch(e){}
         if (!on){
             sfxLive.slice().forEach(n => { try{ n.stop(); }catch(_){} });
@@ -1155,10 +1854,14 @@
     }
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape'){
+            if ($('letterMask').classList.contains('open')){ $('letterMask').classList.remove('open'); return; }
+            if ($('slowPage').classList.contains('open')){ if (window.askLetterBack) window.askLetterBack(); return; }
+            if ($('slowMask').classList.contains('open')){ closeSlow(); return; }
+            if ($('alignMask').classList.contains('open')){ closeAlign(); return; }
             if ($('eggMask').classList.contains('open')){ closeEgg(); return; }
             if ($('hintMask').classList.contains('open')){ closeHint(); return; }
             if ($('pickMask').classList.contains('open')){ pickEscape(); return; }
-            if (!$('fnFxPop').hidden && $('finaleMask').classList.contains('open')){ setFxPop(false); return; }
+            if ((!$('fnFxPop').hidden || !$('spFxPop').hidden) && fxVisible()){ setFxPop(false); return; }
             if ($('finaleMask').classList.contains('open')){ closeFinale(); return; }
             setPop(false); dismissAchievement();
         }
@@ -1170,7 +1873,10 @@
         }
     });
     $('achMask').addEventListener('click', e => { if (e.target === $('achMask')) dismissAchievement(); });
+    $('alAck').addEventListener('click', closeAlign);
+    $('alignMask').addEventListener('click', e => { if (e.target === $('alignMask')) closeAlign(); });
     $('eggAck').addEventListener('click', closeEgg);
+    $('eggCapsule').addEventListener('click', openFinale);
     $('eggMask').addEventListener('click', e => { if (e.target === $('eggMask')) closeEgg(); });
 
     /* ---------------- 成就系统：多成就 + 档案 ---------------- */
@@ -1209,7 +1915,7 @@
         sixfaces: {
             name:'六面朝夕', en:'SIX FACES OF TIME',
             desc:'六副面貌逐一亮起，<br>换了六回颜色，方向一次没变。',
-            meta:i => '光阴六面 '+i.count+'/'+i.total+' 已齐'
+            meta:i => '六种主题色 '+i.count+'/'+i.total+' 已齐'
         },
         answer: {
             name:'宇宙的答案', en:'THE ANSWER',
@@ -1375,6 +2081,7 @@
         $('achEn').textContent    = a.en;
         $('achMeta').textContent  = a.meta(extra);
         $('achDesc').innerHTML    = a.desc;
+        $('achTabs').hidden       = true;      // 详情态不显示分区标签
         $('achBack').hidden       = !!isUnlock;   // 档案回看才给返回入口，解锁弹窗不给
         $('finaleBtn').hidden     = true;         // 终章入口只在档案列表态出现
         $('achMask').classList.add('open');
@@ -1383,14 +2090,25 @@
     // 同一次操作解锁多个成就时排队依次弹窗，不互相覆盖、不静默吞掉
     const achQueue = [];
     let pendingComplete = false;   // 正常集齐 20/20 后待弹的票根，等成就卡队列收尾
+    let pendingLetter = false;    // 抵达时有未投递的信，等成就卡与票根收尾再送达
+    // 代签发票：接受后先于成就卡派发；关掉才轮到排队的成就卡
+    function openAlign(){ $('alignMask').classList.add('open'); }
+    function closeAlign(){ $('alignMask').classList.remove('open'); pumpQueue(); }
     function pumpQueue(){
         if ($('achMask').classList.contains('open')) return;   // 当前有卡，等它关掉再弹下一个
-        if (achQueue.length){
+        if ($('alignMask').classList.contains('open')) return;
+        if (pendingAlign){
+            pendingAlign = false;
+            openAlign();
+        } else if (achQueue.length){
             const k = achQueue.shift();
             showAchievement(k, true, achInfo[k]);
         } else if (pendingComplete){
             pendingComplete = false;
             openCompleteTicket();
+        } else if (pendingLetter){
+            pendingLetter = false;
+            if (window.openPastLetter) window.openPastLetter();
         }
     }
     function closeAchievement(){
@@ -1401,25 +2119,20 @@
         pumpQueue();   // 关掉一张，继续弹队列里剩下的成就
     }
     // 一次 travel() 里的新解锁记为同批；同批 >= 3 项追加「恰逢其时」
-    let achBatch = null;
+    let achBatch = null, pendingAlign = false;
     function flushAchBatch(){
         if (achBatch && achBatch.length >= 3)
             unlockAch('timing', {count:achBatch.length});
     }
-    // 兜底：若三项信号被分散试探过、始终没在同一批亮起，其余全齐时由时序代为对齐
-    // 避免「恰逢其时」成为永远拿不到的死条目；只在只差这一项时触发，不递归
-    function checkTimingFallback(){
-        if (unlocked.has('timing')) return;
-        if (unlocked.size !== Object.keys(ACHS).length - 1) return;
-        unlockAch('timing', {count:3, fallback:true});
-    }
+    // 时序代签不再由系统自动兜底：只差「恰逢其时」时，改为玩家双击词条、在提示卡里主动接受；
+    // 接受后按「时序代签发票 → 成就卡 → 全成就票根」依次派发
     function unlockAch(k, extra){
         achInfo[k] = extra;                  // 记录最近一次达成信息，供档案回看
         if (unlocked.has(k)) return false;   // 每个成就本次会话只弹一次
         unlocked.add(k);
-        achQueue.push(k);
+        achQueue.push(k);                                 // 成就卡排队，等发票关掉再弹
+        if (extra && extra.fallback) pendingAlign = true;   // 代签：发票优先于成就卡
         if (achBatch) achBatch.push(k);
-        checkTimingFallback();
         if (unlocked.size === Object.keys(ACHS).length) pendingComplete = true;
         pumpQueue();
         return true;
@@ -1430,16 +2143,18 @@
     // 同模子、同印章，但两张票根各说各话：彩蛋 / 正常集齐
     const EGG_TAG  = '[ EGG / 隐藏彩蛋 ] · LOCAL RECEIPT';
     const EGG_BODY = '权限已通过，但你翻得太快，<br>有些页角还没来得及卷起来。';
+    const EGG_BODY_DONE = '权限已通过，但你……<br>咦？已经齐活了？';
     const ALL_TAG  = '[ COMPLETE / 全成就 ] · LOCAL RECEIPT';
     const ALL_BODY = '齐活了，你真厉害！';
-    function closeEgg(){ $('eggMask').classList.remove('open'); }
-    function showTicket(variant){
+    function closeEgg(){ $('eggMask').classList.remove('open'); if (pendingLetter) pumpQueue(); }
+    function showTicket(variant, done){
         const all = variant === 'complete';
         const t = $('eggTicket');
         t.classList.toggle('complete', all);
         $('eggTag').textContent = all ? ALL_TAG : EGG_TAG;
-        $('eggBody').innerHTML = all ? ALL_BODY : EGG_BODY;
+        $('eggBody').innerHTML = all ? ALL_BODY : (done ? EGG_BODY_DONE : EGG_BODY);
         $('eggMeta').textContent = '> 本会话已解锁 '+unlocked.size+' / '+Object.keys(ACHS).length+' 项 · 终章入口已就绪';
+        $('eggCapsule').hidden = unlocked.size < Object.keys(ACHS).length;
         $('eggMask').setAttribute('aria-label', all ? '全成就集齐回执' : '隐藏彩蛋');
         const stamp = $('eggStamp');
         stamp.classList.remove('lit'); void stamp.offsetWidth; stamp.classList.add('lit');
@@ -1449,8 +2164,10 @@
     // 正常集齐 20/20：与彩蛋同模子、同印章，文案不同；不排队弹卡、不签发、不计入
     function openCompleteTicket(){ showTicket('complete'); }
     function openEgg(){
+        const wasComplete = unlocked.size === Object.keys(ACHS).length;
         achQueue.length = 0;
-        pendingComplete = false;
+        pendingComplete = false; pendingAlign = false;
+        $('alignMask').classList.remove('open');
         $('achMask').classList.remove('open');
         $('achBack').hidden = true; $('finaleBtn').hidden = true;
         // 档案回看要调 a.meta(achInfo[k])，给彩蛋项一份各字段齐备的安全信息
@@ -1463,7 +2180,7 @@
             unlocked.add(k);
             if (!achInfo[k]) achInfo[k] = eggInfo;
         });
-        showTicket('egg');
+        showTicket('egg', wasComplete);
     }
     // 与数值白名单同源，但 e/E 段必选：确属指数记数才解锁「幂写光阴」；
     // 不论后续是跃迁、超范围还是被驳回，只要笔迹成立就记一笔
@@ -1476,30 +2193,52 @@
         if (!raw) return;
         if (Number.isFinite(v) && !Number.isInteger(v)) unlockAch('ticks', {raw:raw});
     }
-    function showArchive(){
-        closeHint();
-        if (achQueue.length){ pumpQueue(); return; }   // 有待弹成就时优先弹完
-        sfx('archive');
-        $('achTag').textContent   = '[ ACHIEVEMENT / ARCHIVE ]';
-        $('achTitle').textContent = '成就档案';
-        $('achEn').textContent    = 'ACHIEVEMENT ARCHIVE';
-        $('achMeta').textContent  = '本会话已解锁 '+unlocked.size+' / '+Object.keys(ACHS).length+' 项';
-        // 两区各自沿 ACH_ORDER 由易至难，已解锁在上、未解锁在下
+    let archiveTab = 'got';   // 档案当前分区：'got' 已解锁 / 'rest' 未解锁
+    function renderArchiveList(){
+        const g = archiveTab === 'got';
         const got  = ACH_ORDER.filter(k =>  unlocked.has(k)),
               rest = ACH_ORDER.filter(k => !unlocked.has(k));
-        const row = k => unlocked.has(k)
+        $('tabGot').textContent  = got.length;
+        $('tabRest').textContent = rest.length;
+        $('achTabs').querySelectorAll('.ach-tab').forEach(b =>
+            b.setAttribute('aria-pressed', String(b.dataset.tab === archiveTab)));
+        const list = g ? got : rest;
+        const row = k => g
             ? '<button type="button" class="ach-link" data-k="'+k+'">◈ <span class="hl">'+ACHS[k].name+'</span> · '+ACHS[k].en+'</button>'
             : '<div class="ach-locked" data-k="'+k+'"><span class="dia">◇</span><span class="nm">'+ACHS[k].name+' · '+ACHS[k].en+'</span></div>';
         const section = (label, n) =>
             '<div class="ach-section"><span>[ '+label+' ]</span><span class="cnt">'+n+' 项</span></div>';
         const empty = '<div class="ach-empty">— 暂无 —</div>';
-        $('achDesc').innerHTML =
-            section('已解锁 / UNLOCKED', got.length)  + (got.length  ? got.map(row).join('')  : empty) +
-            section('未解锁 / LOCKED', rest.length)   + (rest.length ? rest.map(row).join('') : empty);
+        const withTip = !g && list.length > 0;
+        $('achDesc').innerHTML = section(g ? '已解锁 / UNLOCKED' : '未解锁 / LOCKED', list.length)
+            + (list.length ? list.map(row).join('') : empty)
+            + (withTip ? '<div class="ach-tip">长按或连击词条，可查看解锁线索</div>' : '');
+        $('achDesc').classList.toggle('with-tip', withTip);
+    }
+    function showArchive(tab){
+        closeHint();
+        if (achQueue.length){ pumpQueue(); return; }   // 有待弹成就时优先弹完
+        if (tab) archiveTab = tab;
+        sfx('archive');
+        $('achTag').textContent   = '[ ACHIEVEMENT / ARCHIVE ]';
+        $('achTitle').textContent = '成就档案';
+        $('achEn').textContent    = 'ACHIEVEMENT ARCHIVE';
+        $('achMeta').textContent  = '本会话已解锁 '+unlocked.size+' / '+Object.keys(ACHS).length+' 项';
+        $('achTabs').hidden = false;
+        renderArchiveList();
+        $('achCard').scrollTop = 0;
         $('achBack').hidden = true;
         $('finaleBtn').hidden = unlocked.size < Object.keys(ACHS).length;
         $('achMask').classList.add('open');
     }
+    $('achTabs').addEventListener('click', e => {
+        const b = e.target.closest('.ach-tab');
+        if (!b) return;
+        archiveTab = b.dataset.tab;
+        closeHint(); clearTap();
+        renderArchiveList();
+        $('achCard').scrollTop = 0;
+    });
     // 本会话轨迹计数，供集齐后的「时序回信」页取用（不写存档、刷新即清零）
     const sessionStats = {signed:0, aborted:0, arrived:0};
     function bumpAchievement(){
@@ -1596,6 +2335,9 @@
         $('hintBody').textContent = ACH_HINTS[k] || '时序不予置评。';
         $('hintMeta').hidden      = !got;
         if (got) $('hintMeta').textContent = '> 本次达成 · ' + a.meta(achInfo[k]);
+        // 只差这一项时，双击它的提示才浮出代签入口；其余提示一律不出现
+        $('hintAlign').hidden = !(k === 'timing' && !got &&
+            unlocked.size === Object.keys(ACHS).length - 1);
         hintOpenedAt = performance.now();
         $('hintMask').classList.add('open');
         sfx('hint');
@@ -1603,9 +2345,19 @@
     function closeHint(){
         clearHintPress();
         clearTap();
+        $('hintAlign').hidden = true;
         $('hintMask').classList.remove('open');
         $('achDesc').querySelectorAll('.hint-active').forEach(el => el.classList.remove('hint-active'));
     }
+    // 接受代签：退掉档案与提示再解锁，让发票能正常派发（pumpQueue 见 achMask 即让位）
+    function acceptAlign(){
+        closeHint();
+        // 词条在成就档案里；档案不退场会挡住 pumpQueue 对发票的派发
+        $('achMask').classList.remove('open');
+        $('achBack').hidden = true; $('finaleBtn').hidden = true;
+        unlockAch('timing', {count:3, fallback:true});
+    }
+    $('hintAlign').addEventListener('click', acceptAlign);
     $('achDesc').addEventListener('pointerdown', e => {
         const el = e.target.closest && e.target.closest('.ach-link, .ach-locked');
         clearHintPress();
@@ -1639,11 +2391,316 @@
         suppressClickEl = null;
         e.preventDefault(); e.stopImmediatePropagation();
     }, true);
+    /* 5.0：回声提示壳——主标题与两处摩斯信号共用同一张卡，表头恒为 [ ECHO / 回声 ]，只换正文 */
+    const ECHO_TEXT = {
+        title:   '一扇石门，等你念出那句老咒语。',
+        time:    '即使你听不见，它也在说话。',
+        present: '它一直在眨眼，点短，划长。'
+    };
+    const ECHO_NAME = { title:'速通攻略', time:'时隙留痕', present:'时隙留痕' };
+    function openEchoNote(kind){
+        closeHint();
+        $('hintTag').textContent   = '[ ECHO / 回声 ]';
+        $('hintName').textContent  = ECHO_NAME[kind] || ECHO_NAME.title;
+        $('hintEn').textContent    = 'CHRONO MACHINE';
+        $('hintBody').textContent  = ECHO_TEXT[kind] || ECHO_TEXT.title;
+        $('hintMeta').hidden       = true;
+        hintOpenedAt = performance.now();
+        $('hintMask').classList.add('open');
+        sfx('hint');
+    }
+    // 与词条线索同款手势：500ms 长按 / 280ms 内连点两下，10px 移动容差；不新增 UI、热区或 aria
+    function bindEchoGesture(el, kind){
+        if (!el) return;
+        let hold = null, start = null, suppressUntil = 0, lastAt = -1e9, lastPos = null;
+        const clearHold = () => { if (hold !== null){ clearTimeout(hold); hold = null; } start = null; };
+        el.addEventListener('pointerdown', e => {
+            suppressUntil = 0;   // 新的一次按下即新手势，不继承上轮长按的吞点击时限
+            clearHold(); start = {x:e.clientX, y:e.clientY};
+            hold = setTimeout(() => { hold = null; suppressUntil = performance.now() + 400;
+                clearHold(); openEchoNote(kind); }, 500);
+        });
+        el.addEventListener('pointermove', e => {
+            if (hold && start && Math.hypot(e.clientX-start.x, e.clientY-start.y) > 10) clearHold();
+        });
+        ['pointerup','pointercancel','pointerleave'].forEach(ev => el.addEventListener(ev, clearHold));
+        el.addEventListener('click', e => {
+            const now = performance.now();
+            // 长按抬手那一下可能落到新弹出的遮罩上，吞不掉；故按时限失效，不残留状态
+            if (now < suppressUntil){ suppressUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); return; }
+            suppressUntil = 0;
+            if (lastPos && now - lastAt <= 280 && Math.hypot(e.clientX-lastPos.x, e.clientY-lastPos.y) <= 12){
+                lastAt = -1e9; lastPos = null;
+                clearHold(); openEchoNote(kind); return;
+            }
+            lastAt = now; lastPos = {x:e.clientX, y:e.clientY};
+        });
+    }
+    // 直接挂在文字与图标上：顶栏 SYS.ONLINE（文字＋圆点）= PRESENT；成就卡头部（◈＋文字）= TIME
+    bindEchoGesture(document.querySelector('.bar > span:first-child'), 'present');
+    bindEchoGesture(document.querySelector('#achCard .badge'), 'time');
+    ['achTag','achTitle','achEn'].forEach(id => bindEchoGesture($(id), 'time'));
+    let titleHold = null;
+    const openTitleNote = () => openEchoNote('title');
+    $('brandTitle').addEventListener('pointerdown', () => {
+        clearTimeout(titleHold);
+        titleHold = setTimeout(openTitleNote, 500);
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev =>
+        $('brandTitle').addEventListener(ev, () => { clearTimeout(titleHold); titleHold = null; })
+    );
+    $('brandTitle').addEventListener('dblclick', e => {
+        e.preventDefault(); clearTimeout(titleHold); titleHold = null; openTitleNote();
+    });
     $('hintAck').addEventListener('click', closeHint);
     $('hintMask').addEventListener('click', e => {
         // 弹出瞬间的抬手 click 可能落到这层遮罩上，先挡一小段时间免得刚弹就关
         if (e.target === $('hintMask') && performance.now() - hintOpenedAt > 350) closeHint();
     });
+
+    /* ---------------- 5.0 慢递彩蛋：TIME 信封 / PRESENT 胶片 ----------------
+       与「芝麻开门」并列的口令分支；不签发、不计入、不进成就队列、不写 output。
+       形状与文案沿用预览页定稿；第二页内容待定，贴票 / 过片为临时承载动作。 */
+    (function slowPost(){
+        const CODE = {TIME:['-','..','--','.'],PRESENT:['.--.','.-.','.','...','.','-.','-']};
+        const $s = id => document.getElementById(id);
+        const LETTER_STORE = 'chrono_letter_v5';
+        let kind = null, word = '', stamped = false, timer = null, fromPast = false, pastText = '';
+        // 稿纸随字自动延长：textarea 高度贴合内容，纸卡与横线层按同一高度铺开
+        // 高度同步统一压到下一帧，连续打字/IME 组字/一次大粘贴都只做一次强制布局
+        let heightRaf = 0;
+        function syncLetterHeightNow(){
+            const t = $s('sLetter');
+            t.style.height = '0px';
+            const h = Math.max(607, t.scrollHeight);
+            t.style.height = h + 'px';
+            $s('slowPage').querySelector('.p-content').classList.toggle('sheet-huge', h > 19000);
+        }
+        function syncLetterHeight(){
+            if (heightRaf) return;
+            heightRaf = requestAnimationFrame(() => { heightRaf = 0; syncLetterHeightNow(); });
+        }
+        function loadLetter(){ try{ return JSON.parse(localStorage.getItem(LETTER_STORE) || 'null'); }catch(e){ return null; } }
+        function saveLetter(d){ try{ localStorage.setItem(LETTER_STORE, JSON.stringify(d)); }catch(e){} }
+        // 到点联动用：只有「已保存且未投递」的信会在抵达时送达
+        window.letterPending = () => { const d = loadLetter(); return !!(d && d.text && d.text.trim() && !d.delivered); };
+        function inkHtml(w){
+            return CODE[w].map(letters =>
+                '<span class="ltr">'+letters.split('').map(c =>
+                    '<i class="'+(c==='.'?'d':'h')+'"></i>').join('')+'</span>'
+            ).join('<span class="lg"></span>');
+        }
+        function putStamp(){
+            const slot = $s('slot'); if (!slot) return;
+            slot.style.visibility = 'hidden';
+            const st = document.createElement('div');
+            st.className = 'stamp';
+            st.innerHTML = '<span class="sym"></span><span class="val">POSTAGE</span><span class="post">∞·邮资已付</span>';
+            slot.parentNode.appendChild(st);
+        }
+        function envHtml(opt){
+            const past = !!(opt && opt.fromPast), pre = !!(opt && opt.stamped);
+            return '<div class="env">'+
+                '<div class="env-flap"><span class="f-in"><span class="f-tag">SLOW POST · 慢递</span>'+
+                  '<span class="f-no">No. 0002</span></span>'+
+                  '<div class="f-sub">'+(past ? '[ FROM PAST ] · DELIVERED' : '[ EGG SIGNAL ] · LOCAL POST')+'</div></div>'+
+                '<div class="env-body">'+
+                  '<div class="e-inner">'+
+                    '<div class="e-word">'+word+'</div>'+
+                    '<div class="e-ink">'+inkHtml(word)+'</div>'+
+                    '<div class="e-rule"></div>'+
+                    '<div class="e-copy">不必急，<br>该来的，自会抵达。</div>'+
+                    (past ? '<div class="e-meta">&gt; '+word+' · 过去的自己寄来的信</div>' : '')+
+                    '<div class="e-to">TO: <b>未指定的未来</b></div>'+
+                  '</div>'+
+                  '<div class="env-side">'+
+                    '<div class="stamp-slot" id="slot"><span class="ph">STAMP<br>待贴</span></div>'+
+                    '<div class="e-acts">'+
+                      '<button type="button" class="affix" id="affix"><span class="btn-lbl">'+(pre ? '▸ 拆信 / OPEN' : '▸ 贴上邮票 / AFFIX')+'</span></button>'+
+                      '<span class="e-ack" id="slowAck"><span class="btn-lbl">▸ 再看一遍 / REPLAY</span></span>'+
+                    '</div>'+
+                  '</div>'+
+                '</div>'+
+              '</div>';
+        }
+        function filmHtml(){
+            return '<div class="film" id="film">'+
+                '<div class="film-edge top"><div class="f-ink">'+inkHtml(word)+'</div></div>'+
+                '<div class="film-main">'+
+                  '<div class="cell"></div>'+
+                  '<div class="cell"><div class="c-in c-word-frame">'+
+                    '<div class="c-word">'+word+'</div>'+
+                    '<div class="c-star"></div>'+
+                    '<div class="c-tag">[ EGG SIGNAL ]<br>LOCAL FILM</div>'+
+                    
+                  '</div><span class="c-fr">FR.01</span></div>'+
+                  '<div class="cell"><div class="c-in c-desc-frame">'+
+                    '<div class="c-copy">光落在这一帧，<br>停在这里就好。</div>'+
+                    '<div class="c-to">EXPOSURE:<br>未曝光</div>'+
+                  '</div><span class="c-fr">FR.02</span></div>'+
+                  '<div class="cell"><div class="c-in c-btn-frame">'+
+                    '<div class="c-btn"><span class="btn-lbl">▸ 放映 / PROJECT</span></div>'+
+                    '<div class="c-ack"><span class="btn-lbl">▸ 再看一遍 / REPLAY</span></div>'+
+                  '</div><span class="c-fr">FR.03</span></div>'+
+                  '<div class="cell"></div>'+
+                '</div>'+
+                '<div class="film-edge bottom"></div>'+
+              '</div>';
+        }
+        function clearTimer(){ if (timer){ clearTimeout(timer); timer = null; } }
+        let fxBeforePage = null;   // 进彩蛋页前的特效总开关，退出时原样恢复
+        function closePage(){
+            $s('slowPage').classList.remove('open','paper','reel','editing','shooting','held');
+            $s('letterMask').classList.remove('open');
+            $s('shotModal').classList.remove('open');
+            $s('saveCard').classList.remove('on'); $s('saveCard').hidden = true;
+            if (window.presentShotsSync) window.presentShotsSync();
+            if (heightRaf){ cancelAnimationFrame(heightRaf); heightRaf = 0; }
+            $s('slowPage').querySelector('.p-content').classList.remove('sheet-huge');
+            $s('sLetter').blur(); $s('sLetter').style.height = '';
+            unmountFx();
+            if (fxBeforePage !== null){ fwEnabled = fxBeforePage; fxBeforePage = null; syncFxBar(); }
+        }
+        // 形态：信封是横线信纸（输入框可无限延长），胶片是放映频闪；信纸页两行占位已删
+        function pageMode(k){
+            $s('slowPage').classList.remove('paper','reel');
+            $s('slowPage').classList.add(k === 'film' ? 'reel' : 'paper');
+            // 信纸页副标在 TIME 之上；胶片页仍保持大字在上、副标在下
+            const content = $s('slowPage').querySelector('.p-content');
+            const en = $s('sEn'), mark = $s('sMark');
+            if (k === 'film'){
+                if (en.nextElementSibling === mark) content.insertBefore(mark, en);
+                $s('slowPage').querySelector('.p-todo').innerHTML = '&gt; 画格内容待定 / FRAME PENDING';
+            } else if (mark.nextElementSibling === en) content.insertBefore(en, mark);
+        }
+        function setupLetter(){
+            const t = $s('sLetter');
+            if (kind === 'film'){ t.value = ''; t.readOnly = true; t.placeholder = ''; t.style.height = ''; return; }
+            if (fromPast){ t.value = pastText; t.readOnly = true; t.placeholder = ''; }
+            else {
+                const d = loadLetter();
+                t.value = (d && !d.delivered && d.text) || '';
+                t.readOnly = false; t.placeholder = '> 写点什么 / WRITE TO THE FUTURE';
+            }
+        }
+        function closeSlow(){
+            clearTimer(); closePage();
+            $s('slowMask').className = ''; $s('slowBox').innerHTML = '';
+            kind = null; stamped = false; fromPast = false; pastText = '';
+        }
+        function replay(){
+            const k = kind;
+            if (!k) return;
+            const o = {stamped:(k==='film'?false:stamped), fromPast:fromPast, text:pastText};
+            clearTimer(); closeSlow(); openSlow(k, o);
+        }
+        function goPage(){
+            $s('sMark').textContent = word;
+            $s('sTag').textContent = kind === 'film'
+                ? '[ STILL FRAME / 定格 ] · PAGE 02'
+                : (fromPast ? '[ SLOW POST / 慢递 ] · DELIVERED' : '[ SLOW POST / 慢递 ] · PAGE 02');
+            $s('sEn').textContent = kind === 'film'
+                ? 'LOCAL FILM / FRAME HELD'
+                : (fromPast ? 'FROM PAST / DELIVERED' : 'SLOW POST / RECEIVED');
+            if (kind === 'film') $s('sLine').innerHTML = '&gt; 胶片已过片 · <span>画格已显影</span>';
+            pageMode(kind);
+            setupLetter();
+            $s('slowPage').classList.add('open');
+            if (kind !== 'film') syncLetterHeightNow();   // 显示后再量，隐藏态 scrollHeight 为 0
+            // 彩蛋页面特效默认关闭：存下终章状态再拨到关，退出时恢复；fxSet 勾选项不动
+            if (fxBeforePage === null) fxBeforePage = fwEnabled;
+            fwEnabled = false; syncFxBar();
+            // 与终章共用同一套叠加状态：不在此处改动任何 fxSet 项
+            mountFx('slowPage');
+            startFx();
+            if (window.presentShotsSync) window.presentShotsSync();
+        }
+        function affix(){
+            if (!kind) return;
+            if (kind === 'film'){
+                if (stamped) return;
+                stamped = true;
+                $s('film').classList.add('rolling');
+                const b = $s('slowBox').querySelector('.c-btn');
+                b.classList.add('done'); b.innerHTML = '<span class="btn-lbl">✓ 胶片已过片</span>';
+                sfx('ach');
+                timer = setTimeout(goPage, 900);
+                return;
+            }
+            // 到点送达的信封已贴过票：点「▸ 拆信 / OPEN」进只读信纸页
+            if (fromPast){ clearTimer(); sfx('hint'); timer = setTimeout(goPage, 500); return; }
+            if (stamped) return;
+            stamped = true;
+            // 邮票与空缺同父级同原点同尺寸；隐藏而非移除，右列高度不变
+            putStamp();
+            const b = $s('affix');
+            b.disabled = true; b.textContent = '✓ 邮票已贴';
+            sfx('ach');
+            timer = setTimeout(goPage, 900);
+        }
+        function openSlow(k, opt){
+            opt = opt || {};
+            kind = k; word = k === 'film' ? 'PRESENT' : 'TIME';
+            stamped = !!opt.stamped; fromPast = !!opt.fromPast; pastText = opt.text || '';
+            clearTimer(); closePage();
+            $s('sMark').textContent = word;
+            $s('sTag').textContent = k === 'film'
+                ? '[ STILL FRAME / 定格 ] · PAGE 02'
+                : (fromPast ? '[ SLOW POST / 慢递 ] · DELIVERED' : '[ SLOW POST / 慢递 ] · PAGE 02');
+            $s('sEn').textContent = k === 'film'
+                ? 'LOCAL FILM / FRAME HELD'
+                : (fromPast ? 'FROM PAST / DELIVERED' : 'SLOW POST / RECEIVED');
+            if (k === 'film') $s('sLine').innerHTML = '&gt; 胶片已过片 · <span>画格已显影</span>';
+            pageMode(k);
+            $s('slowBox').innerHTML = k === 'film' ? filmHtml() : envHtml(opt);
+            if (k !== 'film' && opt.stamped) putStamp();
+            $s('slowMask').className = 'open';
+            $s('slowMask').setAttribute('aria-label', k === 'film' ? '斜置电影胶片' : '慢递信封');
+            if (k === 'film'){
+                // 只有「▸ 放映 / PROJECT」能过片；胶片本体只是视觉载体，点它不进第二页
+                $s('slowBox').querySelector('.c-btn').addEventListener('click', affix);
+                // 再看一遍：重放当前彩蛋（含入场动画），与信封同义
+                $s('slowBox').querySelector('.c-ack').addEventListener('click', replay);
+            }
+            else {
+                $s('affix').addEventListener('click', affix);
+                $s('slowAck').addEventListener('click', replay);
+            }
+            sfx('hint');
+        }
+        // 到点联动：标记已投递，弹「贴过邮票版」信封；拆信见过去的自己寄来的信
+        window.openPastLetter = function(){
+            const d = loadLetter();
+            if (!d || !d.text || !d.text.trim() || d.delivered) return;
+            d.delivered = true; saveLetter(d);
+            openSlow('time', {stamped:true, fromPast:true, text:d.text});
+        };
+        // 返回弹窗：确认是否把这封信保存并寄出
+        function closeLetterAsk(){ $s('letterMask').classList.remove('open'); }
+        function askBack(){
+            if (!$s('slowPage').classList.contains('paper')){ closePage(); return; }
+            if (fromPast){ closePage(); return; }   // 只读回信无需确认
+            $s('letterMask').classList.add('open');
+        }
+        window.openSlow = openSlow;
+        window.closeSlow = closeSlow;
+        window.closeSlowPage = closePage;
+        window.askLetterBack = askBack;
+        $s('slowVeil').addEventListener('click', closeSlow);
+        $s('slowMask').addEventListener('click', e => { if (e.target === $s('slowMask')) closeSlow(); });
+        $s('sBack').addEventListener('click', askBack);
+        $s('ltSave').addEventListener('click', () => {
+            saveLetter({text:$s('sLetter').value, savedAt:Date.now(), delivered:false});
+            sfx('ach'); closeLetterAsk(); closePage();
+        });
+        $s('ltDiscard').addEventListener('click', () => { closeLetterAsk(); closePage(); });
+        $s('ltCancel').addEventListener('click', closeLetterAsk);
+        $s('letterMask').addEventListener('click', e => { if (e.target === $s('letterMask')) closeLetterAsk(); });
+        $s('sLetter').addEventListener('focus', () => $s('slowPage').classList.add('editing'));
+        $s('sLetter').addEventListener('blur', () => $s('slowPage').classList.remove('editing'));
+        // 不限制字数：每写一行，输入框与纸卡一起长高，横线层同步补画
+        $s('sLetter').addEventListener('input', syncLetterHeight);
+    })();
 
     /* ---------------- 集齐全部成就后的终章页：时序回信 ---------------- */
     // 独立全屏页面，不是弹窗；逐行打印本会话真实轨迹，末尾留白
@@ -1711,9 +2768,9 @@
         return c;
     }
     function fwResize(){
-        const c = $('fnFireworks'), m = $('finaleMask');
+        const c = $('fnFireworks'), vp = fxViewport();
         if (!c || !c.getContext) return;
-        fwW = m.clientWidth; fwH = m.clientHeight;
+        fwW = vp.w; fwH = vp.h;
         fwCols = Math.max(1, Math.ceil(fwW / FW_CELL));
         fwRows = Math.max(1, Math.ceil(fwH / FW_CELL));
         c.width = fwCols; c.height = fwRows;
@@ -1844,12 +2901,12 @@
                      '#f9c6ff','#e2f0cb','#ffffff','#f7ede2'];
     let ptRaf = null, ptParts = [], ptCtx = null, ptCols = 0, ptRows = 0, ptTick = 0, ptPool = [];
     function ptResize(){
-        const c = $('fnPetals'), m = $('finaleMask');
+        const c = $('fnPetals'), vp = fxViewport();
         if (!c || !c.getContext) return;
-        ptCols = Math.max(1, Math.ceil(m.clientWidth / PT_CELL));
-        ptRows = Math.max(1, Math.ceil(m.clientHeight / PT_CELL));
+        ptCols = Math.max(1, Math.ceil(vp.w / PT_CELL));
+        ptRows = Math.max(1, Math.ceil(vp.h / PT_CELL));
         c.width = ptCols; c.height = ptRows;
-        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        c.style.width = vp.w+'px'; c.style.height = vp.h+'px';
         ptCtx = c.getContext('2d');
         if (ptCtx) ptCtx.imageSmoothingEnabled = false;
     }
@@ -1922,12 +2979,12 @@
     let stRaf = null, stStars = [], stMeteors = [], stCtx = null,
         stCols = 0, stRows = 0, stTick = 0, stNext = 0;
     function stResize(){
-        const c = $('fnStars'), m = $('finaleMask');
+        const c = $('fnStars'), vp = fxViewport();
         if (!c || !c.getContext) return;
-        stCols = Math.max(1, Math.ceil(m.clientWidth / ST_CELL));
-        stRows = Math.max(1, Math.ceil(m.clientHeight / ST_CELL));
+        stCols = Math.max(1, Math.ceil(vp.w / ST_CELL));
+        stRows = Math.max(1, Math.ceil(vp.h / ST_CELL));
         c.width = stCols; c.height = stRows;
-        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        c.style.width = vp.w+'px'; c.style.height = vp.h+'px';
         stCtx = c.getContext('2d');
         if (stCtx) stCtx.imageSmoothingEnabled = false;
     }
@@ -2041,12 +3098,12 @@
     let rnRaf = null, rnDrops = [], rnRipples = [], rnCtx = null,
         rnCols = 0, rnRows = 0, rnTick = 0, rnPool = [];
     function rnResize(){
-        const c = $('fnRain'), m = $('finaleMask');
+        const c = $('fnRain'), vp = fxViewport();
         if (!c || !c.getContext) return;
-        rnCols = Math.max(1, Math.ceil(m.clientWidth / RA_CELL));
-        rnRows = Math.max(1, Math.ceil(m.clientHeight / RA_CELL));
+        rnCols = Math.max(1, Math.ceil(vp.w / RA_CELL));
+        rnRows = Math.max(1, Math.ceil(vp.h / RA_CELL));
         c.width = rnCols; c.height = rnRows;
-        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        c.style.width = vp.w+'px'; c.style.height = vp.h+'px';
         rnCtx = c.getContext('2d');
         if (rnCtx) rnCtx.imageSmoothingEnabled = false;
     }
@@ -2146,15 +3203,158 @@
         rnRaf = requestAnimationFrame(loop);
     }
 
+    /* 泡泡：像素格气泡，多色调色板、薄壁空心环，双频飘动 / 浮沉，半途或到顶破成几点碎光，到顶破成几点碎光 */
+    const BB_CELL = 3;   // 与 FW/PT/ST/RA 同为 3px 网格，跨页面、跨特效尺度一致
+    const BB_POP = .0018; // 每帧中途破裂概率（入场 120 帧内不破）
+    const BB_BIG_GAP = 300;  // 雷霆大泡：约 5 秒一枚（帧时钟 + 轻抖动），页面停留不久也能看见
+    const BB_BIG_POP = .0045; // 大泡更容易中途炸开，驻留短一点，不堵住下一枚的判定
+    const BB_SUPER_POP = .006; // 超级泡炸得更快，别让旧泡占位把 10 秒节奏拖长
+    const BB_SUPER_GAP = 600; // 超级雷霆大泡：约 10 秒一枚（固定帧间隔 + 轻抖动），且同屏最多一枚
+    const BB_HUES = ['#7ee8fa','#ffd166','#ff8fab','#a29bfe','#55efc4',
+                     '#ffffff','#c8ffd4','#f3a6ff','#48dbfb','#ffe66d'];
+    let bbCtx = null, bbW = 0, bbH = 0, bbCols = 0, bbRows = 0,
+        bbRaf = null, bbList = [], bbParts = [], bbTick = 0, bbPals = [], bbBigDue = 0, bbSuperDue = 0;
+    function bbResize(){
+        const c = $('fnBubbles'), vp = fxViewport();
+        if (!c || !c.getContext) return;
+        bbW = vp.w; bbH = vp.h;
+        bbCols = Math.max(1, Math.ceil(bbW / BB_CELL));
+        bbRows = Math.max(1, Math.ceil(bbH / BB_CELL));
+        c.width = bbCols; c.height = bbRows;
+        c.style.width = bbW+'px'; c.style.height = bbH+'px';
+        bbCtx = c.getContext('2d');
+    }
+    // 单色像素圆环：每枚泡只用一套 5 级调色板，内部透底、左上补一枚高光
+    function bbDraw(x, y, r, pal, lv){
+        const rr = Math.round(r), cx = Math.round(x), cy = Math.round(y);
+        for (let dy=-rr; dy<=rr; dy++) for (let dx=-rr; dx<=rr; dx++){
+            const d = Math.sqrt(dx*dx + dy*dy);
+            if (d > rr+.3) continue;
+            if (d > rr-.72){                              // 再收薄：亮壁只留最外一圈，角上内圈压暗，单连通不断口
+                const bridge = d <= rr-.15;                 // 角落连接格用暗一级，视觉上壁更薄而不留断口
+                bbCtx.fillStyle = bridge ? pal[Math.min(4, lv+2)]
+                    : (dy < -rr*.45 && dx < 0) ? pal[Math.max(0, lv-1)]
+                    : (dy > rr*.45 && dx > rr*.45) ? pal[Math.min(4, lv+2)]   // 右下角一两格暗点，落在环上
+                    : pal[lv];
+                bbCtx.fillRect(cx+dx, cy+dy, 1, 1);
+            }
+        }
+        bbCtx.fillStyle = pal[0];
+        bbCtx.fillRect(cx-Math.round(rr*.45), cy-Math.round(rr*.45), 1, 1);
+    }
+    function bbBurst(b, quiet){
+        // 水花：比原版多一两粒、溅得稍开、起始用最亮一级，仍是单格实色像素
+        // 雷霆大泡碎得更开、粒数更多，但仍与本泡同色
+        const big = !!b.big, sup = !!b.super;
+        const n = sup ? 18 + Math.floor(Math.random()*7) : big ? 11 + Math.floor(Math.random()*4) : 5 + Math.floor(Math.random()*3);
+        for (let i=0;i<n;i++){
+            const a = Math.PI*2*i/n + Math.random()*.5;
+            const sp = (sup ? .95 : big ? .72 : .52) + Math.random()*.16;
+            bbParts.push({x:b.x, y:b.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-.2,
+                life:17, pal:b.pal});
+        }
+        if (!quiet) sfxThrottled('fxBubbles', 3600);
+    }
+    // 显示用的横向位置：双频摆动 + 漂移，绘制与点破命中测试共用同一公式
+    function bbDrawX(b){
+        return b.x + Math.sin(b.life*b.freq + b.ph)*b.amp + Math.sin(b.life*.014 + b.ph2)*1.8;
+    }
+    function startBubbles(){
+        stopBubbles();
+        if (!fwEnabled || typeof requestAnimationFrame === 'undefined') return;
+        const cs = getComputedStyle(document.documentElement);
+        bbPals = [...new Set(BB_HUES.concat(
+            ['--accent','--warn','--text','--red','--dim'].map(k => (cs.getPropertyValue(k) || '').trim())
+        ).map(x => String(x).toLowerCase()).filter(Boolean))].map(c => fwPalette(c));
+        bbResize(); if (!bbCtx) return;
+        bbList = []; bbParts = []; bbTick = 0;
+        bbBigDue = 180;                                       // 开场 3 秒来第一枚雷霆
+        bbSuperDue = 480 + Math.floor(Math.random()*120);   // 开场 8~10 秒来第一枚超级
+        // 每枚泡泡独立摆幅/频率/漂移：双频叠加 + 缓慢横向漂移，轨迹不再是竖直正弦线
+        const spawn = (y, big, sup) => bbList.push({x:8+Math.random()*Math.max(1,bbCols-16), y:y,
+            r: sup ? 15+Math.floor(Math.random()*3) : big ? 8+Math.floor(Math.random()*3) : 3+Math.floor(Math.random()*3),
+            v: sup ? .22+Math.random()*.06 : big ? .30+Math.random()*.10 : .34+Math.random()*.22,
+            amp: sup ? .4+Math.random()*.5 : big ? .8+Math.random()*1.2 : 1.8+Math.random()*2.6,
+            freq:.012+Math.random()*.022,
+            ph:Math.random()*6.28, ph2:Math.random()*6.28,
+            drift:(Math.random()-.5)*(sup ? .018 : big ? .035 : .075), life:0,
+            big:!!big, super:!!sup, pal:bbPals[Math.floor(Math.random()*bbPals.length)]});
+        // 进场先撒一层，不必等气泡从底部慢慢爬上来
+        for (let i=0;i<10;i++){ spawn(bbRows*Math.random()); bbList[bbList.length-1].life = Math.floor(Math.random()*40); }
+        const loop = () => {
+            bbCtx.clearRect(0, 0, bbCols, bbRows);
+            bbTick++;
+            if (bbTick % 9 === 0 && bbList.length < 26) spawn(bbRows+3);
+            // 雷霆大泡：按帧时钟约 5 秒一枚（同屏最多两枚，超级泡不计入）
+            if (bbTick >= bbBigDue){
+                if (bbList.filter(b => b.big && !b.super).length < 2){
+                    spawn(bbRows+5, true);
+                    bbBigDue = bbTick + BB_BIG_GAP + Math.floor(Math.random()*60) - 30;   // 4.5~5.5 秒
+                } else bbBigDue = bbTick + 30;   // 被同屏上限挡住：半秒后再试，不让间隔翻倍
+            }
+            // 超级雷霆大泡：按帧时钟约 10 秒一枚（同屏最多一枚；旧泡未破则到期即补）
+            if (bbTick >= bbSuperDue){
+                if (!bbList.some(b => b.super)){
+                    spawn(bbRows+6, true, true);
+                    bbSuperDue = bbTick + BB_SUPER_GAP + Math.floor(Math.random()*120) - 60;   // 9~11 秒
+                } else bbSuperDue = bbTick + 30;
+            }
+            bbList = bbList.filter(b => {
+                b.life++;
+                b.x += b.drift;
+                if (b.x < 4 || b.x > bbCols-4) b.drift *= -1;   // 飘到边缘轻轻折回
+                b.y -= b.v * (.9 + .2*Math.sin(b.life*b.freq*.7 + b.ph2));   // 浮沉有快有慢
+                const x = bbDrawX(b);
+                // 到顶、寿终，或半途自己破掉：三种都走同一套碎光
+                if (b.y < -b.r-2 || b.life > 900 ||
+                    (b.life > 120 && Math.random() < (b.super ? BB_SUPER_POP : b.big ? BB_BIG_POP : BB_POP))){
+                    bbBurst({x:x, y:Math.max(0,b.y), pal:b.pal, big:b.big, super:b.super}); return false;
+                }
+                // 淡入淡出靠调色板级数换色，不用 alpha 渐变，跟其余像素特效同族
+                const fade = Math.max(0, Math.min(1, b.life/16, (bbRows+4-b.y)/14));
+                bbDraw(x, b.y, b.r, b.pal, fade>.8 ? 1 : fade>.5 ? 2 : 3);
+                return true;
+            });
+            bbParts = bbParts.filter(p => {
+                p.x += p.vx; p.y += p.vy; p.life--;
+                if (p.life <= 0) return false;
+                bbCtx.fillStyle = p.pal[Math.min(4, Math.floor((17-p.life)/6))];
+                bbCtx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+                return true;
+            });
+            bbRaf = requestAnimationFrame(loop);
+        };
+        bbRaf = requestAnimationFrame(loop);
+    }
+    function stopBubbles(){
+        if (bbRaf !== null){ cancelAnimationFrame(bbRaf); bbRaf = null; }
+        bbList = []; bbParts = [];
+        const c = $('fnBubbles');
+        if (c && c.getContext && bbCtx) bbCtx.clearRect(0, 0, c.width, c.height);
+    }
+
     /* ---------------- 效果统一调度：下拉多选，可叠加 ---------------- */
     const FX_DEFS = [
         {key:'fireworks', canvas:'fnFireworks', start:startFireworks, stop:stopFireworks, resize:fwResize, raf:()=>fwRaf},
         {key:'petals',    canvas:'fnPetals',    start:startPetals,    stop:stopPetals,    resize:ptResize, raf:()=>ptRaf},
         {key:'stars',     canvas:'fnStars',     start:startStars,     stop:stopStars,     resize:stResize, raf:()=>stRaf},
-        {key:'rain',      canvas:'fnRain',      start:startRain,      stop:stopRain,      resize:rnResize, raf:()=>rnRaf}
+        {key:'rain',      canvas:'fnRain',      start:startRain,      stop:stopRain,      resize:rnResize, raf:()=>rnRaf},
+        {key:'bubbles',   canvas:'fnBubbles',   start:startBubbles,   stop:stopBubbles,   resize:bbResize, raf:()=>bbRaf}
     ];
-    const fxSet = {fireworks:true, petals:false, stars:false, rain:false};
+    const fxSet = {fireworks:true, petals:false, stars:false, rain:false, bubbles:false}; // 两页同一套叠加状态，切页不突变
     function fxCount(){ return FX_DEFS.filter(d => fxSet[d.key]).length; }
+    function fxVisible(){ return $('finaleMask').classList.contains('open') || $('slowPage').classList.contains('open'); }
+    // 所有效果共用同一视口盒：画布层 inset:0 覆盖宿主 padding box，与宿主 padding 值无关
+    function fxViewport(){ const l = $('fxLayer'); return {w:l.clientWidth, h:l.clientHeight}; }
+    function mountFx(hostId){
+        const l = $('fxLayer'), host = $(hostId);
+        if (l.parentElement !== host) host.appendChild(l);
+        l.classList.add('on');
+    }
+    function unmountFx(){
+        stopFx(); setFxPop(false);
+        $('fxLayer').classList.remove('on');
+    }
     function stopFx(){ FX_DEFS.forEach(d => d.stop()); }
     function startFx(){
         stopFx();
@@ -2171,25 +3371,27 @@
         if (d.raf() === null) d.start();
     }
     function setFxPop(open){
-        $('fnFxPop').hidden = !open;
+        $('fnFxPop').hidden = !open; $('spFxPop').hidden = !open;
         $('fnFxSel').setAttribute('aria-expanded', open ? 'true' : 'false');
+        $('spFxSel').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
     function syncFxBar(){
-        $('fnFxSel').textContent = '▾ 特效 ' + fxCount() + ' / ' + FX_DEFS.length;
-        const b = $('fnFwToggle');
-        b.textContent = fwEnabled ? '✦ 开 / ON' : '✦ 关 / OFF';
-        b.classList.toggle('off', !fwEnabled);
-        $('fnFxPop').querySelectorAll('.fx-opt').forEach(el => {
+        const label = '▾ 特效 ' + fxCount() + ' / ' + FX_DEFS.length;
+        $('fnFxSel').textContent = label; $('spFxSel').textContent = label;
+        ['fnFwToggle','spFwToggle'].forEach(id => {
+            const b = $(id);
+            b.textContent = fwEnabled ? '✦ 开 / ON' : '✦ 关 / OFF';
+            b.classList.toggle('off', !fwEnabled);
+        });
+        document.querySelectorAll('#fnFxPop .fx-opt, #spFxPop .fx-opt').forEach(el => {
             const on = !!fxSet[el.dataset.fx];
             el.classList.toggle('on', on);
             el.querySelector('.dia').textContent = on ? '◈' : '◇';
         });
     }
-    $('fnFxSel').addEventListener('click', e => {
-        e.stopPropagation();
-        setFxPop($('fnFxPop').hidden);
-    });
-    $('fnFxPop').addEventListener('click', e => {
+    $('fnFxSel').addEventListener('click', e => { e.stopPropagation(); setFxPop($('fnFxPop').hidden); });
+    $('spFxSel').addEventListener('click', e => { e.stopPropagation(); setFxPop($('spFxPop').hidden); });
+    ['fnFxPop','spFxPop'].forEach(id => $(id).addEventListener('click', e => {
         const opt = e.target.closest && e.target.closest('.fx-opt');
         if (!opt) return;
         const k = opt.dataset.fx;
@@ -2200,17 +3402,70 @@
             sfxLast[kind] = performance.now();   // 标志音刚响，环境音隔一会儿再来
             sfx(kind);
         } else sfx('key');
-        if ($('finaleMask').classList.contains('open')) applyFxOne(k);
-    });
-    $('fnFwToggle').addEventListener('click', () => {
+        if (fxVisible()) applyFxOne(k);
+    }));
+    ['fnFwToggle','spFwToggle'].forEach(id => $(id).addEventListener('click', () => {
         fwEnabled = !fwEnabled;
         syncFxBar();
-        if ($('finaleMask').classList.contains('open')) startFx();
-    });
-    $('fnSfxBtn').addEventListener('click', () => setSfx(!sfxOn));
+        if (fxVisible()) startFx();
+    }));
+    ['fnSfxBtn','spSfxBtn'].forEach(id => $(id).addEventListener('click', () => setSfx(!sfxOn)));
     syncFxBar();
+    /* 点破泡泡：命中当前正在飘的某一枚，当场碎成碎光 + 短啵声；
+       未命中时事件照常穿透，点空白关页、工具栏、字幕跳过都不受影响。
+       画布层是 pointer-events:none，故在 document 捕获阶段做格坐标命中测试。 */
+    let bbTapGuard = 0, bbReadonlyT = 0;
+    function bbPopAt(cx, cy){
+        if (!fxSet.bubbles || !fwEnabled || bbRaf === null || !bbList.length || !fxVisible()) return false;
+        const r = $('fxLayer').getBoundingClientRect();
+        if (!r.width || !r.height) return false;
+        const gx = (cx - r.left) / r.width * bbCols, gy = (cy - r.top) / r.height * bbRows;
+        let best = -1, bd = 1e9;
+        bbList.forEach((b, i) => {
+            const d = Math.hypot(gx - bbDrawX(b), gy - b.y);
+            if (d < bd){ bd = d; best = i; }
+        });
+        if (best < 0 || bd > bbList[best].r + 2) return false;   // 手指容差 2 格(6px)
+        const b = bbList[best];
+        bbBurst({x:bbDrawX(b), y:b.y, pal:b.pal, big:b.big, super:b.super}, true);
+        bbList.splice(best, 1);
+        sfxThrottled('fxTap', 90);
+        return true;
+    }
+    // 吞掉整次手势：少数 WebView 的软键盘/聚焦由 touchstart 或 pointerdown 的默认行为触发，
+    // 只在 click 阶段拦已经来不及，故多个阶段一起挡；信纸输入框再临时 readonly 兜底
+    function bbSwallow(e){
+        e.preventDefault();
+        e.stopPropagation();
+        const t = $('sLetter');
+        if (t && t.tagName === 'TEXTAREA'){
+            if (document.activeElement === t) t.blur();
+            t.setAttribute('readonly', '');
+            clearTimeout(bbReadonlyT);
+            bbReadonlyT = setTimeout(() => t.removeAttribute('readonly'), 600);
+        }
+    }
+    function bbHit(cx, cy, e){
+        if (Date.now() - bbTapGuard < 700){ bbSwallow(e); return; }   // 同一次手势的后续阶段，不重复破泡
+        if (bbPopAt(cx, cy)){ bbTapGuard = Date.now(); bbSwallow(e); }
+    }
+    const bbPt = e => (e.touches && e.touches[0]) ? e.touches[0] : e;
+    ['touchstart','pointerdown','mousedown'].forEach(t =>
+        document.addEventListener(t, e => {
+            if (e.target && e.target.closest && e.target.closest('button, .fx-opt, #fnFxBar, #spFxBar, #fnFxPop, #spFxPop')) return;
+            const p = bbPt(e);
+            bbHit(p.clientX, p.clientY, e);
+        }, {capture:true, passive:false}));
+    // 手势后半段（部分 WebView 在 touchend/pointerup 才聚焦并拉起软键盘）：只拦截，不重复破泡
+    ['touchend','pointerup','mouseup'].forEach(t =>
+        document.addEventListener(t, e => {
+            if (Date.now() - bbTapGuard < 700) bbSwallow(e);
+        }, {capture:true, passive:false}));
+    document.addEventListener('click', e => {
+        if (Date.now() - bbTapGuard < 700){ bbTapGuard = 0; bbSwallow(e); }
+    }, {capture:true, passive:false});
     window.addEventListener('resize', () => {
-        if (!$('finaleMask').classList.contains('open')) return;
+        if (!fxVisible()) return;
         FX_DEFS.forEach(d => { if (fxSet[d.key] && d.raf() !== null) d.resize(); });
     });
     // 钟鸣开场：点开时间胶囊与「再看一遍」共用，字幕重播时音效也跟着铺一次
@@ -2225,8 +3480,11 @@
     function openFinale(){
         if (unlocked.size < Object.keys(ACHS).length) return;
         $('achMask').classList.remove('open');
+        $('eggMask').classList.remove('open');
+        $('alignMask').classList.remove('open');
         $('finaleBtn').hidden = true;
         $('finaleMask').classList.add('open');
+        mountFx('finaleMask');
         finaleIntro();
         playFinale();
         startFx();
@@ -2265,8 +3523,7 @@
     function closeFinale(){
         clearTimeout(finaleTimer);
         finalePlaying = false;
-        stopFx();
-        setFxPop(false);
+        unmountFx();
         $('finaleMask').classList.remove('open');
         showArchive();
     }
@@ -2278,10 +3535,81 @@
         if (!$('fnFxPop').hidden && !$('fnFxBar').contains(e.target)) setFxPop(false);
         if (e.target === $('finaleMask')) closeFinale();
     });
+    $('slowPage').addEventListener('click', e => {
+        if (!$('spFxPop').hidden && !$('spFxBar').contains(e.target)) setFxPop(false);
+    });
 
     let savedTheme = 'matrix';
     try{ savedTheme = localStorage.getItem(THEME_STORE) || 'matrix'; }catch(e){}
     applyTheme(savedTheme);
+
+    /* ---------------- 5.0 摩斯：顶栏点 = PRESENT，成就徽记 = TIME ----------------
+       纯装饰的两个 blink 源换成可解的信号；无点击、无热区、无提示，纯循环 + 长静默定起点。
+       标准间隔：点 1 / 划 3 / 符号间 1 / 字母间 3 / 词间 7 单位，词尾再留 7 单位静默。 */
+    (function morseEngine(){
+        const UNIT = 120;                       // 1 单位 120ms
+        const CODE = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',
+            H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',
+            P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',
+            X:'-..-',Y:'-.--',Z:'--..'};
+        function timeline(word){
+            const seq = [], letters = word.split('');
+            letters.forEach((ch, i) => {
+                const code = CODE[ch];
+                code.split('').forEach((c, j) => {
+                    seq.push({on:true, u:c === '.' ? 1 : 3});
+                    if (j < code.length - 1) seq.push({on:false, u:1});   // 符号间
+                });
+                if (i < letters.length - 1) seq.push({on:false, u:3});     // 字母间
+            });
+            seq.push({on:false, u:7});                                     // 词间
+            seq.push({on:false, u:7});                                     // 起点静默：哪一段切入都能找到词头
+            let t = 0;
+            seq.forEach(s => { s.t = t; t += s.u; });
+            return {seq:seq, total:t};
+        }
+        const SYS  = timeline('PRESENT'), BADGE = timeline('TIME');
+        const dot = document.querySelector('.dot'), badge = document.querySelector('#achCard .badge');
+        const mask = $('achMask');
+        function stateOf(tl, ms){
+            const u = ((ms / UNIT) % tl.total + tl.total) % tl.total;
+            for (let i = 0; i < tl.seq.length; i++){
+                const s = tl.seq[i];
+                if (u >= s.t && u < s.t + s.u) return s.on;
+            }
+            return false;
+        }
+        let sysStart = performance.now(), badgeStart = sysStart;
+        let sysOn = null, badgeOn = false, prevOpen = false, prevTheme = '';
+        function replay(which){
+            const now = performance.now();
+            if (which !== 'badge'){ sysStart = now; sysOn = null; }
+            if (which !== 'sys'){ badgeStart = now; badgeOn = false; badge.classList.remove('morse-lit'); }
+        }
+        // 每 25ms 只做状态比较，状态不变不写 DOM；切主题 / 开卡 / 回前台各自从头播
+        function tick(){
+            const now = performance.now();
+            const theme = document.documentElement.getAttribute('data-theme') || '';
+            if (theme && prevTheme && theme !== prevTheme) replay('sys');
+            prevTheme = theme;
+            const open = mask.classList.contains('open');
+            if (open !== prevOpen){ if (open) replay('badge'); else { badgeOn = false; badge.classList.remove('morse-lit'); } }
+            prevOpen = open;
+            if (document.visibilityState !== 'hidden'){
+                const s = stateOf(SYS, now - sysStart);
+                if (s !== sysOn){ sysOn = s; dot.style.opacity = s ? '1' : '.12'; }
+            }
+            if (open && document.visibilityState !== 'hidden'){
+                const s = stateOf(BADGE, now - badgeStart);
+                if (s !== badgeOn){ badgeOn = s; badge.classList.toggle('morse-lit', s); }
+            }
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'hidden') replay('both');
+        });
+        setInterval(tick, 25);
+        tick();
+    })();
 
     /* ---------------- 原有时钟 ---------------- */
     function tickClock(){ $('clock').textContent = fmtTime(new Date()); }
@@ -2305,7 +3633,7 @@
     function errBlock(label, detail, anchor, tail){
         return '<span class="err">[ ERR ] '+esc(label)+'</span>' +
                '<div class="logline">'+detail+(tail === undefined ? ' · 该坐标不在时间轴上' : tail)+'</div>' +
-               '<div class="logline">当前锚点 '+fmtDate(anchor || new Date())+' · 因果律不予签发</div>' +
+               '<div class="logline">当前锚点 '+fmtDate(anchor || new Date())+' · 时序不予签发</div>' +
                '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
     }
 
@@ -2434,7 +3762,7 @@
             '<div class="prog-pct"><span class="pct-side">已跃迁 </span><span class="hl" id="pct">0.000000%</span><span class="pct-side"> · 时空曲率稳定</span></div>' +
             '<div class="progress" id="progress" data-pg="'+pgKey()+'">'+progressHtml()+'</div>' +
             '<div class="logline">[ 00 ] 跃迁引擎启动 · 目标 <span class="hl">'+task.target+'</span></div>' +
-            '<div class="logline">[ WARM ] 时光机正在预热 · 启动倒计时 <span class="hl" id="warm">'+fmtCountdown(task.spanMs)+'</span></div>' +
+            '<div class="logline">[ WARM ] 时序终端正在预热 · 启动倒计时 <span class="hl" id="warm">'+fmtCountdown(task.spanMs)+'</span></div>' +
             '<div class="logline">出发 '+fmtDate(depart)+' → 抵达 <span class="hl">'+fmtDate(arrive)+'</span></div>' +
             (task.clampFrom ? '<div class="logline warn">[ CAL ] 日号 '+task.clampFrom+' 超出目标月，已夹取至月末 '+arrive.getDate()+' 日 · 时序不偏移</div>' : '') +
             (task.dateMode ? '<div class="logline">[ DATE ] 指定抵达日已锁定 · 以本机时区为准</div>' : '') +
@@ -2509,6 +3837,8 @@
         renderHist();
         bumpAchievement();
         busy = false; $('btn').disabled = false; $('abort').hidden = true;
+        // 到点联动：把本次保存的信排进弹层队列，等成就卡/票根收尾后作为「过去的自己寄来的信」送达
+        if (window.letterPending && window.letterPending()){ pendingLetter = true; pumpQueue(); }
     }
 
     function abort(){
@@ -3115,13 +4445,18 @@
     function travel(){
         // 隐藏彩蛋先于总闸：不签发、不计入、不做任何笔迹判定
         if ($('startCmd').value.trim() === EGG_CMD){ openEgg(); return; }
+        // 5.0 慢递彩蛋：time / present 不限大小写，与「芝麻开门」并列，不签发、不计入
+        const slowCmd = $('startCmd').value.trim().toLowerCase();
+        if (slowCmd === 'time' || slowCmd === 'present'){
+            openSlow(slowCmd === 'time' ? 'env' : 'film'); return;
+        }
         // 启动口令是总闸：未确认前不做任何笔迹判定、不弹任何成就、不写输出
         if ($('startCmd').value.trim() !== '开始穿越'){
             const output = $('output');
             output.innerHTML =
                 '<span class="err">[ ERR ] 指令错误</span>' +
                 '<div class="logline">请输入 <span class="hl">开始穿越</span> · 未签发指令不予受理</div>' +
-                '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 因果律不予签发</div>' +
+                '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 时序不予签发</div>' +
                 '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
             output.className = '';
             sfx('err');
@@ -3180,17 +4515,37 @@
             '输入 "<span class="hl">'+esc(raw)+'</span>" 已登记', undefined, ' · 时序仅登记安全整数刻度');
         // 零跨度：笔迹看懂了、也专门发「零刻度」成就，不再说「未登记」
         const zeroBlock = raw => errBlock('零跨度不予签发',
-            '输入 "<span class="hl">'+esc(raw)+'</span>" 已登记', undefined, ' · 光阴不肯从零起算，却记下了这一笔');
+            '输入 "<span class="hl">'+esc(raw)+'</span>" 已登记', undefined, ' · Forever—is composed of nows.');
+        // 把合法但越过时间轴的刻度换算成「约合多少年」：只用于回执展示，不参与时序计算
+        function fmtScaleYears(v, key){
+            const u = UNITS[key], per = 31556952000;   // 一回归年约 31,556,952 秒
+            const y = u.calendar === 'year'  ? v
+                    : u.calendar === 'month' ? v / 12
+                    : v * u.ms / per;
+            if (!isFinite(y) || y <= 0) return '—';
+            const e = Math.floor(Math.log10(y)), m = y / Math.pow(10, e);
+            const sup = String(e).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+            return m.toFixed(2) + '×10' + sup + ' 年';
+        }
+        // 合法数值但超出本机时间轴：不发 [ ERR ]，给一张登记票根，并写出量级与上限
+        const heldTicket = (raw, v, key) =>
+            '<span class="warn">[ HOLD ] 刻度已登记 · 时序不予签发</span>' +
+            '<div class="logline">输入 "<span class="hl">'+esc(raw)+'</span>" 已登记 · 约合 '+fmtScaleYears(v, key)+'</div>' +
+            '<div class="logline">本机时间轴上限约 27.4 万年 · 该坐标不在时间轴上</div>' +
+            '<div class="logline">当前锚点 '+fmtDate(new Date())+'</div>' +
+            '<div class="logline">[ HOLD ] 刻度封存，未计入记录。</div>';
         if (!Number.isFinite(v) || !Number.isSafeInteger(v)){
             const precision = Number.isFinite(v) && !Number.isSafeInteger(v) && NUMERIC_RE.test(raw);
+            // 正向大整数：笔迹看懂了、只是越过时间轴，让「精度」让位给「范围」，改发登记回执
+            const bound = precision && Number.isInteger(v) && v > 0;
             output.innerHTML = isArithmetic(raw)
                 ? '<span class="warn">[ REFUSE ] 不予验算</span>' +
                   '<div class="logline">式子 "<span class="hl">'+esc(raw)+'</span>" 已登记 · 时间不代算，只认笔迹。</div>' +
-                  '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 因果律不受理算式</div>' +
+                  '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 时序不受理算式</div>' +
                   '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>'
-                : (precision ? precisionBlock(raw) : invalidBlock(raw));
+                : (bound ? heldTicket(raw, v, key) : (precision ? precisionBlock(raw) : invalidBlock(raw)));
             output.className = '';
-            sfx(isArithmetic(raw) ? 'refuse' : 'err');
+            sfx(bound ? 'warn' : (isArithmetic(raw) ? 'refuse' : 'err'));
             grantProbe(raw, v);
             // 负的非整数同样是回溯请求（此前被安全整数校验顺带挡下），一并计算回溯点
             if (v < 0 && Number.isFinite(v)){
@@ -3218,7 +4573,13 @@
         const res = calcArrive(depart, v, key);
         const arrive = res.date;
         const spanMs = arrive.getTime() - depart.getTime();
-        if (!isFinite(arrive.getTime()) || spanMs <= 0){
+        if (!isFinite(arrive.getTime())){
+            output.innerHTML = heldTicket(raw, v, key);
+            output.className = '';
+            sfx('warn');
+            return;
+        }
+        if (spanMs <= 0){
             output.innerHTML = errBlock('超出可计算时间范围', '抵达点超出可计算边界', depart);
             output.className = '';
             sfx('err');
@@ -3275,6 +4636,464 @@
     }
     $('startCmd').addEventListener('input', syncGate);
     syncGate();
+    /* ---------- 信纸右上角实时时钟：本机时间，每秒一跳 ---------- */
+    (function paperClock(){
+        const el = document.getElementById('pClock');
+        if (!el) return;
+        const pad = n => (n < 10 ? '0' : '') + n;
+        function tick(){
+            const d = new Date();
+            el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        }
+        tick(); setInterval(tick, 1000);
+    })();
+
+/* 放映：老电影屏闪 —— 整幅曝光按帧时钟跳，划痕与颗粒是被这束光照出来的胶片痕迹 */
+    /* 返回键文字按真实墨迹自校准：不同系统字体的 ascent/descent 不同，
+       flex 居中按 em box 计算，字形本身会偏上或偏下；用 canvas 量出墨迹中心再补偿。
+       transform 对 reel 态的 inline span 无效，切到信纸态才生效，故一次挂载即可。 */
+    (function backInk(){
+        const pg = document.getElementById('slowPage'), btn = document.getElementById('sBack');
+        if (!pg || !btn) return;
+        const sp = btn.querySelector('span');
+        if (!sp) return;
+        function tune(){
+            try{
+                const k = getComputedStyle(sp);
+                const cv = document.createElement('canvas').getContext('2d');
+                cv.font = (k.fontWeight || '400') + ' ' + k.fontSize + ' ' + k.fontFamily;
+                const m = cv.measureText(sp.textContent), fs = parseFloat(k.fontSize) || 10;
+                const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent,
+                      ua = m.actualBoundingBoxAscent, da = m.actualBoundingBoxDescent;
+                if (!(asc > 0 && desc > 0 && ua > 0)) return;
+                const base = fs/2 + (asc - desc)/2;         // line-height:1 行盒内基线位置
+                const inkMid = base + (da - ua)/2;           // 墨迹中心相对行盒顶
+                let dy = fs/2 - inkMid;                      // >0 表示墨迹偏上，需下移
+                dy = Math.max(-2.5, Math.min(2.5, dy));
+                sp.style.transform = 'translateY(' + dy.toFixed(2) + 'px)';
+            }catch(_){}
+        }
+        tune();
+        if (window.MutationObserver)
+            new MutationObserver(tune).observe(pg, {attributes:true, attributeFilter:['class']});
+    })();
+
+(function reelFilm(){
+    const cv = document.getElementById('reelFx'), pg = document.getElementById('slowPage');
+    if (!cv || !pg || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const content = pg.querySelector('.p-content');
+    const FRAME = 1000/12;          // 12 格/秒
+    const HALF  = FRAME/2;          // 双叶快门：每格两次遮光 → 24Hz 明暗起伏
+    let raf = 0, W = 390, H = 844, dpr = 1, lastHalf = -1, spliceUntil = 0;
+    let gate = null;
+    const isIce = () => document.documentElement.getAttribute('data-theme') === 'ice';
+    const AN = 48;   // 四帧：上浮 → 眨眼 → 下沉，整帧切换
+    function resize(){
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = cv.clientWidth || 390; H = cv.clientHeight || 844;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    // 换一格胶片：划痕是片道里固定的一道伤，位置基本不动、只轻抖一两像素，颗粒整幅重新随机
+    function newGate(){
+        const ice = isIce();
+        const dots = [];
+        for (let i=0;i<70;i++){
+            dots.push({x:Math.random()*W, y:Math.random()*H,
+                       r:Math.random()<.15?2:1,
+                       a: ice ? .16+Math.random()*.30 : .10+Math.random()*.24});
+        }
+        gate = {
+            dotRgb: ice ? '38,44,52' : '255,255,255',
+            dots: dots
+        };
+        // 片门在换格瞬间轻微一抖
+        if (content){
+            const j = Math.random()<.14 ? (Math.random()<.5?-.25:.25) : 0;  // 文字可抖，但幅度减半以上
+            content.style.transform = j ? 'translateX('+j+'px)' : 'none';
+        }
+    }
+    // 一整幅：先画胶片痕迹，再盖曝光层 → 三者同帧一起明暗
+    function paint(shutter, flash){
+        ctx.clearRect(0,0,W,H);
+        // 竖直划痕已取消：只留每格重随机的颗粒与整幅曝光
+        for (const d of gate.dots){
+            ctx.fillStyle = 'rgba('+gate.dotRgb+','+d.a+')';
+            ctx.fillRect(d.x,d.y,d.r,d.r);
+        }
+        ctx.fillStyle = 'rgba(0,0,0,'+shutter+')';
+        ctx.fillRect(0,0,W,H);
+        if (flash){ ctx.fillStyle = 'rgba(255,255,255,'+flash+')'; ctx.fillRect(0,0,W,H); }
+    }
+    function frame(){
+        raf = 0;
+        if (!pg.classList.contains('open') || !pg.classList.contains('reel')) return;
+        if (pg.classList.contains('held')) return;   // 定格画格：屏闪停
+        // 关动画 / 减弱动态：只画一帧静态，不再循环
+        if (reduce.matches || document.body.classList.contains('no-anim')){
+            newGate(); paint(isIce() ? 0 : .03, false);
+            if (content) content.style.transform = 'none';
+            return;
+        }
+        const t = performance.now();
+        const half = Math.floor(t/HALF);
+        if (half !== lastHalf){
+            lastHalf = half;
+            if (!gate || half % 2 === 0) newGate(); // 换格：整幅痕迹重绘一次（首帧必补）
+            // 纸白主题：整幅曝光与接头闪白全关，避免整页明暗造成光敏；屏闪只体现为线/点换格
+            const ice = isIce();
+            const shutter = ice ? 0 : ((half%2===1) ? .042 : .016);  // 遮光相 / 透光相，再收轻一档
+            let flash = 0;                          // 接头闪白：极偶发、一瞬
+            if (!ice && t > spliceUntil && Math.random()<.004){ spliceUntil = t + 1800; flash = .045; }
+            paint(shutter, flash);
+        }
+        raf = requestAnimationFrame(frame);
+    }
+    function sync(){
+        const on = pg.classList.contains('open') && pg.classList.contains('reel');
+        if (on){
+            resize();
+            lastHalf = -1;   // resize 会清空画布，立刻补一格，不留空白
+            gate = null;
+            if (!raf) raf = requestAnimationFrame(frame);
+        } else {
+            if (raf){ cancelAnimationFrame(raf); raf = 0; }
+            ctx.clearRect(0,0,W,H); gate = null;
+            if (content) content.style.transform = 'none';
+        }
+    }
+    new MutationObserver(sync).observe(pg,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    window.addEventListener('resize',()=>{ if (pg.classList.contains('reel')){ resize(); sync(); } });
+    if (reduce.addEventListener) reduce.addEventListener('change',sync);
+    sync();
+    window.reelFilmSync = sync;
+})();
+/* 存档卡真实数据：启动口令与本次会话成就进度；独立预览页无此数据则显示 — */
+    window.presentMeta = function(){
+        const v = ($('startCmd') && $('startCmd').value.trim()) || '—';
+        return {code:v, achv: unlocked.size + ' / ' + Object.keys(ACHS).length};
+    };
+/* ============ PRESENT 拍摄玩法 ============
+   10 个几何线稿静物：9 个随机不重复，第十次保底 🎁；拍完即消失
+   十格显影 → 合照弹窗 → A 定格画格 → B 存档卡 / 再玩一次 */
+(function presentShots(){
+    const $=id=>document.getElementById(id);
+    const pg=$('slowPage'), stage=$('shotStage'), modal=$('shotModal');
+    const SVGO='<svg viewBox="0 0 32 32" aria-hidden="true">', SVGC='</svg>';
+    const ITEMS={
+        cup:'<path d="M7 12h16l-2 13H9z"/><path d="M23 14h3a3 3 0 0 1-3 4"/><path d="M11 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4M21 8c0-2 2-2 2-4"/>',
+        plant:'<path d="M9 20h14l-2 8H11z"/><path d="M16 20V11"/><path d="M16 14c-5 0-6-4-5-6 3-1 5 2 5 6z"/><path d="M16 12c4-1 6-4 5-6-3-1-5 2-5 6z"/>',
+        balloon:'<ellipse cx="16" cy="12" rx="8" ry="9"/><path d="M16 21l-2 2h4z"/><path d="M16 23c3 3-2 5 0 8"/>',
+        hourglass:'<path d="M8 4h16M8 28h16"/><path d="M10 4c0 7 6 8 6 12s-6 5-6 12"/><path d="M22 4c0 7-6 8-6 12s6 5 6 12"/><path d="M13 24h6"/>',
+        key:'<circle cx="10" cy="10" r="5"/><path d="M13.5 13.5L27 27"/><path d="M22 22l-4 1M25 25l-4 1"/>',
+        bear:'<circle cx="10" cy="9" r="3"/><circle cx="22" cy="9" r="3"/><circle cx="16" cy="14" r="7"/><ellipse cx="16" cy="24" rx="6" ry="5"/><path d="M10 24l-2 3M22 24l2 3"/>',
+        paper:'<path d="M6 6h18v20H8a2 2 0 0 1-2-2z"/><path d="M20 6v20"/><path d="M10 10h7M10 14h7M10 18h7M10 22h7"/>',
+        telescope:'<path d="M7 12L23 5L25 11L9 18Z"/><path d="M14.5 8.8L16.5 14.8"/><path d="M7 12L5 15L7.5 19L9 18"/><path d="M17 14L16 20"/><path d="M16 20L10 28M16 20L22 28"/><path d="M12 25H20"/>',
+        carrot:'<path d="M11 12h10l-5 17z"/><path d="M12 17h8M13 21h6"/><path d="M16 12V6M16 8c-3-3-5-2-5-4 3-1 5 1 5 4M16 8c3-3 5-2 5-4-3-1-5 1-5 4"/>',
+        gift:'<rect x="6" y="13" width="20" height="15" rx="1"/><path d="M4 13h24M16 13v15"/><path d="M16 13c-6 0-8-2-8-5a3 3 0 0 1 8 0M16 13c6 0 8-2 8-5a3 3 0 0 0-8 0"/>'
+    };
+    const NAME={cup:'此刻',plant:'生长',balloon:'漂浮',hourglass:'流逝',key:'钥匙',
+        bear:'玩偶',paper:'旧闻',telescope:'观察',carrot:'收成',gift:'礼物'};
+    const POOL=['cup','plant','balloon','hourglass','key','bear','paper','telescope','carrot'];
+    const LAST='gift';
+    // 6 个锚点：全部归一化在取景框内的可用区，每次离散换一处
+    const ANCH=[[.03,.03],[.94,.02],[.38,.36],[.97,.62],[.02,.72],[.52,.94]];
+    const MAX=10;
+    const FRAME_HTML='<div id="shotTray" aria-hidden="true"></div>'+
+        '<div id="shotFrame" aria-hidden="true">'+
+        '<span class="sf-tag">▸ 取景 / FRAME</span>'+
+        '<span class="sf-grid"></span>'+
+        '<span class="sf-corn tl"></span><span class="sf-corn tr"></span>'+
+        '<span class="sf-corn bl"></span><span class="sf-corn br"></span>'+
+        '<span class="sf-af"></span><span class="sf-cross"></span>'+
+        '<span class="sf-rec"><b></b>REC</span>'+
+        '<span class="sf-hud"><span>ISO 400 · DAYLIGHT</span>'+
+        '<span>f/2.8 &nbsp; 1/48</span><span><i id="sfCount">FR.01 / 10</i></span></span>'+
+        '</div>';
+    const KEY='presentShots_v2';
+    const THEMES={matrix:'荧绿矩阵 / MATRIX',cyber:'赛博深蓝 / CYBER',amber:'琥珀终端 / AMBER',
+        neon:'霓虹紫粉 / NEON',ice:'极简纸白 / ICE',blood:'深红警报 / ALERT'};
+
+    function shuffled(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+    function blank(){return {pool:shuffled(POOL),used:[],cur:null,done:false,held:false,at:'',cardOpen:false};}
+    function load(){
+        try{
+            const o=JSON.parse(localStorage.getItem(KEY)||'null');
+            if(o && Array.isArray(o.pool) && Array.isArray(o.used) && o.pool.length===9){
+                o.done=!!o.done;o.held=!!o.held;o.at=o.at||'';o.cardOpen=!!o.cardOpen;return o;
+            }
+        }catch(_){}
+        return blank();
+    }
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(_){}}
+    let st=load();
+
+    function nextCur(){
+        if(st.done) return;
+        const idx=st.used.length;
+        const key = idx>=9 ? LAST : st.pool[idx];
+        const prev = st.cur ? st.cur.a : (st.used.length ? st.used[st.used.length-1].a : -1);
+        const free=ANCH.map((_,i)=>i).filter(i=>i!==prev);
+        // 末件礼物固定取景框正中（锚点 -1），其余随机离散换位
+        const a=key===LAST ? -1 : free[Math.floor(Math.random()*free.length)];
+        st.cur={key:key,a:a};
+    }
+    if(!st.cur && !st.done) nextCur();
+    if(st.cur && st.cur.key===LAST) st.cur.a=-1;   // 旧存档兼容：礼物一律归位中心
+    save();
+
+    // 坐标相对取景框的可用区计算：物件与 FR 标签都留在框内，绝不越界
+    function px(i){
+        const A=ANCH[i]||ANCH[0];
+        const fr=$('shotFrame'), sr=stage;
+        if(!fr) return {left:20,top:Math.round(stage.clientHeight*.6)};
+        const f=fr.getBoundingClientRect(), g=sr.getBoundingClientRect();
+        const SZ=62, PAD=10, FOOT=20;      // FOOT 留给框外的 FR.0x 标签
+        if(i===-1){                         // 礼物：严格落在取景框正中心
+            const B=88;
+            return {left:Math.round(f.left-g.left+(f.width-B)/2),
+                    top:Math.round(f.top-g.top+(f.height-B)/2)};
+        }
+        const w=Math.max(0,f.width-SZ-2*PAD), h=Math.max(0,f.height-SZ-PAD-FOOT);
+        return {left:Math.round(f.left-g.left+PAD+A[0]*w),
+                top:Math.round(f.top-g.top+PAD+A[1]*h)};
+    }
+    function itemHTML(k,a,fr,done){
+        const p=px(a);
+        return '<button type="button" class="shot-item'+(done?' done':'')+(k===LAST?' big':'')+'" '+
+            (done?'tabindex="-1" aria-hidden="true"':'data-shot="1"')+
+            ' data-a="'+a+'" style="left:'+p.left+'px;top:'+p.top+'px">'+
+            SVGO+ITEMS[k]+SVGC+'<span class="fr">FR. '+NAME[k]+'</span></button>';
+    }
+    // 字体异步落地 / 窄屏换行会二次撑高文字块，故布局落定后再校一次托盘与物件
+    function placeItems(){
+        stage.querySelectorAll('.shot-item').forEach(e=>{
+            const p=px(+e.dataset.a); e.style.left=p.left+'px'; e.style.top=p.top+'px';
+        });
+    }
+    function reflow(){ layoutTray(); placeItems(); }
+    function layoutTray(){
+        const t=$('shotTray'), fr=$('shotFrame'), pc=pg.querySelector('.p-content');
+        if(!t||!fr) return;
+        const g=stage.getBoundingClientRect();
+        // 一律从 CSS 基准重算，避免上轮 inline 值累积。
+        // 自上而下：文字块 → 合并框（提示 + 十格）→ 取景框 → 返回键（CSS 固定在框下）
+        const GAP=8, frameBottom=g.height*.9;
+        const textBottom=pc ? pc.getBoundingClientRect().bottom-g.top : 0;
+        // 合并框紧贴文字块：不再用 .525 的硬基准（那会在文字下方留一大片空位），
+        // 高度按内容自然撑开，只有取景框真被挤扁时才反过来压缩
+        const baseTop=textBottom+GAP;
+        t.style.height='auto';
+        let h=t.getBoundingClientRect().height || 84;
+        h=Math.max(56,h); t.style.height=h+'px';
+        let fTop=baseTop+h+GAP;
+        if(frameBottom-fTop<130){
+            h=Math.max(44,h-(130-(frameBottom-fTop)));
+            t.style.height=h+'px';
+            fTop=baseTop+h+GAP;
+        }
+        fr.style.top=fTop+'px';
+        t.style.top=baseTop+'px';
+        // 返回键：按最终取景框底边实算，落在框下方 8px、与框左缘对齐
+        const bk=$('sBack'), pcEl=pg.querySelector('.p-content');
+        if(bk&&pcEl){
+            const fr2=fr.getBoundingClientRect(), pr=pcEl.getBoundingClientRect();
+            bk.style.left=(fr2.left-pr.left)+'px';
+            bk.style.top=(fr2.bottom-pr.top+8)+'px';
+            bk.style.visibility='visible';
+        }
+    }
+    function renderTray(){
+        const t=$('shotTray'); if(!t) return;
+        const n=st.used.length;
+        // 不重复计数：进度在下一行 TAKEN n / 10（取景器 HUD 里也有一份）
+        const tip = st.done
+            ? '<b>合照完成 / FRAME 10</b>'
+            : '<b>对准物件进行拍摄吧！</b>';
+        let h='<span class="st-tip"><span class="st-main">'+tip+'</span>'+
+              '<i>▸ 已取景 / TAKEN '+n+' / '+MAX+'</i></span><span class="st-cells">';
+        for(let i=0;i<MAX;i++){
+            const u=st.used[i];
+            h+='<span class="st-cell'+(u?' on':'')+'">'+
+               (u ? SVGO+ITEMS[u.key]+SVGC
+                  : '<span class="num">'+String(i+1).padStart(2,'0')+'</span>')+'</span>';
+        }
+        t.innerHTML=h+'</span>';
+    }
+    function syncCard(){
+        const c=$('saveCard'), b=$('saveToggle');
+        if(!c||!b) return;
+        const on=!!st.cardOpen;
+        c.classList.toggle('on',on); c.hidden=!on;
+        b.querySelector('span').textContent=on?'▾ 收起存档 / CLOSE':'▸ 存档 / SAVE';
+    }
+    function clock(){const d=new Date();const z=n=>String(n).padStart(2,'0');return z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());}
+    // classList.add/remove 在部分内核下即便值未变也会重写属性、再次触发
+    // MutationObserver，故只在真正变化时写，避免观察器自激循环。
+    function setCls(el,name,on){ if(el.classList.contains(name)!==on) el.classList[on?'add':'remove'](name); }
+    function render(){
+        if(!pg.classList.contains('reel')){setCls(pg,'shooting',false);return;}
+        if(st.held){
+            setCls(pg,'held',true);setCls(pg,'shooting',false);
+            stage.innerHTML='';setCls(modal,'open',false);
+            $('fhTime').textContent='ARRIVED  '+st.at;
+            $('fhStrip').innerHTML=st.used.map(u=>'<span>'+SVGO+ITEMS[u.key]+SVGC+'</span>').join('');
+            renderCard();syncCard();return;
+        }
+        setCls(pg,'held',false);setCls(pg,'shooting',true);
+        // 先建好取景框再量尺寸，物件坐标才能夹在框内；已存在的框不重建，避免闪烁
+        if(!$('shotFrame')) stage.innerHTML=FRAME_HTML;
+        else stage.querySelectorAll('.shot-item').forEach(e=>e.remove());
+        // 先排好托盘与取景框（窄屏会下推框），物件坐标再按最终框尺寸夹限
+        renderTray(); layoutTray();
+        // 拍完即消失：场上永远只剩当前这一件
+        if(st.cur) stage.insertAdjacentHTML('beforeend',itemHTML(st.cur.key,st.cur.a,st.used.length+1,false));
+        const n=st.used.length;
+        const cn=$('sfCount');
+        if(cn) cn.textContent='FR.'+String(Math.min(n+1,MAX)).padStart(2,'0')+' / '+MAX;
+        setCls(modal,'open',st.done && !st.held);
+        renderCard(); syncCard();
+        reflow(); requestAnimationFrame(reflow);
+    }
+    function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+    function meta(){
+        const m=(typeof window.presentMeta==='function') ? window.presentMeta() : null;
+        return {code:(m&&m.code)||'—',achv:(m&&m.achv)||'—'};
+    }
+    function renderCard(){
+        const k=document.documentElement.getAttribute('data-theme'), M=meta();
+        $('saveCard').innerHTML='<div class="sc-h">&gt; 此刻存档 / SNAPSHOT</div>'+
+            '<div class="sc-r"><span>THEME</span><span>'+(THEMES[k]||k)+'</span></div>'+
+            '<div class="sc-r"><span>ARRIVED</span><span>'+(st.at||'—')+'</span></div>'+
+            '<div class="sc-r"><span>FRAMES</span><span>10 / 10</span></div>'+
+            '<div class="sc-r"><span>CODE</span><span>'+esc(M.code)+'</span></div>'+
+            '<div class="sc-r"><span>ACHV</span><span>'+esc(M.achv)+'</span></div>';
+    }
+    // 拍摄：当前物件消失，新物件离散跳到取景框内另一处
+    // 快门声：两段极短带通噪声（前帘/后帘「咔—嚓」）+ 一记轻机身底，
+    // 在用户手势内现场合成，无外部音频；尊重页面音效开关。
+    function soundOn(){
+        const b=$('spSfxBtn');
+        if(b) return !b.classList.contains('off') && !/关|OFF/.test(b.textContent);
+        try{ return localStorage.getItem('chrono_sfx_v4') !== 'off'; }catch(_){ return true; }
+    }
+    let shutterCtx=null;
+    function clickNoise(ctx,t,freq,q,dur,vol){
+        const n=Math.max(1,Math.floor(ctx.sampleRate*dur));
+        const buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);
+        for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+        const src=ctx.createBufferSource();src.buffer=buf;
+        const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=q;
+        const g=ctx.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+        src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start(t);src.stop(t+dur);
+    }
+    function bell(ctx,t,f,dur,vol,type){
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.type=type||'triangle';o.frequency.setValueAtTime(f,t);
+        g.gain.setValueAtTime(.0001,t);
+        g.gain.exponentialRampToValueAtTime(vol,t+.012);
+        g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.02);
+    }
+    // 第 10 件礼物：换成一记清亮上行铃音（C5-E5-G5）+ 低八度垫 + 高频闪光，
+    // 不再有前九次的带通噪声「咔—嚓」，听感与"合照留念"的收尾区分开
+    function playGiftChime(){
+        if(!soundOn()) return;
+        const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+        try{
+            if(!shutterCtx) shutterCtx=new AC();
+            const c=shutterCtx; if(c.state==='suspended') c.resume();
+            const t=c.currentTime+.001;
+            bell(c,t,261.63,.90,.018,'sine');
+            bell(c,t,523.25,.62,.042);
+            bell(c,t+.105,659.25,.62,.040);
+            bell(c,t+.210,783.99,.72,.038);
+            bell(c,t+.210,1567.98,.42,.010,'sine');
+        }catch(_){}
+    }
+    function playShutter(){
+        if(!soundOn()) return;
+        const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+        try{
+            if(!shutterCtx) shutterCtx=new AC();
+            const c=shutterCtx; if(c.state==='suspended') c.resume();
+            const t=c.currentTime+.001;
+            clickNoise(c,t,2400,1.1,.020,.075);          // 前帘
+            clickNoise(c,t+.052,1550,.9,.030,.060);      // 后帘
+            const o=c.createOscillator(),g=c.createGain();
+            o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(95,t+.07);
+            g.gain.setValueAtTime(.030,t);g.gain.exponentialRampToValueAtTime(.0001,t+.075);
+            o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08);
+        }catch(_){}
+    }
+    let focusT=0;
+    function focusPulse(){
+        if(document.body.classList.contains('no-anim') ||
+           window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        clearTimeout(focusT);
+        stage.classList.add('focusing');
+        focusT=setTimeout(()=>stage.classList.remove('focusing'),150);
+    }
+    function shoot(e){
+        if(st.done||st.held||!st.cur) return;
+        const isGift = st.cur.key===LAST;
+        if(isGift) playGiftChime(); else playShutter();
+        focusPulse();
+        st.used.push({key:st.cur.key,a:st.cur.a});
+        if(st.used.length>=MAX){st.done=true;st.cur=null;}
+        else nextCur();
+        save();render();
+    }
+    // 触屏吞默认：沿用点破泡泡那套，避免误触与合成点击
+    let swallowUntil=0, lastShot=0;
+    function swallow(e){
+        if(e.cancelable) e.preventDefault();
+        e.stopPropagation();
+    }
+    // 命中瞬间就拍并吞掉整次手势：不依赖合成 click（部分 WebView 在
+    // pointerdown 被 preventDefault 后不再派发 click），也不弹软键盘。
+    ['touchstart','pointerdown','mousedown'].forEach(t=>
+        stage.addEventListener(t,e=>{
+            const b=e.target&&e.target.closest&&e.target.closest('.shot-item[data-shot]');
+            if(!b) return;
+            swallowUntil=Date.now()+700;swallow(e);
+            if(Date.now()-lastShot>350){ lastShot=Date.now(); shoot(e); }
+        },{capture:true,passive:false}));
+    ['touchend','pointerup','mouseup','click'].forEach(t=>
+        stage.addEventListener(t,e=>{
+            if(Date.now()-swallowUntil<700 && e.target&&e.target.closest&&
+               e.target.closest('.shot-item')) swallow(e);
+        },{capture:true,passive:false}));
+    // 弹窗确认 → 定格到达时间
+    $('smOk').addEventListener('click',()=>{
+        st.held=true;st.at=clock();save();render();
+    });
+    $('heldBack').addEventListener('click',()=>{
+        const leave = window.closeSlowPage || window.closePage;
+        if (leave) leave();
+    });
+    $('saveToggle').addEventListener('click',()=>{
+        st.cardOpen=!st.cardOpen; save(); syncCard();
+    });
+    $('againBtn').addEventListener('click',()=>{
+        st=blank();nextCur();save();
+        syncCard();
+        render();
+        if(window.reelFilmSync) window.reelFilmSync();
+    });
+    // 主题切换 / 页面开关同步
+    // 页面开关由 openReel / closePage 显式同步，不用 pg 的 class 观察器：
+    // 观察器回调里再改 class 会自激循环（即便值未变，部分内核仍重写属性）。
+    new MutationObserver(renderCard).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    window.addEventListener('resize',render);
+    window.presentShotsSync=render;
+    render();
+})();
+
 </script>
 
 </body>
