@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="matrix">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>时空穿越神器 4.0 · CHRONO TERMINAL</title>
+<style>
+    /* 默认：荧绿矩阵 */
+    :root{
+        --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#c9d1d9;
+        --accent:#00ff41; --red:#ff7b72; --dim:#8b949e; --muted:#484f58; --warn:#e3b341;
+        --btn:#238636; --btn-hover:#2ea043;
+        --scan:rgba(0,255,65,.025); --glow-soft:rgba(0,255,65,.07); --glow:0 0 10px rgba(0,255,65,.9);
+        --shadow:0 0 20px rgba(0,255,65,.2); --panel-shadow:0 20px 60px rgba(0,0,0,.5);
+        --focus:0 0 0 2px rgba(0,255,65,.12); --glow-btn:0 0 18px rgba(0,255,65,.3);
+        --abort-line:#6e3a3a; --abort-bg:rgba(255,123,114,.08);
+    }
+    /* 赛博蓝 */
+    [data-theme="cyber"]{
+        --bg:#050b1a; --panel:#0c1730; --line:#1e3a5f; --text:#cfe3ff;
+        --accent:#38bdf8; --red:#ff8a8a; --dim:#7f9dc4; --muted:#3f5a7d; --warn:#fbbf24;
+        --btn:#0e6ba8; --btn-hover:#1490d1;
+        --scan:rgba(56,189,248,.03); --glow-soft:rgba(56,189,248,.1); --glow:0 0 10px rgba(56,189,248,.9);
+        --shadow:0 0 22px rgba(56,189,248,.25); --panel-shadow:0 20px 60px rgba(0,0,0,.6);
+        --focus:0 0 0 2px rgba(56,189,248,.16); --glow-btn:0 0 18px rgba(56,189,248,.35);
+        --abort-line:#5a3a52; --abort-bg:rgba(255,138,138,.08);
+    }
+    /* 琥珀终端 */
+    [data-theme="amber"]{
+        --bg:#14100a; --panel:#1e1810; --line:#4a3a22; --text:#f0dfc0;
+        --accent:#ffb000; --red:#ff7b6b; --dim:#a8926e; --muted:#5c4c33; --warn:#ffd166;
+        --btn:#a8690b; --btn-hover:#c98412;
+        --scan:rgba(255,176,0,.03); --glow-soft:rgba(255,176,0,.09); --glow:0 0 10px rgba(255,176,0,.85);
+        --shadow:0 0 22px rgba(255,176,0,.22); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
+        --focus:0 0 0 2px rgba(255,176,0,.15); --glow-btn:0 0 18px rgba(255,176,0,.32);
+        --abort-line:#6b3a24; --abort-bg:rgba(255,123,107,.08);
+    }
+    /* 霓虹紫粉 */
+    [data-theme="neon"]{
+        --bg:#120a1a; --panel:#1d1228; --line:#3d2a52; --text:#ecd9ff;
+        --accent:#ff5cf4; --red:#ff7a9c; --dim:#a98bc4; --muted:#5d4673; --warn:#ffd166;
+        --btn:#8b2fb8; --btn-hover:#a743d1;
+        --scan:rgba(255,92,244,.03); --glow-soft:rgba(255,92,244,.09); --glow:0 0 10px rgba(255,92,244,.85);
+        --shadow:0 0 22px rgba(255,92,244,.25); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
+        --focus:0 0 0 2px rgba(255,92,244,.16); --glow-btn:0 0 18px rgba(255,92,244,.35);
+        --abort-line:#6b2f52; --abort-bg:rgba(255,122,156,.08);
+    }
+    /* 极简纸白（浅色·纯黑字） */
+    [data-theme="ice"]{
+        --bg:#f2f5fa; --panel:#ffffff; --line:#d8dee9; --text:#000000;
+        --accent:#111111; --red:#d0453b; --dim:#4b5563; --muted:#9ca3af; --warn:#b45309;
+        --btn:#111111; --btn-hover:#333333;
+        --scan:rgba(0,0,0,.012); --glow-soft:rgba(0,0,0,.04); --glow:0 0 10px rgba(0,0,0,.18);
+        --shadow:0 0 22px rgba(0,0,0,.1); --panel-shadow:0 20px 60px rgba(30,50,80,.12);
+        --focus:0 0 0 2px rgba(0,0,0,.1); --glow-btn:0 0 18px rgba(0,0,0,.18);
+        --abort-line:#e0b4b0; --abort-bg:rgba(208,69,59,.06);
+    }
+    /* 深红警报 */
+    [data-theme="blood"]{
+        --bg:#14090b; --panel:#200f12; --line:#4a2429; --text:#f3d6d8;
+        --accent:#ff4d4d; --red:#ff9a8a; --dim:#b08589; --muted:#6b4448; --warn:#ffcc66;
+        --btn:#a32626; --btn-hover:#c23232;
+        --scan:rgba(255,77,77,.03); --glow-soft:rgba(255,77,77,.09); --glow:0 0 10px rgba(255,77,77,.85);
+        --shadow:0 0 22px rgba(255,77,77,.22); --panel-shadow:0 20px 60px rgba(0,0,0,.55);
+        --focus:0 0 0 2px rgba(255,77,77,.15); --glow-btn:0 0 18px rgba(255,77,77,.32);
+        --abort-line:#7a3030; --abort-bg:rgba(255,154,138,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+        background-color:var(--bg); color:var(--text);
+        font-family:'Courier New',Courier,monospace;
+        display:flex; justify-content:center; align-items:center;
+        min-height:100vh; min-height:100dvh; margin:0; padding:16px;
+        transition:background-color .35s,color .35s;
+    }
+    /* 扫描线 + 顶部辉光，纯装饰不拦截点击 */
+    body::before{
+        content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
+        background:repeating-linear-gradient(to bottom,transparent 0 3px,var(--scan) 3px 4px);
+    }
+    body::after{
+        content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+        background:radial-gradient(ellipse at 50% 0%,var(--glow-soft),transparent 60%);
+    }
+    .terminal{
+        position:relative; z-index:1;
+        background-color:var(--panel); padding:1.6rem; border-radius:8px;
+        border:1px solid var(--line);
+        box-shadow:var(--shadow),var(--panel-shadow);
+        width:100%; max-width:500px;
+        transition:background-color .35s,border-color .35s,box-shadow .35s;
+    }
+    .bar{
+        display:flex; justify-content:space-between; align-items:center;
+        border-bottom:1px dashed var(--line); padding-bottom:10px; margin-bottom:18px;
+        font-size:11px; color:var(--dim); letter-spacing:.5px;
+    }
+    .dot{
+        display:inline-block; width:7px; height:7px; border-radius:50%;
+        background:var(--accent); box-shadow:var(--glow);
+        margin-right:6px; animation:blink 1.6s infinite;
+    }
+    @keyframes blink{50%{opacity:.35}}
+    h1{
+        color:var(--accent); text-align:center; text-shadow:var(--glow);
+        font-size:22px; letter-spacing:2px; margin:0 0 22px;
+    }
+    .input-group{margin:18px 0}
+    label{display:block;margin-bottom:8px;font-size:13px}
+    label .idx{color:var(--accent);opacity:.8;margin-right:8px}
+    .row{display:flex;gap:8px}
+    .row[hidden]{display:none}
+    .row input{flex:1;min-width:0}
+    .mode-tabs{display:flex;gap:6px;margin-bottom:10px}
+    .mode-tab{
+        flex:0 0 auto;padding:5px 14px;background:var(--bg);color:var(--muted);
+        border:1px solid var(--line);border-radius:4px;font-family:inherit;
+        font-size:12px;cursor:pointer;transition:.25s;
+    }
+    .mode-tab.active{color:var(--accent);border-color:var(--accent);box-shadow:var(--focus)}
+    .mode-hint{font-size:11px;color:var(--dim);margin-top:8px}
+    /* 自绘选择层：替代系统原生的日历 / 单选弹窗，完全跟随主题变量 */
+    .fake-select{
+        width:100%; padding:11px 28px 11px 12px; background:var(--bg);
+        border:1px solid var(--line); color:var(--accent);
+        font-family:inherit; font-size:14px; border-radius:4px; outline:none;
+        text-align:left; cursor:pointer; transition:.25s; white-space:nowrap;
+        overflow:hidden; text-overflow:ellipsis; appearance:none;-webkit-appearance:none;
+    }
+    .fake-select:hover,.fake-select:focus{border-color:var(--accent);box-shadow:var(--focus)}
+    .row .fake-select{flex:1;min-width:0}
+    select[hidden],input[hidden]{display:none}
+    #pickMask{
+        position:fixed; inset:0; z-index:28; display:none;
+        align-items:center; justify-content:center; padding:20px;
+        background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+    }
+    #pickMask.open{display:flex}
+    #pickCard{
+        width:100%; max-width:320px; background:var(--panel);
+        border:1px solid var(--accent); border-radius:8px;
+        box-shadow:var(--glow),var(--shadow),var(--panel-shadow);
+        padding:16px; animation:achIn .25s ease-out;
+        max-height:calc(100dvh - 40px); overflow-y:auto; overscroll-behavior:contain;
+    }
+    .pick-head{font-size:10px;letter-spacing:2px;color:var(--accent);padding-bottom:10px;border-bottom:1px dashed var(--line);margin-bottom:10px}
+    .pick-head[hidden]{display:none}
+    .pick-item{
+        display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;
+        background:transparent;border:1px solid transparent;border-radius:5px;
+        color:var(--dim);font-family:inherit;font-size:13px;text-align:left;cursor:pointer;transition:.2s;
+    }
+    .pick-item:hover{border-color:var(--line);color:var(--text)}
+    .pick-item.on{border-color:var(--accent);color:var(--accent);box-shadow:var(--focus)}
+    .pick-item .dot{width:10px;height:10px;border:1px solid var(--line);border-radius:50%;flex:0 0 10px}
+    .pick-item.on .dot{background:var(--accent);border-color:var(--accent);box-shadow:var(--glow)}
+    .pick-item .k{margin-left:auto;font-size:9px;letter-spacing:1px;opacity:.7}
+    .pick-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:10px}
+    /* 仿原生三段式：大号色块头部 / 年份滚轮 / 时钟表盘，颜色全部跟随主题 */
+    .cal-hero{
+        background:var(--accent); color:var(--bg);
+        padding:9px 14px 10px; margin:-16px -16px 8px;
+        border-radius:7px 7px 0 0; box-shadow:var(--glow-soft);
+    }
+    .cal-hero .big{font-size:22px; font-weight:bold; letter-spacing:1px; margin-top:3px; line-height:1.2}
+    .cal-hero .big.hero-clock{font-size:40px; letter-spacing:3px; font-variant-numeric:tabular-nums}
+    /* 主视图：年 / 月 / 日 / 周几 / 时间同一行，放大居中 */
+    /* 数字与汉字必须同字体：全局等宽西文 Courier New 的字面框与中文黑体不同，
+       放大后数字看着会"漂移"，这里整行统一走中文字体族，字距也不再压缩 */
+    .cal-hero .big.hero-main{
+        display:block;white-space:nowrap;
+        font-family:'WenQuanYi Micro Hei','Microsoft YaHei','PingFang SC',sans-serif;
+        font-size:25px;letter-spacing:0;line-height:1.3;text-align:center;
+        margin-top:1px; /* 抵消全局 .big 的 3px，使上 9+1 与下 10 对齐 */
+    }
+    .cal-hero .big .hero-line{white-space:nowrap}
+    .cal-hero .big .seg{display:inline-block;white-space:nowrap;opacity:.55;cursor:pointer;transition:.2s;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;padding:0}
+    .cal-hero .big .seg.on{opacity:1}
+    .cal-hero .big .seg:hover{opacity:1;text-decoration:underline}
+    /* 时间按钮与前面文字完全同字号、同字重、同行高、同基线 */
+    .cal-hero .clock-jump{
+        display:inline-block;vertical-align:baseline;margin-left:6px;
+        font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:0;
+        cursor:pointer;transition:.2s;font-variant-numeric:tabular-nums;
+    }
+    .cal-hero .clock-jump:hover{text-decoration:underline;box-shadow:none}
+    .cal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
+    .cal-month{
+        padding:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:4px;
+        color:var(--text);font-family:inherit;font-size:14px;cursor:pointer;transition:.2s;
+        font-variant-numeric:tabular-nums;
+    }
+    .cal-month:hover{border-color:var(--accent);color:var(--accent)}
+    .cal-month.on{border-color:var(--accent);background:var(--glow-soft);color:var(--accent);font-weight:bold;box-shadow:var(--focus)}
+    .hero-time{
+        width:1.9em;background:transparent;border:0;border-bottom:1px dashed currentColor;
+        color:inherit;font:inherit;letter-spacing:inherit;text-align:center;
+        padding:0;outline:none;opacity:1;font-variant-numeric:tabular-nums;
+        -moz-appearance:textfield;
+    }
+    .hero-time::-webkit-outer-spin-button,.hero-time::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .hero-time.dim{opacity:.55}
+    .hero-time:focus{border-bottom-style:solid;opacity:1}
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .cal-nav.solo{justify-content:center}
+    .cal-nav button{
+        width:30px;height:30px;background:transparent;border:1px solid var(--line);
+        border-radius:4px;color:var(--accent);font-family:inherit;font-size:17px;
+        line-height:1;cursor:pointer;transition:.2s;
+    }
+    .cal-nav button:hover{border-color:var(--accent);box-shadow:var(--focus)}
+    .cal-title{font-size:13px;letter-spacing:1px;color:var(--accent);white-space:nowrap;flex:0 0 auto}
+    /* 标题里的月份也是入口：抵消 .cal-nav button 的 30x30 方块与边框 */
+    .cal-title .jump{
+        width:auto;height:auto;background:transparent;border:0;border-radius:0;
+        color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;padding:0;
+        cursor:pointer;opacity:.85;transition:.2s;white-space:nowrap;
+    }
+    .cal-title .jump:hover{opacity:1;border-color:transparent;box-shadow:none;text-decoration:underline}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+    .cal-wd{font-size:10px;color:var(--muted);padding:6px 0}
+    .cal-day{
+        border:1px solid transparent;background:transparent;color:var(--text);
+        font-family:inherit;font-size:12px;border-radius:50%;aspect-ratio:1;
+        cursor:pointer;padding:0;transition:.2s;
+    }
+    .cal-day:hover{border-color:var(--line);color:var(--accent)}
+    .cal-day.sel{background:var(--accent);color:var(--bg);box-shadow:var(--glow)}
+    .cal-day.past{color:var(--muted)}
+    .cal-day.blank{visibility:hidden}
+    /* 网格下方由时间输入行独占 */
+    .cal-free .free-seg{
+        box-sizing:border-box;height:40px;padding:0 8px;
+        display:flex;align-items:center;justify-content:center;
+        background:var(--bg);border:1px solid var(--line);border-radius:4px;
+        font-family:inherit;font-size:16px;letter-spacing:1px;line-height:1;
+    }
+    .cal-years{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 10px}
+    .cal-year{
+        width:100%;padding:8px;background:transparent;border:0;border-radius:5px;
+        color:var(--text);font-family:inherit;font-size:18px;text-align:center;
+        cursor:pointer;transition:.2s;font-variant-numeric:tabular-nums;
+    }
+    .cal-year:hover{color:var(--accent);background:var(--glow-soft)}
+    .cal-year.on{font-size:26px;font-weight:bold;color:var(--accent);text-shadow:var(--glow)}
+    .clock-face{
+        position:relative;width:236px;height:236px;max-width:100%;margin:12px auto 4px;
+        border-radius:50%;background:var(--bg);border:1px solid var(--line);
+        touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+    }
+    .clock-face.dragging{cursor:grabbing}
+    .clock-face::after{
+        content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;
+        border-radius:50%;background:var(--accent);box-shadow:var(--glow);
+    }
+    .clock-hand{
+        position:absolute;left:50%;bottom:50%;width:2px;height:var(--hr,90px);
+        background:var(--accent);transform-origin:bottom center;
+        transform:translateX(-50%) rotate(var(--rot,0deg));box-shadow:var(--glow);
+        pointer-events:none;
+    }
+    .clock-num{
+        position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;
+        border:0;border-radius:50%;background:transparent;color:var(--text);
+        font-family:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;
+        cursor:pointer;transition:.2s;pointer-events:none;
+        transform:rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+    }
+    .clock-num.in{font-size:10px;color:var(--dim)}
+    .clock-num.dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--muted);padding:0}
+    .clock-num.dot:hover{background:var(--accent);box-shadow:var(--glow)}
+    .clock-num.sel{background:var(--accent);color:var(--bg);box-shadow:var(--glow);font-weight:bold}
+    .clock-num.dot.sel{width:12px;height:12px;margin:-6px}
+    .clock-cap{font-size:10px;color:var(--muted);text-align:center;letter-spacing:2px;margin-top:4px}
+    .cal-free{display:flex;gap:6px;margin-top:8px}
+    .cal-free .free-seg{flex:1;min-width:0;gap:1px}
+    .cal-free .free-seg input{
+        flex:0 0 auto;width:2.1em;min-width:0;padding:0;
+        border:0;border-radius:0;background:transparent;color:var(--accent);
+        font-family:inherit;font-size:16px;text-align:center;
+        letter-spacing:1px;line-height:1;outline:none;
+    }
+    .cal-free .free-seg input#fy{width:3.6em}
+    .cal-free .free-seg input:focus{border-bottom:1px solid var(--accent);box-shadow:none}
+    .cal-free .free-seg i{font-style:normal;color:var(--accent);opacity:.6;font-size:16px;letter-spacing:1px;line-height:1;white-space:pre}
+    .free-err{font-size:10px;color:var(--red);letter-spacing:1px;margin-top:6px;min-height:0}
+    .free-err.ok{color:var(--accent)}
+    .cal-foot{display:flex;gap:8px;margin-top:12px}
+    .cal-foot button{flex:1;padding:9px;font-family:inherit;font-size:12px;letter-spacing:1px;border-radius:4px;cursor:pointer;transition:.2s}
+    .cal-foot .cancel{background:transparent;border:1px dashed var(--line);color:var(--dim)}
+    .cal-foot .cancel:hover{border-color:var(--accent);color:var(--accent)}
+    .cal-foot .ok{background:var(--btn);border:none;color:#fff;font-weight:bold}
+    .cal-foot .ok:hover{background:var(--btn-hover);box-shadow:var(--glow-btn)}
+    /* 终章页：集齐全部成就后由档案跳转的独立页面 */
+    #finaleBtn{
+        display:block; width:100%; margin:0 0 10px; padding:10px;
+        background:var(--glow-soft); border:1px solid var(--accent); border-radius:4px;
+        color:var(--accent); font-family:inherit; font-size:12px; font-weight:bold;
+        letter-spacing:1px; cursor:pointer; transition:.25s; box-shadow:var(--focus);
+        animation:finalePulse 2.4s ease-in-out infinite;
+    }
+    #finaleBtn:hover{background:var(--accent);color:var(--bg);box-shadow:var(--glow)}
+    #finaleBtn[hidden]{display:none}
+    @keyframes finalePulse{0%,100%{opacity:.82}50%{opacity:1}}
+    #finaleMask{
+        position:fixed; inset:0; z-index:40; display:none; overflow:hidden;
+        align-items:center; justify-content:center;
+        /* 顶部留出右上角控制条的高度，卡片在下方内容盒里居中，不被按钮压住 */
+        padding:60px 16px 16px;
+        background:var(--bg);
+    }
+    #finaleMask.open{display:flex}
+    /* 像素烟花：低分辨率画布放大到整页，每格就是一个实色方块，不做抗锯齿 */
+    #fnFireworks,#fnPetals,#fnStars,#fnRain{
+        position:absolute; inset:0; width:100%; height:100%;
+        pointer-events:none; z-index:0;
+        image-rendering:pixelated; image-rendering:crisp-edges;
+    }
+    #fnPetals[hidden],#fnStars[hidden],#fnRain[hidden]{display:none}
+    /* 卡片是半透明观察窗；去掉柔焦模糊，改硬边像素投影，跟方块烟花同调 */
+    #finaleCard{
+        position:relative; z-index:1;
+        width:100%; max-width:360px; max-height:calc(100dvh - 76px);
+        overflow-y:auto; overscroll-behavior:contain;
+        border:1px solid var(--accent); border-radius:4px;
+        background:var(--panel);
+        background:color-mix(in srgb, var(--panel) 58%, transparent);
+        box-shadow:var(--shadow),var(--panel-shadow),0 0 0 1px var(--bg),6px 6px 0 var(--glow-soft);
+        padding:20px 18px 18px; animation:achIn .4s ease-out;
+        transition:background-color .35s,border-color .35s;
+    }
+    .fn-tag{font-size:10px;letter-spacing:2px;color:var(--accent);text-align:center}
+    .fn-title{
+        font-size:24px; font-weight:bold; letter-spacing:4px; text-align:center;
+        color:var(--accent); text-shadow:var(--glow); margin:10px 0 2px;
+    }
+    .fn-en{font-size:10px;letter-spacing:2px;color:var(--dim);text-align:center}
+    .fn-rule{border-top:1px dashed var(--line);margin:14px 0}
+    #fnBody{min-height:120px;font-size:12px;line-height:2;color:var(--text)}
+    .fn-line{opacity:0;animation:fnIn .35s ease-out forwards}
+    @keyframes fnIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .fn-line.dim{color:var(--dim)}
+    .fn-line.hl{color:var(--accent)}
+    .fn-line.warn{color:var(--warn)}
+    .fn-line.big{font-size:15px;letter-spacing:1px;color:var(--accent);text-shadow:var(--glow)}
+    .fn-caret{display:inline-block;width:7px;height:13px;vertical-align:-2px;background:var(--accent);animation:blink 1s infinite}
+    #fnGrid{
+        display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;
+        margin-top:12px;font-size:10px;color:var(--dim);letter-spacing:.5px;
+    }
+    #fnGrid span::before{content:"◈ ";color:var(--accent)}
+    #fnGrid span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .fn-foot{display:flex;gap:8px;margin-top:16px}
+    .fn-foot button{
+        flex:1;padding:9px;font-family:inherit;font-size:11px;letter-spacing:1px;
+        border-radius:4px;cursor:pointer;transition:.2s;
+    }
+    .fn-foot .back{background:transparent;border:1px dashed var(--line);color:var(--dim)}
+    .fn-foot .back:hover{border-color:var(--accent);color:var(--accent)}
+    .fn-foot .replay{background:var(--btn);border:none;color:#fff;font-weight:bold}
+    .fn-foot .replay:hover{background:var(--btn-hover);box-shadow:var(--glow-btn)}
+    /* 右上角效果控制：下拉多选（可叠加）+ 紧贴的总开关 */
+    #fnFxBar{
+        position:absolute; top:12px; right:12px; z-index:10;
+        display:flex; gap:4px; align-items:flex-start;
+        padding:3px; border-radius:6px; background:var(--bg);
+        isolation:isolate;
+    }
+    #fnFxSel,#fnFwToggle,#fnSfxBtn{
+        padding:6px 9px; background:var(--panel); border:1px solid var(--line);
+        border-radius:4px; color:var(--accent); font-family:inherit;
+        font-size:10px; letter-spacing:1px; cursor:pointer; transition:.2s;
+        white-space:nowrap;
+    }
+    #fnFxSel:hover,#fnFwToggle:hover,#fnSfxBtn:hover{border-color:var(--accent);box-shadow:var(--focus)}
+    #fnFxSel{background:var(--panel);border-color:var(--accent)}
+    #fnFwToggle.off,#fnSfxBtn.off{color:var(--muted);border-color:var(--line)}
+    #fnFwToggle.off:hover,#fnSfxBtn.off:hover{color:var(--dim);box-shadow:none}
+    #fnFxPop{
+        position:absolute; top:38px; right:0; width:172px; z-index:11;
+        background:var(--panel); border:1px solid var(--accent); border-radius:4px;
+        box-shadow:var(--shadow),var(--panel-shadow); padding:8px;
+    }
+    #fnFxPop[hidden]{display:none}
+    .fx-pop-title{
+        font-size:9px; letter-spacing:1px; color:var(--dim);
+        padding:2px 4px 7px; border-bottom:1px dashed var(--line); margin-bottom:5px;
+    }
+    .fx-opt{
+        display:flex; align-items:center; gap:7px; width:100%; padding:7px 6px;
+        background:transparent; border:1px solid transparent; border-radius:4px;
+        color:var(--muted); font-family:inherit; font-size:11px;
+        text-align:left; cursor:pointer; transition:.2s;
+    }
+    .fx-opt:hover{border-color:var(--line);color:var(--text)}
+    .fx-opt .dia{flex:0 0 12px;text-align:left}
+    .fx-opt .nm{flex:1}
+    .fx-opt.on{color:var(--accent);background:var(--glow-soft);border-color:var(--line)}
+    .fx-opt.on .dia{color:var(--accent)}
+    .fx-opt .en{font-size:9px;opacity:.7;letter-spacing:.5px}
+    .fx-pop-hint{font-size:9px;color:var(--muted);text-align:center;padding-top:6px;letter-spacing:.5px}
+    .fn-hint{font-size:10px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:1px}
+    @media(max-width:420px){.fn-title{font-size:21px}#fnGrid{grid-template-columns:1fr 1fr}}
+    .selwrap{position:relative;flex:0 0 118px}
+    .selwrap::after{
+        content:"▾"; position:absolute; right:11px; top:50%; transform:translateY(-50%);
+        color:var(--accent); pointer-events:none; font-size:13px;
+    }
+    input,select{
+        width:100%; padding:11px 12px; background:var(--bg);
+        border:1px solid var(--line); color:var(--accent);
+        font-family:inherit; font-size:14px; border-radius:4px; outline:none; transition:.25s;
+    }
+    select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer}
+    select option{background:var(--panel);color:var(--accent)}
+    input:focus,select:focus{border-color:var(--accent);box-shadow:var(--focus)}
+    input::placeholder{color:var(--muted)}
+    #startCmd::placeholder{color:var(--dim);opacity:.85;letter-spacing:1px}
+    /* 右上角音效 + 成就 + 主题按钮 + 浮层 */
+    .bar-btns{display:flex;align-items:center;gap:6px}
+    #themeBtn,#achBtn,#sfxBtn{
+        flex:0 0 28px; z-index:12;
+        width:28px; height:28px; padding:0; border-radius:6px;
+        border:1px solid var(--line); background:var(--bg); color:var(--accent);
+        font-family:inherit; font-size:14px; line-height:1; cursor:pointer;
+        display:flex; align-items:center; justify-content:center; transition:.25s;
+    }
+
+    /* 两枚图标都由 CSS 画：几何中心由 flex 精确定位，不再受字形墨迹偏移/大小不一影响 */
+    #themeBtn::before{
+        content:''; display:block; flex:0 0 12px;
+        width:12px; height:12px; border-radius:50%;
+        border:1px solid currentColor;
+        background:linear-gradient(90deg, transparent 0 50%, currentColor 50% 100%);
+    }
+    /* 成就徽记：9px 方块转 45° → 对角约 12.7px，与 12px 半分圆同量级；中心加一点 */
+    #achBtn{position:relative}
+    #achBtn::before{
+        content:''; display:block; flex:0 0 9px;
+        width:9px; height:9px; border:1px solid currentColor;
+        transform:rotate(45deg);
+    }
+    #achBtn::after{
+        content:''; position:absolute; left:50%; top:50%;
+        width:3px; height:3px; margin:-1.5px 0 0 -1.5px;
+        background:currentColor;
+    }
+    /* 音效图标：CSS 小喇叭，静音时叠一道斜线 */
+    #sfxBtn{position:relative}
+    #sfxBtn::before{
+        content:''; display:block; flex:0 0 4px;
+        width:4px; height:6px; background:currentColor;
+    }
+    #sfxBtn::after{
+        content:''; display:block; flex:0 0 7px;
+        width:7px; height:11px; background:currentColor;
+        clip-path:polygon(0 32%, 100% 0, 100% 100%, 0 68%);
+    }
+    #sfxBtn .sfx-slash{
+        position:absolute; left:50%; top:50%; width:18px; height:2px;
+        margin:-1px 0 0 -9px; border-radius:1px;
+        background:currentColor; box-shadow:0 0 0 1.5px var(--bg);
+        transform:rotate(45deg) scaleX(0); transition:transform .2s;
+    }
+    #sfxBtn.muted{opacity:.55}
+    #sfxBtn.muted .sfx-slash{transform:rotate(45deg) scaleX(1)}
+    #themeBtn:hover,#themeBtn[aria-expanded="true"],#achBtn:hover,#sfxBtn:hover{
+        border-color:var(--accent);box-shadow:var(--focus)
+    }
+    #themePop{
+        position:absolute; top:44px; right:12px; z-index:12; width:212px;
+        background:var(--panel); border:1px solid var(--line); border-radius:8px;
+        box-shadow:var(--shadow),var(--panel-shadow); padding:10px;
+        opacity:0; visibility:hidden; transform:translateY(-6px) scale(.98);
+        transition:opacity .2s,transform .2s,visibility .2s;
+    }
+    #themePop.open{opacity:1;visibility:visible;transform:none}
+    .pop-title{font-size:10px;letter-spacing:1px;color:var(--dim);padding:2px 4px 8px;border-bottom:1px dashed var(--line)}
+    .theme-item{
+        display:flex; align-items:center; gap:9px; width:100%;
+        padding:7px 6px; border:1px solid transparent; border-radius:5px;
+        background:transparent; color:var(--dim); font-family:inherit;
+        font-size:12px; text-align:left; cursor:pointer; transition:.2s;
+    }
+    .theme-item:hover{border-color:var(--line);color:var(--text)}
+    .theme-item[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:var(--focus)}
+    .theme-item .dotc{width:12px;height:12px;border-radius:50%;flex:0 0 12px;box-shadow:0 0 6px currentColor}
+    .theme-item .nm{flex:1}
+    .theme-item .tg{font-size:9px;opacity:.7;letter-spacing:.5px}
+    .theme-name{font-size:10px;color:var(--muted);text-align:center;padding-top:8px;margin-top:6px;border-top:1px dashed var(--line)}
+    button#btn{
+        width:100%; padding:13px; background:var(--btn); color:#fff;
+        border:none; border-radius:4px; cursor:pointer; font-weight:bold;
+        font-family:inherit; font-size:14px; letter-spacing:1px; transition:.3s;
+    }
+    button#btn:hover:not(:disabled){background:var(--btn-hover);box-shadow:var(--glow-btn)}
+    button#btn:disabled{opacity:.45;cursor:not-allowed}
+    /* 4.0 启动口令引导：验过口令才亮起，形状与尺寸都不变 */
+    button#btn.ready{background:var(--btn-hover);box-shadow:var(--glow-btn),0 0 0 1px var(--accent) inset}
+    #abort{
+        width:100%; margin-top:8px; padding:8px; background:transparent;
+        border:1px dashed var(--abort-line); color:var(--red); border-radius:4px;
+        font-family:inherit; font-size:11px; letter-spacing:1px; cursor:pointer; transition:.2s;
+    }
+    #abort:hover{background:var(--abort-bg)}
+    #output{
+        margin-top:20px; min-height:50px; color:var(--red);
+        font-size:13px; line-height:1.8;
+        border-top:1px dashed var(--line); padding-top:14px; word-break:break-all;
+    }
+    .success{color:var(--accent)!important}
+    .prog-pct{
+        text-align:right; font-size:13px; letter-spacing:1px;
+        margin:12px 0 4px; font-variant-numeric:tabular-nums;
+    }
+    .prog-pct>.hl{font-weight:700; text-shadow:var(--glow)}
+    .prog-pct>.pct-side{color:var(--dim); font-size:12px; font-weight:normal; letter-spacing:1px}
+    /* 3.0：一条 6px 实心条，六套主题只换色 */
+    /* 4.0：六套各有形态（格 / 轨 / 波 / 管 / 线 / 纹），全部吃同一个 --pct；
+       只改 CSS 与形态渲染，进度仍由 ratio 实时算，时序零影响 */
+    .progress{
+        --pct:0%; position:relative;
+        height:6px; background:var(--bg); border:1px solid var(--line);
+        border-radius:4px; overflow:hidden; margin:0 0 12px;
+    }
+    /* 3.0 实心条规则只给旧结构；形态容器内的 <i class="cell"> 不能吃到
+       width:var(--pct) 或 display:none，否则字符格会被压成 0 宽 / 隐藏 */
+    .progress:not([data-pg])>i{
+        display:block; height:100%; width:var(--pct); background:var(--accent);
+        box-shadow:var(--glow);
+    }
+
+    /* A 荧绿矩阵 · 字符格：40 格逐格点亮 + 末端闪烁光标 */
+    /* 基础容器有 1px 边框 + 2px 内边距，这里补回高度让格子实际有 12px，
+       与方案预览一致；否则被压成 6px，发光糊成一片看不出格子 */
+    .progress[data-pg="a"]{display:flex;align-items:stretch;gap:2px;height:16px;padding:1px;border-radius:2px}
+    .progress[data-pg="a"] .cell{flex:1;background:var(--muted);opacity:.35;border-radius:1px}
+    .progress[data-pg="a"] .cell.lit{background:var(--accent);opacity:1;box-shadow:var(--glow)}
+    .progress[data-pg="a"] .cell.cur{background:var(--text);opacity:1;box-shadow:var(--glow);animation:pgBlink .7s steps(1) infinite}
+    @keyframes pgBlink{50%{opacity:.25}}
+
+    /* B 赛博蓝 · 水平扫描轨：水平细纹 + 双层拖影 + 周期横扫，与竖刻度彻底分开 */
+    .progress[data-pg="b"]{height:10px;border-radius:2px}
+    .progress[data-pg="b"] .scan{position:absolute;inset:0;
+        background:repeating-linear-gradient(0deg,transparent 0 2px,var(--line) 2px 3px);opacity:.9}
+    .progress[data-pg="b"] .fx-fill{position:absolute;left:0;top:0;height:100%;width:var(--pct);
+        background:var(--accent);opacity:.34;overflow:hidden}
+    .progress[data-pg="b"] .fx-fill:after{content:'';position:absolute;inset:0;
+        background:repeating-linear-gradient(0deg,transparent 0 2px,var(--text) 2px 3px);opacity:.5}
+    .progress[data-pg="b"] .fx-ghost{position:absolute;left:var(--pct);top:0;height:100%;width:46px;
+        transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--accent));opacity:.6}
+    .progress[data-pg="b"] .fx-head{position:absolute;left:var(--pct);top:0;height:100%;width:3px;
+        transform:translateX(-1px);background:var(--text);box-shadow:var(--glow)}
+    .progress[data-pg="b"] .fx-sweep{position:absolute;top:0;bottom:0;left:0;width:36%;
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+        animation:pgSweep 2.2s linear infinite;pointer-events:none}
+    @keyframes pgSweep{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
+
+    /* C 琥珀终端 · 示波余晖：正弦波随进度裁切显现，无刻度无滚动；
+       进度尽头由波形裁切本身给出，不设走直线的末端圆点 */
+    .progress[data-pg="c"]{height:14px;border-radius:2px}
+    .progress[data-pg="c"] .wave{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .progress[data-pg="c"] .wave path{fill:none;stroke:var(--muted);stroke-width:1.2;vector-effect:non-scaling-stroke}
+    .progress[data-pg="c"] .fx-wave{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+    .progress[data-pg="c"] .fx-wave .wave path{stroke:var(--accent);stroke-width:1.6;
+        filter:drop-shadow(0 0 3px var(--accent))}
+
+    /* D 霓虹紫粉 · 霓虹管：胶囊 + 紫到粉渐变 + 粉端亮球（无白色管内高光流动、无呼吸）
+       管体 18px（内容区 16px）、填充 14px，亮球 16px 盖住整个管口且不被裁；
+       球心比进度末端再往左 4px，让填充那截 8px 圆角头完全压在球面下、不往空管右侧漂 */
+    .progress[data-pg="d"]{height:18px;border-radius:9px;box-shadow:var(--glow-soft)}
+    .progress[data-pg="d"] .fx-fill{position:absolute;left:1px;top:1px;bottom:1px;width:var(--pct);
+        background:linear-gradient(90deg,#8b5cf6 0%,#c15cf0 42%,#ff5cf4 72%,#ff8fb4 100%);
+        border-radius:8px;opacity:.85;box-shadow:var(--glow)}
+    .progress[data-pg="d"] .fx-head{position:absolute;left:calc(var(--pct) - 4px);top:50%;width:16px;height:16px;
+        border-radius:50%;transform:translate(-50%,-50%);background:#ff8fb4;
+        box-shadow:0 0 12px rgba(255,143,180,.9)}
+
+    /* E 极简纸白 · 印刷细线：无光晕无动画，靠留白与形状 */
+    .progress[data-pg="e"]{height:15px;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .progress[data-pg="e"] .line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+    .progress[data-pg="e"] .fx-fill{position:absolute;left:0;top:0;height:100%;width:var(--pct);background:var(--text)}
+    .progress[data-pg="e"] .fx-head{position:absolute;left:var(--pct);top:-2px;width:6px;height:6px;
+        transform:translateX(-3px);background:var(--text)}
+    .progress[data-pg="e"] .minor{position:absolute;left:0;right:0;top:6px;height:4px;
+        background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 20px);opacity:.6}
+
+    /* F 深红警报 · 警戒斜纹：hazard 滚动 + 末端白色静态光标 */
+    .progress[data-pg="f"]{height:10px}
+    .progress[data-pg="f"] .fx-fill{position:absolute;left:0;top:0;height:100%;width:var(--pct);
+        background:repeating-linear-gradient(45deg,var(--accent) 0 8px,var(--bg) 8px 16px);opacity:.85;overflow:hidden}
+    .progress[data-pg="f"] .fx-fill:after{content:'';position:absolute;inset:0;width:200%;
+        background:repeating-linear-gradient(45deg,var(--accent) 0 8px,var(--bg) 8px 16px);
+        animation:pgHazard 1.2s linear infinite}
+    @keyframes pgHazard{to{transform:translateX(-16px)}}
+    .progress[data-pg="f"] .fx-head{position:absolute;left:var(--pct);top:0;height:100%;width:6px;
+        transform:translateX(-3px);background:#fff;box-shadow:0 0 8px rgba(255,255,255,.65)}
+
+    /* 装饰动画一律不参与进度计算；系统偏好减弱动效时收掉流动 */
+    @media(prefers-reduced-motion:reduce){.progress [class^="fx-"],.progress .cell{animation:none!important}}
+    .logline{color:var(--dim);font-size:12px}
+    .hl{color:var(--accent)}
+    .warn{color:var(--warn)}
+    .err{color:var(--red)}
+    /* 常驻引导行：待机 / 就绪，不是报错，也不占 02 输入框 */
+    .standby,.ready-line{color:var(--dim);font-size:12px}
+    .standby .tag,.ready-line .tag{color:var(--accent);letter-spacing:1px}
+    .ok-line{color:var(--accent);font-size:12px}
+    .hist{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;font-size:11px;color:var(--dim)}
+    .hist h2{font-size:11px;letter-spacing:1px;color:var(--dim);margin:0 0 8px;font-weight:normal}
+    .hist ul{list-style:none;padding:0;margin:0}
+    .hist li{padding:3px 0;display:flex;justify-content:space-between;gap:10px}
+    .hist li span:last-child{color:var(--accent);opacity:.85;white-space:nowrap}
+    /* 成就弹窗 */
+    #achMask{
+        position:fixed; inset:0; z-index:30; display:none;
+        align-items:center; justify-content:center; padding:20px;
+        background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+    }
+    #achMask.open{display:flex}
+    #achCard{
+        width:100%; max-width:320px; text-align:center;
+        background:var(--panel); border:1px solid var(--accent); border-radius:8px;
+        box-shadow:var(--glow),var(--shadow),var(--panel-shadow);
+        padding:22px 20px 18px; animation:achIn .35s ease-out;
+        max-height:calc(100dvh - 40px); overflow-y:auto; overscroll-behavior:contain;
+        transition:background-color .35s,border-color .35s;
+    }
+    @keyframes achIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+    #achCard .badge{
+        font-size:34px; line-height:1; color:var(--accent); text-shadow:var(--glow);
+        margin-bottom:10px; animation:blink 1.6s infinite;
+    }
+    #achCard .tag{font-size:10px;letter-spacing:2px;color:var(--accent)}
+    #achCard h2{
+        font-size:18px; letter-spacing:2px; color:var(--accent);
+        text-shadow:var(--glow); margin:10px 0 4px;
+    }
+    #achCard .en{font-size:10px;letter-spacing:1.5px;color:var(--accent);margin:0 0 6px}
+    #achCard .meta{font-size:10px;letter-spacing:1px;color:var(--dim);margin:0 0 14px}
+    #achCard .desc{
+        font-size:12px; line-height:1.9; color:var(--text);
+        border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+        padding:12px 0; margin-bottom:14px;
+    }
+    #achCard button{
+        width:100%; padding:10px; background:var(--btn); color:#fff;
+        border:none; border-radius:4px; cursor:pointer; font-weight:bold;
+        font-family:inherit; font-size:13px; letter-spacing:1px; transition:.3s;
+    }
+    #achCard button:hover{background:var(--btn-hover);box-shadow:var(--glow-btn)}
+    #achCard .desc .ach-link{
+        display:block; width:100%; text-align:left; padding:7px 6px; margin:2px 0;
+        background:transparent; border:1px solid transparent; border-radius:4px;
+        color:var(--dim); font-family:inherit; font-size:11px;
+        font-weight:normal; letter-spacing:0; cursor:pointer;
+    }
+    #achCard .desc .ach-link:hover{background:var(--glow-soft);border-color:var(--line);color:var(--text);box-shadow:none}
+    #achCard .desc .ach-locked{
+        display:flex; align-items:center; gap:6px; cursor:default;
+        color:var(--muted); border:1px solid transparent; border-radius:4px;
+        padding:7px 6px; margin:2px 0; font-size:11px;
+    }
+    #achCard .desc .ach-locked:hover{background:none;border-color:transparent;color:var(--muted);box-shadow:none}
+    #achCard .desc .ach-locked .dia{flex:0 0 auto;width:12px;text-align:left;color:var(--muted)}
+    #achCard .desc .ach-locked .nm{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #achCard .desc .ach-section{
+        display:flex; align-items:center; justify-content:space-between;
+        font-size:10px; letter-spacing:1.5px; color:var(--accent);
+        padding:9px 6px 4px; margin:6px 0 2px; border-top:1px dashed var(--line);
+        position:sticky; top:0; z-index:1; background:var(--panel);
+    }
+    #achCard .desc .ach-section:first-child{border-top:0;margin-top:0;padding-top:2px}
+    #achCard .desc .ach-section .cnt{font-size:10px;letter-spacing:1px;color:var(--dim)}
+    #achCard .desc .ach-empty{font-size:10px;letter-spacing:1px;color:var(--muted);padding:8px 6px;text-align:left}
+    #achCard .ach-back{
+        display:block; width:100%; margin:0 0 10px; padding:6px;
+        background:transparent; border:1px dashed var(--line); border-radius:4px;
+        color:var(--dim); font-family:inherit; font-size:11px;
+        font-weight:normal; letter-spacing:1px; cursor:pointer; transition:.2s;
+    }
+    #achCard .ach-back:hover{border-color:var(--accent);color:var(--accent);background:var(--glow-soft);box-shadow:none}
+    #achCard .ach-back[hidden]{display:none}
+    /* 长按词条：禁用系统选择/放大镜，避免与长按提示打架 */
+    #achCard .desc .ach-link,#achCard .desc .ach-locked{
+        -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;
+    }
+    #achCard .desc .ach-link.hint-active,#achCard .desc .ach-locked.hint-active{
+        border-color:var(--accent); background:var(--glow-soft);
+    }
+    #hintMask{
+        position:fixed; inset:0; z-index:36; display:none;
+        align-items:center; justify-content:center; padding:20px;
+        background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+    }
+    #hintMask.open{display:flex}
+    #hintCard{
+        width:100%; max-width:300px; text-align:center;
+        background:var(--panel); border:1px solid var(--accent); border-radius:8px;
+        box-shadow:var(--glow),var(--shadow),var(--panel-shadow);
+        padding:18px 18px 16px; animation:achIn .28s ease-out;
+    }
+    #hintCard .hint-tag{font-size:9px;letter-spacing:2px;color:var(--accent)}
+    #hintCard .hint-name{font-size:17px;letter-spacing:2px;color:var(--accent);text-shadow:var(--glow);margin:9px 0 2px}
+    #hintCard .hint-en{font-size:9px;letter-spacing:1.5px;color:var(--dim)}
+    #hintCard .hint-rule{border-top:1px dashed var(--line);margin:12px 0}
+    #hintCard .hint-label{font-size:9px;letter-spacing:1px;color:var(--dim);text-align:left}
+    #hintCard .hint-body{font-size:12px;line-height:1.9;color:var(--text);text-align:left;margin-top:6px}
+    #hintCard .hint-meta{font-size:10px;letter-spacing:1px;color:var(--dim);text-align:left;margin-top:10px}
+    #hintCard .hint-meta[hidden]{display:none}
+    #hintCard button{
+        width:100%; padding:9px; margin-top:14px; background:var(--btn); color:#fff;
+        border:none; border-radius:4px; cursor:pointer; font-weight:bold;
+        font-family:inherit; font-size:12px; letter-spacing:1px; transition:.3s;
+    }
+    #hintCard button:hover{background:var(--btn-hover);box-shadow:var(--glow-btn)}
+    /* 隐藏彩蛋「成就满盆」：独立弹层，不走 achMask / achQueue，不弹 20 张成就卡 */
+    #eggMask{
+        position:fixed; inset:0; z-index:36; display:none;
+        align-items:center; justify-content:center; padding:20px;
+        background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+    }
+    #eggMask.open{display:flex}
+    /* 隐藏彩蛋：撕票式票根（主券 + 副券 + 齿孔 + 星章），与居中圆角卡彻底分家 */
+    #eggTicket{
+        position:relative; width:100%; max-width:360px;
+        background:var(--panel);
+        /* 上下不描外框：撕口是裁切纸边，虚线框会沿弧口留一条细白线 */
+        padding:16px 18px 14px; transform:rotate(-1.4deg);
+        box-shadow:var(--panel-shadow); animation:eggIn .28s ease-out;
+        /* 撕票线两端弧咬口加大：圆心移出票面，硬边切断；再过挖 1px 吃掉边缘抗锯齿 */
+        /* 第一层专擦元素上下边界那 1px 抗锯齿：否则弧口里会残留一截矩形直边 */
+        -webkit-mask:
+            linear-gradient(to bottom,transparent 0 1px,#000 1px calc(100% - 1px),transparent calc(100% - 1px)),
+            radial-gradient(circle 12px at calc(100% - 56px) -4px,transparent 13px,#000 13px),
+            radial-gradient(circle 12px at calc(100% - 56px) calc(100% + 4px),transparent 13px,#000 13px);
+        -webkit-mask-composite:source-in;
+        mask:
+            linear-gradient(to bottom,transparent 0 1px,#000 1px calc(100% - 1px),transparent calc(100% - 1px)),
+            radial-gradient(circle 12px at calc(100% - 56px) -4px,transparent 13px,#000 13px),
+            radial-gradient(circle 12px at calc(100% - 56px) calc(100% + 4px),transparent 13px,#000 13px);
+        mask-composite:intersect;
+    }
+    @keyframes eggIn{from{opacity:0;transform:rotate(-1.4deg) translateY(12px)}to{opacity:1;transform:rotate(-1.4deg)}}
+    #eggTicket .egg-main{position:relative; padding-right:62px}
+    #eggTicket .egg-tag{font-size:9px;letter-spacing:1.4px;color:var(--dim)} /* 全成就 tag 变长，收字距保单行 */
+    #eggTicket .egg-name{font-size:20px;letter-spacing:3px;color:var(--accent);text-shadow:var(--glow);margin:9px 0 2px}
+    #eggTicket .egg-en{font-size:9px;letter-spacing:2px;color:var(--dim)}
+    #eggTicket .egg-rule{border-top:1px dashed var(--line);margin:13px 94px 10px 0}
+    #eggTicket .egg-body{font-size:12px;line-height:1.9;color:var(--text)}
+    #eggTicket .egg-meta{font-size:9px;letter-spacing:.6px;line-height:1.8;color:var(--dim);margin-top:10px}
+    #eggTicket #eggAck{
+        display:inline-block; margin:14px 0 0; padding:7px 16px;
+        background:transparent; border:1px solid var(--line); color:var(--dim);
+        font-family:inherit; font-size:10px; letter-spacing:1px;
+        font-weight:normal; cursor:pointer; transition:.25s;
+    }
+    #eggTicket #eggAck:hover{color:var(--accent);border-color:var(--accent)}
+    /* 副券：竖排票号 + 条码 + 撕票线齿孔列（紧接两端浅弧）
+       竖虚线恢复，但与齿孔列同起同止（上下各让 6px），弧口到首孔之间不露线头 */
+    .egg-stub{
+        position:absolute; right:0; top:6px; bottom:6px; width:56px;
+        border-left:1px dashed var(--line); color:var(--dim);
+        display:flex; flex-direction:column; align-items:center;
+        justify-content:center; gap:12px;
+    }
+    .egg-stub::before{
+        content:''; position:absolute; left:-3px; top:0; bottom:0; width:6px;
+        background:radial-gradient(circle,var(--bg) 2px,transparent 2.5px) 0 0/6px 12px repeat-y;
+        filter:brightness(.45);
+    }
+    .egg-stub-no,.egg-stub-en{font-size:9px;letter-spacing:1px;writing-mode:vertical-rl}
+    .egg-stub-en{font-size:8px;opacity:.75}
+    .egg-stub-bar{
+        width:20px; height:36px; opacity:.7;
+        background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 3px);
+    }
+    /* 印章：细环 + 内虚线环 + 星符，六套主题各一枚；两张票根完全共用 */
+    .egg-stamp{
+        position:absolute; right:70px; top:28px;
+        width:80px; height:80px; border:1px solid var(--accent);
+        border-radius:50%; opacity:.85; transform:rotate(-12deg);
+        display:flex; align-items:center; justify-content:center;
+    }
+    .egg-stamp::before{
+        content:''; position:absolute; inset:7px;
+        border:1px dashed var(--accent); border-radius:50%; opacity:.55;
+    }
+    .egg-stamp::after{
+        content:'✯'; font-size:70px; line-height:1; color:var(--accent);
+        text-shadow:var(--glow);
+    }
+    [data-theme="matrix"] .egg-stamp::after{content:'✯'}
+    [data-theme="cyber"]  .egg-stamp::after{content:'✩'}
+    [data-theme="amber"]  .egg-stamp::after{content:'✫'}
+    [data-theme="neon"]   .egg-stamp::after{content:'✬'}
+    [data-theme="ice"]    .egg-stamp::after{content:'✭'}
+    [data-theme="blood"]  .egg-stamp::after{content:'✮'}
+    .egg-stamp.lit{animation:eggStamp .65s backwards}
+    @keyframes eggStamp{from{transform:rotate(-12deg) scale(1.25);opacity:0}}
+    @media(max-width:420px){.terminal{padding:1.2rem}h1{font-size:19px}.selwrap{flex-basis:104px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="bar">
+        <span><i class="dot"></i>SYS.ONLINE</span>
+        <span id="clock">--:--:--</span>
+        <div class="bar-btns">
+            <button id="sfxBtn" type="button" aria-label="音效：开（点击静音）" title="音效：开 / SOUND ON"><span class="sfx-slash"></span></button>
+            <button id="achBtn" type="button" aria-label="查看成就" title="查看成就"></button>
+            <button id="themeBtn" type="button" aria-label="界面主题" aria-expanded="false" title="界面主题"></button>
+        </div>
+    </div>
+
+    <div id="themePop" role="dialog" aria-label="主题选择">
+        <div class="pop-title">&gt; 界面主题 / THEME <span class="hl" id="themeTag" style="float:right">MATRIX</span></div>
+        <div id="swatches"></div>
+        <div class="theme-name" id="themeName"></div>
+    </div>
+
+    <h1>时空穿越神器</h1>
+
+    <div class="input-group">
+        <label><span class="idx">01</span><span id="modeLabel">请输入穿越时长与单位：</span></label>
+        <div class="mode-tabs" role="tablist" aria-label="输入模式">
+            <button type="button" class="mode-tab active" id="tabSpan" role="tab" aria-selected="true">时长</button>
+            <button type="button" class="mode-tab" id="tabDate" role="tab" aria-selected="false">日期</button>
+        </div>
+        <div class="row" id="rowSpan">
+            <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="例如：5">
+            <div class="selwrap">
+                <select id="unit" aria-label="时间单位" hidden>
+                    <option value="sec">秒</option>
+                    <option value="min">分钟</option>
+                    <option value="hour">小时</option>
+                    <option value="day">天</option>
+                    <option value="month">个月</option>
+                    <option value="year">年</option>
+                </select>
+                <button type="button" id="unitBtn" class="fake-select" aria-label="选择时间单位">秒</button>
+            </div>
+        </div>
+        <div class="row" id="rowDate" hidden>
+            <input type="datetime-local" id="datePick" aria-label="抵达日期与时间" autocomplete="off" hidden>
+            <button type="button" id="dateBtn" class="fake-select" aria-label="选择抵达日期与时间">选择抵达日期与时间</button>
+        </div>
+        <div class="mode-hint" id="dateHint" hidden>以本机时区为准 · 抵达时刻精确到分钟</div>
+    </div>
+
+    <div class="input-group">
+        <label><span class="idx">02</span>请输入启动口令：</label>
+        <input type="text" id="startCmd" placeholder="填写「开始穿越」" autocomplete="off">
+    </div>
+
+    <button id="btn" onclick="travel()">执行穿越程序</button>
+    <button id="abort" type="button" hidden onclick="abort()">紧急中止跃迁（不计入记录）</button>
+
+    <div id="output" data-gate="standby"><div class="standby"><span class="tag">&gt; STANDBY</span> · 01 设定 → 02 口令 → 执行</div></div>
+
+    <div class="hist">
+        <h2>&gt; 跃迁记录 / HISTORY</h2>
+        <ul id="histList"></ul>
+    </div>
+</div>
+
+<div id="achMask" role="dialog" aria-label="成就解锁">
+    <div id="achCard">
+        <div class="badge">◈</div>
+        <div class="tag" id="achTag">[ ACHIEVEMENT UNLOCKED ]</div>
+        <h2 id="achTitle">时序行者</h2>
+        <div class="en" id="achEn">CHRONO WALKER</div>
+        <div class="meta" id="achMeta">成功完成 5 次跃迁</div>
+        <div class="desc" id="achDesc">光阴从不即刻应允，<br>以长久耐心，穿行万千岁月。</div>
+        <button type="button" id="finaleBtn" hidden>▸ 查看时间胶囊 / TIME CAPSULE</button>
+        <button type="button" id="achBack" class="ach-back" hidden onclick="showArchive()">← 返回成就档案</button>
+        <button type="button" onclick="closeAchievement()">确认 / ACK</button>
+    </div>
+</div>
+
+<div id="hintMask" role="dialog" aria-label="成就提示">
+    <div id="hintCard">
+        <div class="hint-tag" id="hintTag">[ HINT / 未解锁 ]</div>
+        <div class="hint-name" id="hintName"></div>
+        <div class="hint-en" id="hintEn"></div>
+        <div class="hint-rule"></div>
+        <div class="hint-label">&gt; 线索 / CLUE</div>
+        <div class="hint-body" id="hintBody"></div>
+        <div class="hint-meta" id="hintMeta" hidden></div>
+        <button type="button" id="hintAck">知道了 / ACK</button>
+    </div>
+</div>
+
+<div id="eggMask" role="dialog" aria-label="隐藏彩蛋">
+    <div id="eggTicket">
+        <div class="egg-main">
+            <div class="egg-tag" id="eggTag">[ EGG / 隐藏彩蛋 ] · LOCAL RECEIPT</div>
+            <div class="egg-name">成就满盆</div>
+            <div class="egg-en">FULL HOUSE</div>
+            <div class="egg-stamp" id="eggStamp"></div>
+            <div class="egg-rule"></div>
+            <div class="egg-body" id="eggBody">权限已通过，但你翻得太快，<br>有些页角还没来得及卷起来。</div>
+            <div class="egg-meta" id="eggMeta"></div>
+            <button type="button" id="eggAck">确认 / ACK</button>
+        </div>
+        <div class="egg-stub">
+            <span class="egg-stub-no">No. 0020</span>
+            <span class="egg-stub-bar"></span>
+            <span class="egg-stub-en">ADMIT 20 / 20</span>
+        </div>
+    </div>
+</div>
+
+<div id="pickMask" role="dialog" aria-label="选择">
+    <div id="pickCard">
+        <div class="pick-head" id="pickHead"></div>
+        <div id="pickBody"></div>
+    </div>
+</div>
+
+<div id="finaleMask" role="dialog" aria-label="时间胶囊">
+    <canvas id="fnFireworks" aria-hidden="true"></canvas>
+    <canvas id="fnPetals" aria-hidden="true"></canvas>
+    <canvas id="fnStars" aria-hidden="true"></canvas>
+    <canvas id="fnRain" aria-hidden="true"></canvas>
+    <div id="fnFxBar">
+        <button type="button" id="fnFxSel" aria-expanded="false">▾ 特效 1 / 4</button>
+        <button type="button" id="fnFwToggle">✦ 开 / ON</button>
+        <button type="button" id="fnSfxBtn">♪ 开 / ON</button>
+        <div id="fnFxPop" hidden>
+            <div class="fx-pop-title">&gt; 特效叠加 / FX LAYERS</div>
+            <button type="button" class="fx-opt" data-fx="fireworks"><span class="dia">◈</span><span class="nm">烟花</span><span class="en">FIREWORKS</span></button>
+            <button type="button" class="fx-opt" data-fx="petals"><span class="dia">◇</span><span class="nm">花瓣</span><span class="en">PETALS</span></button>
+            <button type="button" class="fx-opt" data-fx="stars"><span class="dia">◇</span><span class="nm">星星</span><span class="en">STARFIELD</span></button>
+            <button type="button" class="fx-opt" data-fx="rain"><span class="dia">◇</span><span class="nm">雨天</span><span class="en">RAIN</span></button>
+            <div class="fx-pop-hint">可多选叠加 · 点外部收起</div>
+        </div>
+    </div>
+    <div id="finaleCard">
+        <div class="fn-tag">[ CHRONO / TIME CAPSULE ]</div>
+        <div class="fn-title">时间胶囊</div>
+        <div class="fn-en">TIME CAPSULE / A LETTER FROM THE TIMELINE</div>
+        <div class="fn-rule"></div>
+        <div id="fnBody"></div>
+        <div id="fnGrid"></div>
+        <div class="fn-foot">
+            <button type="button" class="back" id="fnBack">← 返回成就档案</button>
+            <button type="button" class="replay" id="fnReplay">再看一遍 / REPLAY</button>
+        </div>
+        <div class="fn-hint">点正文可跳过逐行 · Esc 返回档案</div>
+    </div>
+</div>
+
+<script>
+    const $ = id => document.getElementById(id);
+    const pad = n => String(n).padStart(2,'0');
+    const fmtTime = d => pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    const fmtDate = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+fmtTime(d);
+    const coord = () => 'X-'+Math.random().toString(16).slice(2,6).toUpperCase()+'/'+Math.random().toString(16).slice(2,6).toUpperCase();
+    const STORE = 'chrono_task_v4';
+    const THEME_STORE = 'chrono_theme_v4';
+    const MAX_DELAY = 20 * 86400 * 1000; // 单次 setTimeout 上限留足余量（浏览器上限 2^31-1 ms）
+
+    /* ---------------- 终端滴答音效（Web Audio 合成，无外部文件） ---------------- */
+    const SFX_STORE = 'chrono_sfx_v4';
+    // 数组项 = [频率Hz, 时长s, 波形, 峰值音量, 延迟s]；
+    // 对象项 = 需要额外合成分支的质感（如 noise 白噪声过带通）
+    const SFX = {
+        // 纸触：18ms 带通白噪声 + 一记极轻正弦底，不「电子」，连点也不刺耳
+        key:    [{type:'noise',freq:1800,q:1.2,dur:.018,vol:.030,delay:0},
+                 [523.25,.016,'sine',.012,0]],
+        // 时间胶囊开场：大三和弦自下叠开＋顶部长钟，约 1.83s
+        // 刻意不用成就音那种短促上行，走铺开、庄严、温暖的正向
+        finale: [[130.81,1.70,'sine',.038,0], [196.00,1.55,'sine',.032,.06],
+                 [261.63,1.32,'triangle',.040,.14], [329.63,1.20,'sine',.034,.22],
+                 [392.00,1.10,'sine',.030,.30], [523.25,1.00,'triangle',.038,.40],
+                 [659.25,.90,'sine',.032,.52], [783.99,.80,'sine',.028,.64],
+                 [1046.50,1.05,'sine',.036,.78], [1567.98,.72,'sine',.024,1.10]],
+        launch: [[392, .060, 'square', .055, 0], [587, .100, 'square', .055, .070]],
+        arrive: [[523, .090, 'sine', .075, 0], [659, .090, 'sine', .075, .090], [784, .160, 'sine', .075, .180]],
+        // 成就：四音明快上行，triangle 带谐波更清脆，尾音留一点余响作正向反馈
+        ach:    [[1318, .045, 'triangle', .075, 0], [1760, .060, 'triangle', .070, .050],
+                 [2093, .075, 'triangle', .065, .105], [2637, .200, 'sine', .050, .170]],
+        err:    [[180, .150, 'square', .045, 0], [140, .100, 'square', .038, .100]],
+        refuse: [[330, .060, 'square', .050, 0], [262, .090, 'square', .050, .070]],
+        warn:   [[220, .090, 'square', .050, 0], [165, .140, 'square', .045, .090]],
+        abort:  [[392, .080, 'square', .050, 0], [196, .140, 'square', .050, .080]],
+        // 表盘拖过一格：极短的一记轻滴，连拖就是一串刻度声
+        tick:   [[1568, .016, 'square', .026, 0]],
+        // 成就页：翻档一记轻滴，线索弹出一记清脆的叮
+        archive: [[698, .035, 'square', .035, 0], [932, .065, 'sine', .030, .040]],
+        hint:    [[1760, .045, 'triangle', .055, 0], [2349, .110, 'sine', .045, .055]],
+        // 四种特效各有一枚标志音（开启时）与稀疏的运行音（同一枚，音量已压低）
+        // 玻璃星屑：纯 sine 高频铃群，开启与爆开都不带谐波，清透不抢钟鸣
+        fxFireworks: [[1568, .070, 'sine', .030, 0], [2093, .090, 'sine', .028, .055],
+                      [2637, .140, 'sine', .026, .110]],
+        // 风过：三记高音铃前密后疏（220/400ms），像一阵风来、尾音被拖远
+        fxPetals:    [[1568, .100, 'sine', .024, 0], [2093, .120, 'sine', .022, .220],
+                      [1760, .160, 'sine', .020, .620]],
+        // 晶簇：2637→2093→1760 下行小琶音，一串光点依次亮起
+        fxStars:     [[2637, .060, 'sine', .022, 0], [2093, .075, 'sine', .020, .065],
+                      [1760, .130, 'sine', .018, .140]],
+        // 涟漪：1200Hz 噪声雨点 + 523→392Hz 下行双音，雨点落水面荡开一圈
+        fxRain:      [{type:'noise',freq:1200,q:1.0,dur:.035,vol:.020,delay:0},
+                      [523.25, .110, 'sine', .020, .020], [392, .170, 'sine', .016, .090]],
+        // 每次爆开：2637/3136Hz 铃点 + 一闪 3200Hz 噪声，300ms 节流
+        fwPop:       [[2637, .045, 'sine', .024, 0], [3136, .060, 'sine', .018, .030],
+                      {type:'noise',freq:3200,q:1.4,dur:.018,vol:.016,delay:0}]
+    };
+    let actx = null, sfxOn = true;
+    try{ sfxOn = localStorage.getItem(SFX_STORE) !== 'off'; }catch(e){}
+    // 长音（开场钟鸣）排程后仍会响完；静音键要能立刻掐断它们
+    const sfxLive = [];
+    function trackLong(src, dur){
+        if (dur < .30) return;
+        sfxLive.push(src);
+        src.onended = () => { const i = sfxLive.indexOf(src); if (i >= 0) sfxLive.splice(i, 1); };
+    }
+    // 同一次动作里多个发声点常挤在同一帧：签发+成就、抵达+成就、
+    // 静音键+通用按键音、几路特效环境音恰好撞在同一个整除点。
+    // 同帧同音种直接吞掉；不同音种按 90ms 依次错峰，都还响，只是不叠成一坨。
+    let sfxFrameAt = 0, sfxFrameN = 0, sfxFrameKinds = new Set();
+    function sfx(kind){
+        if (!sfxOn || !SFX[kind]) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!actx){ try{ actx = new AC(); }catch(e){ return; } }
+        if (actx.state === 'suspended') actx.resume();
+        const now = performance.now();
+        let shift = 0;
+        if (now - sfxFrameAt < 16){
+            if (sfxFrameKinds.has(kind)) return;      // 同帧重复：吞
+            shift = .09 * Math.min(sfxFrameN, 4);     // 异音种：错峰
+            sfxFrameN++; sfxFrameKinds.add(kind);
+        } else {
+            sfxFrameAt = now; sfxFrameN = 1; sfxFrameKinds = new Set([kind]);
+        }
+        const t0 = actx.currentTime + shift;
+        SFX[kind].forEach(n => {
+            const arr = Array.isArray(n);
+            const dur = arr ? n[1] : n.dur, vol = arr ? n[3] : n.vol;
+            const t = t0 + (arr ? n[4] : (n.delay || 0));
+            const g = actx.createGain();
+            g.gain.setValueAtTime(.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + (arr ? .008 : .006));
+            g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+            g.connect(actx.destination);
+            if (arr){
+                const [f,,wave] = n, o = actx.createOscillator();
+                o.type = wave; o.frequency.setValueAtTime(f, t);
+                o.connect(g); o.start(t); o.stop(t + dur + .02);
+                trackLong(o, dur);
+            } else if (n.type === 'noise'){
+                const len = Math.max(1, Math.ceil(actx.sampleRate * dur));
+                const buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random()*2 - 1;
+                const src = actx.createBufferSource(), f = actx.createBiquadFilter();
+                src.buffer = buf; f.type = 'bandpass';
+                f.frequency.setValueAtTime(n.freq, t); f.Q.setValueAtTime(n.q, t);
+                src.connect(f); f.connect(g); src.start(t); src.stop(t + dur + .02);
+                trackLong(src, dur);
+            }
+        });
+    }
+    // 高频动作（表盘拖动、特效循环）按音种节流，保证清脆但不连成噪音
+    const sfxLast = {};
+    function sfxThrottled(kind, ms){
+        const now = performance.now();
+        if (now - (sfxLast[kind] || -1e9) < ms) return;
+        sfxLast[kind] = now;
+        sfx(kind);
+    }
+    function setSfx(on, silent){
+        sfxOn = on;
+        $('sfxBtn').classList.toggle('muted', !on);
+        $('sfxBtn').setAttribute('aria-label', on ? '音效：开（点击静音）' : '音效：关（点击开启）');
+        $('sfxBtn').title = on ? '音效：开 / SOUND ON' : '音效：关 / SOUND OFF';
+        // 终章是全屏页，顶栏够不着，特效栏里再给一枚同状态的静音键
+        $('fnSfxBtn').textContent = on ? '♪ 开 / ON' : '♪ 关 / OFF';
+        $('fnSfxBtn').classList.toggle('off', !on);
+        $('fnSfxBtn').title = on ? '音效：开 / SOUND ON' : '音效：关 / SOUND OFF';
+        try{ localStorage.setItem(SFX_STORE, on ? 'on' : 'off'); }catch(e){}
+        if (!on){
+            sfxLive.slice().forEach(n => { try{ n.stop(); }catch(_){} });
+            sfxLive.length = 0;
+        }
+        if (on && !silent) sfx('key');
+    }
+    $('sfxBtn').addEventListener('click', e => { e.stopPropagation(); setSfx(!sfxOn); });
+    setSfx(sfxOn, true);
+    // 按键反馈：所有按钮（执行穿越键由输出音负责，不重复）与回车确认
+    document.addEventListener('click', e => {
+        const b = e.target.closest && e.target.closest('button');
+        // 成就页三处由 archive / hint 专属音负责，不再叠一记通用按键音
+        if (b && b.id !== 'btn' && b.id !== 'abort' && b.id !== 'sfxBtn'
+            && b.id !== 'achBtn' && b.id !== 'achBack'
+            && !b.classList.contains('fx-opt') && !b.classList.contains('ach-link')) sfx('key');
+    }, true);
+    // 发声只挂在明确的输出写入点，不监听 DOM：倒计时的逐秒刷新不会重复响
+
+    /* ---------------- 主题系统 ---------------- */
+    const THEMES = [
+        {k:'matrix', name:'荧绿矩阵',   tag:'MATRIX', color:'#00ff41'},
+        {k:'cyber',  name:'赛博深蓝',   tag:'CYBER',  color:'#38bdf8'},
+        {k:'amber',  name:'琥珀终端',   tag:'AMBER',  color:'#ffb000'},
+        {k:'neon',   name:'霓虹紫粉',   tag:'NEON',   color:'#ff5cf4'},
+        {k:'blood',  name:'深红警报',   tag:'ALERT',  color:'#ff4d4d'},
+        {k:'ice',    name:'极简纸白',   tag:'ICE',    color:'#111111'}
+    ];
+    const themeSeen = new Set();   // 本会话已应用过的主题，供「六面朝夕」成就判定
+    $('swatches').innerHTML = THEMES.map(t =>
+        '<button type="button" class="theme-item" data-k="'+t.k+'" aria-label="'+t.name+'">' +
+        '<span class="dotc" style="background:'+t.color+';color:'+t.color+'"></span>' +
+        '<span class="nm">'+t.name+'</span><span class="tg">'+t.tag+'</span></button>').join('');
+
+    function applyTheme(k){
+        const t = THEMES.find(x => x.k === k) || THEMES[0];
+        document.documentElement.setAttribute('data-theme', t.k);
+        $('themeTag').textContent = t.tag;
+        $('themeName').textContent = '[ '+t.name+' ] 已同步至本机';
+        $('swatches').querySelectorAll('.theme-item').forEach(b =>
+            b.setAttribute('aria-pressed', String(b.dataset.k === t.k)));
+        $('themeBtn').style.color = t.color;
+        $('achBtn').style.color = t.color;
+        $('sfxBtn').style.color = t.color;
+        themeSeen.add(t.k);
+        if (themeSeen.size >= THEMES.length) checkSixFaces();
+        try{ localStorage.setItem(THEME_STORE, t.k); }catch(e){}
+        // 4.0：切主题时进度条形态跟着换；只重绘形态与当前进度，时序不动
+        const p = $('progress');
+        // 形态节点重建后要丢掉逐帧缓存，否则新格子会沿用旧的 n、不点亮
+        if (p){ p.setAttribute('data-pg', pgKey()); p.innerHTML = progressHtml(); delete p.dataset.n; updateUI(); }
+    }
+    function setPop(open){
+        $('themePop').classList.toggle('open', open);
+        $('themeBtn').setAttribute('aria-expanded', String(open));
+    }
+    $('themeBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        setPop(!$('themePop').classList.contains('open'));
+    });
+    $('swatches').addEventListener('click', e => {
+        const b = e.target.closest('.theme-item');
+        if (b){ applyTheme(b.dataset.k); setPop(false); }
+    });
+    document.addEventListener('click', e => {
+        if (!$('themePop').contains(e.target) && e.target !== $('themeBtn')) setPop(false);
+    });
+    // 成就详情态：Esc / 点遮罩先退回档案，不直接关掉整张卡
+    function dismissAchievement(){
+        if (!$('achBack').hidden) showArchive();
+        else closeAchievement();
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape'){
+            if ($('eggMask').classList.contains('open')){ closeEgg(); return; }
+            if ($('hintMask').classList.contains('open')){ closeHint(); return; }
+            if ($('pickMask').classList.contains('open')){ pickEscape(); return; }
+            if (!$('fnFxPop').hidden && $('finaleMask').classList.contains('open')){ setFxPop(false); return; }
+            if ($('finaleMask').classList.contains('open')){ closeFinale(); return; }
+            setPop(false); dismissAchievement();
+        }
+        // 弹层内 Enter：焦点可能已随视图重绘落到 body，所以与 Escape 一样走全局监听
+        if (e.key === 'Enter' && $('pickMask').classList.contains('open')){
+            e.preventDefault();
+            if (e.target && e.target.dataset && e.target.dataset.freeSeg) confirmCalView();
+            else pickEnter();
+        }
+    });
+    $('achMask').addEventListener('click', e => { if (e.target === $('achMask')) dismissAchievement(); });
+    $('eggAck').addEventListener('click', closeEgg);
+    $('eggMask').addEventListener('click', e => { if (e.target === $('eggMask')) closeEgg(); });
+
+    /* ---------------- 成就系统：多成就 + 档案 ---------------- */
+    // 仅本次页面会话有效，重新打开自动重置，二次使用可再次达成
+    const ACHS = {
+        walker: {
+            name:'时序行者', en:'CHRONO WALKER',
+            desc:'光阴从不即刻应允，<br>以长久耐心，穿行万千岁月。',
+            meta:n => '成功完成 '+n+' 次跃迁'
+        },
+        noreturn: {
+            name:'时无归程', en:'NO RETURN',
+            desc:'你可以奔赴无数未来，<br>但再也回不到已经落幕的时刻。',
+            meta:i => '回溯点 '+fmtDate(i.back)+(i.label ? '（'+i.amount+' '+i.label+'）' : '')
+        },
+        ticks: {
+            name:'刻度之间', en:'BETWEEN TICKS',
+            desc:'你试图在秒与秒之间落脚，<br>刻度只认整数，却记下了这次试探。',
+            meta:i => '异常输入 "'+i.raw+'"'
+        },
+        exponent: {
+            name:'幂写光阴', en:'EXPONENT',
+            desc:'你把光阴写成指数，<br>它认得这种笔迹，不论签不签发。',
+            meta:i => '指数写法 "'+i.raw+'"'
+        },
+        timing: {
+            name:'恰逢其时', en:'ONCE ALIGNED',
+            desc:'三种信号在同一行落笔，<br>光阴不为巧合开门，只为这一次对齐。',
+            meta:i => i.fallback ? '三种信号终于在同一页落笔' : '同批解锁 '+i.count+' 项信号'
+        },
+        unfinished: {
+            name:'未竟之途', en:'UNFINISHED',
+            desc:'不是每一次出发都要抵达，<br>光阴也允许折返的念头。',
+            meta:i => '中止于 '+i.target+' · 余 '+i.remain
+        },
+        sixfaces: {
+            name:'六面朝夕', en:'SIX FACES OF TIME',
+            desc:'六副面貌逐一亮起，<br>换了六回颜色，方向一次没变。',
+            meta:i => '光阴六面 '+i.count+'/'+i.total+' 已齐'
+        },
+        answer: {
+            name:'宇宙的答案', en:'THE ANSWER',
+            desc:'你递上一个数字，<br>时序回了一整部宇宙，却不给问题。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        paradox: {
+            name:'悖论目击', en:'PARADOX WITNESS',
+            desc:'时速八十八，走廊里另有一个你，<br>因果律闭上眼，装作没看见。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        notfound: {
+            name:'坐标未找到', en:'NOT FOUND',
+            desc:'请求的坐标未找到……<br>等等，找到了。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        zero: {
+            name:'零刻度', en:'ZERO TICK',
+            desc:'光阴不肯从零开始，<br>却记下了这一笔。',
+            meta:i => '零跨度 "'+i.raw+'"'
+        },
+        lightspeed: {
+            name:'光速回执', en:'LIGHTSPEED RECEIPT',
+            desc:'你写下光每秒走过的米数，<br>终端只管签发，不承诺抵达。',
+            meta:i => i.viaProbe ? '笔迹 "'+i.target+'" · 时序不予签发' : '已签发 '+i.target+' · '+i.span
+        },
+        beast: {
+            name:'兽之数', en:'NUMBER OF THE BEAST',
+            desc:'有人在此读出不祥，有人只读出顺遂，<br>机器一律照签，不予置评。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        nocomment: {
+            name:'野兽先辈', en:'24 岁，是学生',
+            desc:'逸一时，误一世。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        anchor: {
+            name:'初始锚点', en:'FIRST ANCHOR',
+            desc:'你怎么知道这是我生日？<br>是谁告诉你的？',
+            meta:i => i.arrived ? '抵达点 · 初始锚点 '+i.dateLabel : (i.dateLabel ? '初始锚点 '+i.dateLabel : '跃迁跨度 '+i.target)
+        },
+        arithmetic: {
+            name:'993', en:'NINE NINE THREE',
+            desc:'你知道的太多了。',
+            meta:i => '式子 "'+i.raw+'"'
+        },
+        meaningless: {
+            name:'毫无意义', en:'SIX SEVEN',
+            desc:'6，7。',
+            meta:i => '跃迁跨度 '+i.target
+        },
+        futureday: {
+            name:'未来之日', en:'FUTURE DAY',
+            desc:'那年被叫作未来，<br>如今只是旧档案里的一行。',
+            meta:i => i.viaText ? '日期写法 "'+i.raw+'"' : (i.arrived ? '抵达点 '+i.dateLabel : '指定抵达日 '+i.dateLabel)
+        },
+        epochzero: {
+            name:'纪元之前', en:'EPOCH ZERO',
+            desc:'所有秒数都从这一行起算，<br>你却想往它前面站。',
+            meta:i => i.viaText ? '日期写法 "'+i.raw+'"' : (i.arrived ? '抵达点 '+i.dateLabel : '指定抵达日 '+i.dateLabel)
+        },
+        y2k: {
+            name:'千年虫未至', en:'Y2K',
+            desc:'全世界都等着它出错，<br>时间照常翻了一页。',
+            meta:i => i.viaText ? '日期写法 "'+i.raw+'"' : (i.arrived ? '抵达点 '+i.dateLabel : '指定抵达日 '+i.dateLabel)
+        }
+    };
+    // 档案顺序：按主观「由易至难」排定，是列表与终章署名的唯一排序依据
+    // 随手一试 → 常识梗 → 耐心与主动操作 → 圈内梗 → 日期与技术梗 → 对齐集齐
+    const ACH_ORDER = [
+        'zero', 'noreturn', 'ticks', 'exponent', 'unfinished',
+        'answer', 'notfound', 'paradox', 'meaningless', 'sixfaces',
+        'walker', 'beast', 'lightspeed', 'nocomment', 'arithmetic',
+        'futureday', 'y2k', 'epochzero', 'anchor', 'timing'
+    ];
+    // 长按词条弹出的线索：只说「怎么触发」，不剧透解锁后的描述
+    const ACH_HINTS = {
+        walker:'多跃迁几次，签发不算，落地才算。',
+        noreturn:'试着往回走。',
+        ticks:'在两格刻度之间落脚。',
+        exponent:'似乎有一种带字母的计数法。',
+        timing:'让三种信号落在同一次输入里；实在凑不齐，时间会代为对齐。',
+        unfinished:'出发之后，按一次紧急中止。',
+        sixfaces:'我们有几种主题色？',
+        answer:'一部关于宇宙、生命以及一切的书，最后给出的那个数。',
+        paradox:'时速多少，才能看见走廊多了个你？',
+        notfound:'网页最常弄丢的那个坐标。',
+        zero:'一个圆圈。',
+        lightspeed:'真空里，光一秒走过的米数。',
+        beast:'在一处是大顺，在另一处却是不祥。',
+        nocomment:'哼哼哼啊啊啊啊啊啊啊！',
+        anchor:'神诞日。',
+        arithmetic:'一道算术题。',
+        meaningless:'这很明显。',
+        futureday:'那年被叫做未来。',
+        epochzero:'所有秒数起算的那一天。',
+        y2k:'全世界都等着它出错的那次跨年。'
+    };
+    // 同一串编号的四种截法，共用「野兽先辈」一个成就
+    const NOCOMMENT_SEQ = [1145141919810, 114514, 1919810, 1919];
+    // 同一日的三种截法，共用「初始锚点」一个成就
+    // 031202 在 type="number" 里会被 Number 解析为 31202（前导零不保留）
+    const ANCHOR_SEQ = [20031202, 1202, 31202];
+    // 日期模式与之对齐：日历里选中 2003 年 12 月 2 日，同样解锁「初始锚点」
+    const BIRTH_DATE = {y:2003, m:11, d:2};
+    function isBirthDate(d){
+        return d.getFullYear() === BIRTH_DATE.y && d.getMonth() === BIRTH_DATE.m && d.getDate() === BIRTH_DATE.d;
+    }
+    function grantDateAnchor(d){
+        if (isBirthDate(d)) unlockAch('anchor', {dateLabel:'2003-12-02'});
+    }
+    // 日期彩蛋：按年月日判定，任意时刻都算；与生日共用同一套选中/执行入口
+    const DATE_ACHS = [
+        {k:'futureday', y:2015, m:9,  d:21, label:'2015-10-21', nums:['151021','2015']},
+        {k:'epochzero', y:1970, m:0,  d:1,  label:'1970-01-01', nums:['1970']},
+        {k:'y2k',       y:2000, m:0,  d:1,  label:'2000-01-01', nums:['2000']}
+    ];
+    function grantDateSpecials(d){
+        DATE_ACHS.forEach(x => {
+            if (d.getFullYear() === x.y && d.getMonth() === x.m && d.getDate() === x.d)
+                unlockAch(x.k, {dateLabel:x.label});
+        });
+        grantDateAnchor(d);
+    }
+    // 时长框里把日期「写出来」也触发：连字符写法、8 位紧凑写法，
+    // 以及少数数字自己就有出处的写法（六位 YYMMDD、年份）都认，
+    // 与「初始锚点」的编号写法同构；放在 doTravel 的「先看笔迹」层，
+    // 所以走「不予验算」分支的连字符写法同样能拿到成就
+    const DATE_ACH_TEXT = [
+        ...DATE_ACHS.map(x => ({
+            k:x.k, label:x.label,
+            forms:[x.label, x.label.replace(/-/g, ''), ...x.nums]
+        })),
+        // 初始锚点同样能「写出来」：与 ANCHOR_SEQ 的四种截法同源，补齐连字符写法
+        {k:'anchor', label:'2003-12-02',
+         forms:['2003-12-02', '20031202', ...ANCHOR_SEQ.map(String)]}
+    ];
+    function grantDateText(raw){
+        if (!raw) return;
+        // 符号归一化：+/- 只表正向/回溯，日期笔迹本身照认（纯数字梗不在此列）
+        const norm = /^[+-]/.test(raw) ? raw.slice(1) : raw;
+        DATE_ACH_TEXT.forEach(x => {
+            if (x.forms.includes(norm))
+                unlockAch(x.k, {dateLabel:x.label, raw:raw, viaText:true});
+        });
+    }
+    // 时间轴上算出的抵达点（目的地 / 回溯点）落在特殊日，同样记一笔；
+    // 与日期模式共用年月日判定，只把 meta 口径从「指定」换成「抵达点」
+    function grantArriveSpecials(d){
+        if (!d || !isFinite(d.getTime())) return;
+        DATE_ACHS.forEach(x => {
+            if (d.getFullYear() === x.y && d.getMonth() === x.m && d.getDate() === x.d)
+                unlockAch(x.k, {dateLabel:x.label, arrived:true});
+        });
+        if (isBirthDate(d)) unlockAch('anchor', {dateLabel:'2003-12-02', arrived:true});
+    }
+    const unlocked = new Set();
+    const achInfo = {};
+    function showAchievement(k, isUnlock, extra){
+        const a = ACHS[k];
+        $('achTag').textContent   = isUnlock ? '[ ACHIEVEMENT UNLOCKED ]' : '[ ACHIEVEMENT / ARCHIVE ]';
+        $('achTitle').textContent = a.name;
+        $('achEn').textContent    = a.en;
+        $('achMeta').textContent  = a.meta(extra);
+        $('achDesc').innerHTML    = a.desc;
+        $('achBack').hidden       = !!isUnlock;   // 档案回看才给返回入口，解锁弹窗不给
+        $('finaleBtn').hidden     = true;         // 终章入口只在档案列表态出现
+        $('achMask').classList.add('open');
+        sfx(isUnlock ? 'ach' : 'archive');
+    }
+    // 同一次操作解锁多个成就时排队依次弹窗，不互相覆盖、不静默吞掉
+    const achQueue = [];
+    let pendingComplete = false;   // 正常集齐 20/20 后待弹的票根，等成就卡队列收尾
+    function pumpQueue(){
+        if ($('achMask').classList.contains('open')) return;   // 当前有卡，等它关掉再弹下一个
+        if (achQueue.length){
+            const k = achQueue.shift();
+            showAchievement(k, true, achInfo[k]);
+        } else if (pendingComplete){
+            pendingComplete = false;
+            openCompleteTicket();
+        }
+    }
+    function closeAchievement(){
+        closeHint();
+        $('achMask').classList.remove('open');
+        $('achBack').hidden = true;
+        $('finaleBtn').hidden = true;
+        pumpQueue();   // 关掉一张，继续弹队列里剩下的成就
+    }
+    // 一次 travel() 里的新解锁记为同批；同批 >= 3 项追加「恰逢其时」
+    let achBatch = null;
+    function flushAchBatch(){
+        if (achBatch && achBatch.length >= 3)
+            unlockAch('timing', {count:achBatch.length});
+    }
+    // 兜底：若三项信号被分散试探过、始终没在同一批亮起，其余全齐时由时序代为对齐
+    // 避免「恰逢其时」成为永远拿不到的死条目；只在只差这一项时触发，不递归
+    function checkTimingFallback(){
+        if (unlocked.has('timing')) return;
+        if (unlocked.size !== Object.keys(ACHS).length - 1) return;
+        unlockAch('timing', {count:3, fallback:true});
+    }
+    function unlockAch(k, extra){
+        achInfo[k] = extra;                  // 记录最近一次达成信息，供档案回看
+        if (unlocked.has(k)) return false;   // 每个成就本次会话只弹一次
+        unlocked.add(k);
+        achQueue.push(k);
+        if (achBatch) achBatch.push(k);
+        checkTimingFallback();
+        if (unlocked.size === Object.keys(ACHS).length) pendingComplete = true;
+        pumpQueue();
+        return true;
+    }
+    // 隐藏彩蛋：口令「芝麻开门」直接装满 20 项，走独立弹层而非成就弹窗。
+    // 不签发跃迁、不计入记录、不进 achQueue（否则会连弹 20 张成就卡）
+    const EGG_CMD = '芝麻开门';
+    // 同模子、同印章，但两张票根各说各话：彩蛋 / 正常集齐
+    const EGG_TAG  = '[ EGG / 隐藏彩蛋 ] · LOCAL RECEIPT';
+    const EGG_BODY = '权限已通过，但你翻得太快，<br>有些页角还没来得及卷起来。';
+    const ALL_TAG  = '[ COMPLETE / 全成就 ] · LOCAL RECEIPT';
+    const ALL_BODY = '齐活了，你真厉害！';
+    function closeEgg(){ $('eggMask').classList.remove('open'); }
+    function showTicket(variant){
+        const all = variant === 'complete';
+        const t = $('eggTicket');
+        t.classList.toggle('complete', all);
+        $('eggTag').textContent = all ? ALL_TAG : EGG_TAG;
+        $('eggBody').innerHTML = all ? ALL_BODY : EGG_BODY;
+        $('eggMeta').textContent = '> 本会话已解锁 '+unlocked.size+' / '+Object.keys(ACHS).length+' 项 · 终章入口已就绪';
+        $('eggMask').setAttribute('aria-label', all ? '全成就集齐回执' : '隐藏彩蛋');
+        const stamp = $('eggStamp');
+        stamp.classList.remove('lit'); void stamp.offsetWidth; stamp.classList.add('lit');
+        $('eggMask').classList.add('open');
+        sfx('ach');
+    }
+    // 正常集齐 20/20：与彩蛋同模子、同印章，文案不同；不排队弹卡、不签发、不计入
+    function openCompleteTicket(){ showTicket('complete'); }
+    function openEgg(){
+        achQueue.length = 0;
+        pendingComplete = false;
+        $('achMask').classList.remove('open');
+        $('achBack').hidden = true; $('finaleBtn').hidden = true;
+        // 档案回看要调 a.meta(achInfo[k])，给彩蛋项一份各字段齐备的安全信息
+        const eggInfo = {
+            back:new Date(), label:'', amount:0, raw:EGG_CMD, target:EGG_CMD, span:'—',
+            dateLabel:EGG_CMD, count:20, total:20, viaText:true, fallback:false,
+            remain:'—'
+        };
+        Object.keys(ACHS).forEach(k => {
+            unlocked.add(k);
+            if (!achInfo[k]) achInfo[k] = eggInfo;
+        });
+        showTicket('egg');
+    }
+    // 与数值白名单同源，但 e/E 段必选：确属指数记数才解锁「幂写光阴」；
+    // 不论后续是跃迁、超范围还是被驳回，只要笔迹成立就记一笔
+    const EXPONENT_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?\d+$/;
+    function grantExponent(raw){
+        if (EXPONENT_RE.test(raw)) unlockAch('exponent', {raw:raw});
+    }
+    // 非整数 →「刻度之间」；与「幂写光阴」重叠时两个都进队列，依次弹窗
+    function grantProbe(raw, v){
+        if (!raw) return;
+        if (Number.isFinite(v) && !Number.isInteger(v)) unlockAch('ticks', {raw:raw});
+    }
+    function showArchive(){
+        closeHint();
+        if (achQueue.length){ pumpQueue(); return; }   // 有待弹成就时优先弹完
+        sfx('archive');
+        $('achTag').textContent   = '[ ACHIEVEMENT / ARCHIVE ]';
+        $('achTitle').textContent = '成就档案';
+        $('achEn').textContent    = 'ACHIEVEMENT ARCHIVE';
+        $('achMeta').textContent  = '本会话已解锁 '+unlocked.size+' / '+Object.keys(ACHS).length+' 项';
+        // 两区各自沿 ACH_ORDER 由易至难，已解锁在上、未解锁在下
+        const got  = ACH_ORDER.filter(k =>  unlocked.has(k)),
+              rest = ACH_ORDER.filter(k => !unlocked.has(k));
+        const row = k => unlocked.has(k)
+            ? '<button type="button" class="ach-link" data-k="'+k+'">◈ <span class="hl">'+ACHS[k].name+'</span> · '+ACHS[k].en+'</button>'
+            : '<div class="ach-locked" data-k="'+k+'"><span class="dia">◇</span><span class="nm">'+ACHS[k].name+' · '+ACHS[k].en+'</span></div>';
+        const section = (label, n) =>
+            '<div class="ach-section"><span>[ '+label+' ]</span><span class="cnt">'+n+' 项</span></div>';
+        const empty = '<div class="ach-empty">— 暂无 —</div>';
+        $('achDesc').innerHTML =
+            section('已解锁 / UNLOCKED', got.length)  + (got.length  ? got.map(row).join('')  : empty) +
+            section('未解锁 / LOCKED', rest.length)   + (rest.length ? rest.map(row).join('') : empty);
+        $('achBack').hidden = true;
+        $('finaleBtn').hidden = unlocked.size < Object.keys(ACHS).length;
+        $('achMask').classList.add('open');
+    }
+    // 本会话轨迹计数，供集齐后的「时序回信」页取用（不写存档、刷新即清零）
+    const sessionStats = {signed:0, aborted:0, arrived:0};
+    function bumpAchievement(){
+        if (sessionStats.arrived >= 5) unlockAch('walker', sessionStats.arrived);
+    }
+    function checkSixFaces(){
+        unlockAch('sixfaces', {count:themeSeen.size, total:THEMES.length});
+    }
+    // 特殊数字：签发即解锁，不必真等到抵达（严格时序下长跨度不可能等到）
+    // 这张表同时供「签发后判定」与「纯数字梗负数笔迹即认」两处使用，判定值只维护一份
+    // 纯数字梗六项：正数签发即给（grantSpecial），负数只认笔迹（grantSignedSpecial）
+    const PURE_NUMS = [
+        {v:42, k:'answer', log:'<div class="logline">[ EASTER EGG ] 检测到宇宙终极答案，时空管理委员会已阅。</div>'},
+        {v:88, k:'paradox', log:'<div class="logline">[ WARNING ] 时间悖论预警：你可能在走廊里遇见自己。</div>'},
+        {v:404, k:'notfound', log:'<div class="logline">[ NOTE ] 请求的坐标未找到……等等，找到了。</div>'},
+        {v:299792458, k:'lightspeed', log:'<div class="logline">[ C ] 光速数值已登记 · 时序签发，不承诺抵达。</div>'},
+        {v:666, k:'beast', log:'<div class="logline">[ NOTE ] 数字 666 已登记 · 不祥或顺遂，时序不予置评。</div>'},
+        {v:67, k:'meaningless', log:'<div class="logline">[ NOTE ] 67 已登记 · 不予解释。</div>'}
+    ];
+    const SPECIAL_NUMS = [
+        ...PURE_NUMS,
+        ...NOCOMMENT_SEQ.map(v => ({v:v, k:'nocomment',
+            log:'<div class="logline">[ NOTE ] 编号已登记 · 时序不予置评。</div>'})),
+        ...ANCHOR_SEQ.map(v => ({v:v, k:'anchor',
+            log:'<div class="logline">[ NOTE ] 初始锚点已登记 · 时序不予置评。</div>'}))
+    ];
+    function grantSpecial(v, target, spanMs){
+        let log = '';
+        SPECIAL_NUMS.forEach(x => {
+            if (v === x.v){ unlockAch(x.k, {target:target, span:fmtSpan(spanMs)}); log += x.log; }
+        });
+        return log;
+    }
+    // 纯数字梗的负数写法：只认笔迹本身，不签发、不硬凑回溯日期
+    // 日期族的负数由 grantDateText 的符号归一化负责，两族互不重叠
+    function grantSignedSpecial(raw){
+        if (raw.charAt(0) !== '-') return;
+        const core = raw.slice(1);
+        SPECIAL_NUMS.forEach(x => {
+            if (core === String(x.v))
+                unlockAch(x.k, {target:raw, span:'—', viaProbe:true});
+        });
+    }
+    $('achBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        setPop(false);
+        showArchive();
+    });
+    /* ---------------- 连点词条 → 同样弹出解锁线索 ---------------- */
+    // 与长按并列：280ms 内连点两下同一词条即出线索；单击回看延后一拍等待第二次点击
+    const TAP_WINDOW = 280;
+    let tapKey = null, tapAt = 0, tapPos = null, tapTimer = null;
+    function clearTap(){
+        if (tapTimer !== null){ clearTimeout(tapTimer); tapTimer = null; }
+        tapKey = null; tapPos = null;
+    }
+    $('achDesc').addEventListener('click', e => {
+        const b = e.target.closest('.ach-link, .ach-locked');
+        if (!b || !b.dataset.k) return;
+        const k = b.dataset.k, now = performance.now();
+        // 第二下命中：取消待执行的回看，直接出线索
+        if (tapKey === k && tapAt && now - tapAt <= TAP_WINDOW &&
+            Math.hypot(e.clientX - tapPos.x, e.clientY - tapPos.y) <= 12){
+            clearTap(); clearHintPress();
+            b.classList.add('hint-active');
+            openHint(k);
+            return;
+        }
+        clearTap();
+        tapKey = k; tapAt = now; tapPos = {x:e.clientX, y:e.clientY};
+        if (b.classList.contains('ach-link')){
+            tapTimer = setTimeout(() => {
+                tapTimer = null;
+                showAchievement(k, false, achInfo[k]);
+            }, TAP_WINDOW);
+        } else sfx('key');   // 未解锁条目点一下也有回执
+    });
+
+    /* ---------------- 长按词条 → 弹出解锁线索 ---------------- */
+    // 500ms 阈值 + 10px 移动容差；滚动触发 pointercancel 会自然取消计时
+    // 长按成功后吞掉随后那次 click，避免顺带打开成就回看
+    let hintTimer = null, hintStart = null, hintKey = null, hintFired = false,
+        suppressClickEl = null, hintOpenedAt = 0;
+    function clearHintPress(){
+        if (hintTimer !== null){ clearTimeout(hintTimer); hintTimer = null; }
+        hintStart = null;
+    }
+    function openHint(k){
+        if (!ACHS[k]) return;
+        const a = ACHS[k], got = unlocked.has(k);
+        $('hintTag').textContent  = got ? '[ HINT / 已解锁 ]' : '[ HINT / 未解锁 ]';
+        $('hintName').textContent = a.name;
+        $('hintEn').textContent   = a.en;
+        $('hintBody').textContent = ACH_HINTS[k] || '时序不予置评。';
+        $('hintMeta').hidden      = !got;
+        if (got) $('hintMeta').textContent = '> 本次达成 · ' + a.meta(achInfo[k]);
+        hintOpenedAt = performance.now();
+        $('hintMask').classList.add('open');
+        sfx('hint');
+    }
+    function closeHint(){
+        clearHintPress();
+        clearTap();
+        $('hintMask').classList.remove('open');
+        $('achDesc').querySelectorAll('.hint-active').forEach(el => el.classList.remove('hint-active'));
+    }
+    $('achDesc').addEventListener('pointerdown', e => {
+        const el = e.target.closest && e.target.closest('.ach-link, .ach-locked');
+        clearHintPress();
+        suppressClickEl = null;
+        if (!el || !el.dataset.k) return;
+        hintKey = el.dataset.k;
+        hintFired = false;
+        hintStart = {x:e.clientX, y:e.clientY};
+        hintTimer = setTimeout(() => {
+            hintTimer = null; hintFired = true; suppressClickEl = el;
+            clearTap();
+            if (el.classList) el.classList.add('hint-active');
+            openHint(hintKey);
+        }, 500);
+    });
+    $('achDesc').addEventListener('pointermove', e => {
+        if (!hintTimer || !hintStart) return;
+        if (Math.hypot(e.clientX - hintStart.x, e.clientY - hintStart.y) > 10) clearHintPress();
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev =>
+        $('achDesc').addEventListener(ev, clearHintPress)
+    );
+    $('achDesc').addEventListener('contextmenu', e => {
+        if (e.target.closest && e.target.closest('.ach-link, .ach-locked')) e.preventDefault();
+    });
+    // 捕获阶段先于 achDesc 的冒泡点击委托，拦截长按抬起后的那一下
+    $('achCard').addEventListener('click', e => {
+        if (!suppressClickEl) return;
+        const el = e.target.closest && e.target.closest('.ach-link, .ach-locked');
+        if (el !== suppressClickEl){ suppressClickEl = null; return; }
+        suppressClickEl = null;
+        e.preventDefault(); e.stopImmediatePropagation();
+    }, true);
+    $('hintAck').addEventListener('click', closeHint);
+    $('hintMask').addEventListener('click', e => {
+        // 弹出瞬间的抬手 click 可能落到这层遮罩上，先挡一小段时间免得刚弹就关
+        if (e.target === $('hintMask') && performance.now() - hintOpenedAt > 350) closeHint();
+    });
+
+    /* ---------------- 集齐全部成就后的终章页：时序回信 ---------------- */
+    // 独立全屏页面，不是弹窗；逐行打印本会话真实轨迹，末尾留白
+    let finaleTimer = null, finalePlaying = false;
+    function finaleLines(){
+        const total = Object.keys(ACHS).length;
+        return [
+            ['> 建立连接 · CHANNEL OPEN', 'dim'],
+            ['', ''],
+            ['你把所有门都敲过了。', 'big'],
+            ['', ''],
+            ['时间不庆祝抵达。', 'hl'],
+            ['它只把走过的每一秒，交还给你。', ''],
+            ['', ''],
+            ['> 本会话签发 '+sessionStats.signed+' 次跃迁，抵达 '+sessionStats.arrived+' 次', 'dim'],
+            ['> 中途折返 '+sessionStats.aborted+' 次，被驳回的写法也都留了档', 'dim'],
+            ['> 六副面貌里见过 '+themeSeen.size+' 副，刻度集齐 '+unlocked.size+' / '+total, 'dim'],
+            ['', ''],
+            ['[ '+total+' / '+total+' SIGNALS ARCHIVED ]', 'hl'],
+            ['以下署名，按档案顺序排列：', 'warn'],
+            ['', ''],
+            ['下一页尚未写入。', 'big'],
+            ['时序留白，等你落笔。', 'dim'],
+            ['[ END OF TRANSMISSION ]', 'hl']
+        ];
+    }
+    function finaleGrid(){
+        return ACH_ORDER.map(k => '<span>'+ACHS[k].name+'</span>').join('');
+    }
+    /* 精细像素烟花：3px 格点、多级实色、多色双环星形 + 扩散像素环 */
+    /* 不再自动熄火，由页面内「✦ 烟花：开 / 关」开关控制 */
+    const FW_CELL = 3, FW_LEVELS = [1, .8, .58, .36, .18], FW_LV = FW_LEVELS.length - 1;
+    const FW_HUES = ['#ff5f6d','#ff8a8a','#ff6b81','#ffc371','#ffb142','#ffe66d',
+                     '#fff176','#7bed9f','#55efc4','#48dbfb','#74b9ff','#70a1ff',
+                     '#5f6fff','#a29bfe','#b388ff','#d980fa','#ff6bd6','#fd79a8',
+                     '#ff9f43','#ffffff','#fff7e2','#b8f2e6','#c8ffd4','#f3a6ff'];
+    const FW_DIRS = Array.from({length:32}, (_, i) => {
+        const a = Math.PI*2*i/32; return [Math.cos(a), Math.sin(a)];
+    });
+    let fwRaf = null, fwParts = [], fwRockets = [], fwRings = [], fwNext = 0,
+        fwColors = [], fwPalCache = {}, fwCtx = null, fwW = 0, fwH = 0,
+        fwCols = 0, fwRows = 0, fwTick = 0, fwEnabled = true;
+    function fwRgb(c){
+        let m = String(c).match(/#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/i);
+        if (m){
+            let h = m[1];
+            if (h.length === 3) h = h.split('').map(x => x+x).join('');
+            return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+        }
+        m = String(c).match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+        if (m) return [+m[1], +m[2], +m[3]];
+        return [0,255,65];
+    }
+    // 五级实色调色板：亮 → 暗，按寿命换色，不用 alpha 渐变
+    function fwPalette(c){
+        if (fwPalCache[c]) return fwPalCache[c];
+        const q = fwRgb(c);
+        return fwPalCache[c] = FW_LEVELS.map(f =>
+            'rgb('+Math.round(q[0]*f)+','+Math.round(q[1]*f)+','+Math.round(q[2]*f)+')');
+    }
+    function fwHue(){ return fwColors[Math.floor(Math.random()*fwColors.length)]; }
+    function fwOther(than){
+        let c = fwHue(), guard = 0;
+        while (c === than && guard++ < 8) c = fwHue();
+        return c;
+    }
+    function fwResize(){
+        const c = $('fnFireworks'), m = $('finaleMask');
+        if (!c || !c.getContext) return;
+        fwW = m.clientWidth; fwH = m.clientHeight;
+        fwCols = Math.max(1, Math.ceil(fwW / FW_CELL));
+        fwRows = Math.max(1, Math.ceil(fwH / FW_CELL));
+        c.width = fwCols; c.height = fwRows;
+        c.style.width = fwW+'px'; c.style.height = fwH+'px';
+        fwCtx = c.getContext('2d');
+        if (fwCtx) fwCtx.imageSmoothingEnabled = false;
+    }
+    function fwPixel(x, y, col){
+        fwCtx.fillStyle = col;
+        fwCtx.fillRect(Math.round(x), Math.round(y), 1, 1);
+    }
+    function fwSpark(x, y, vx, vy, pal, decay){
+        fwParts.push({x:x, y:y, vx:vx, vy:vy, pal:pal, life:1, decay:decay,
+            seed:Math.floor(Math.random()*4), trail:[]});
+    }
+    function fwBurst(x, y, main){
+        if (fwParts.length > 600) return;        // 手机上的粒子上限（长期不熄火）
+        sfxThrottled('fwPop', 300);              // 视觉爆开的同一刻发声，多朵同炸合并成一记
+        const pal = fwPalette(main), sub = fwPalette(fwOther(main)), white = fwPalette('#fff7e2');
+        // 外环主色：32 向 × 3 层速度，形成细密的像素星芒
+        FW_DIRS.forEach(d => {
+            for (let k = 0; k < 3; k++){
+                const sp = (0.55 + k*0.32) * (0.92 + Math.random()*0.16);
+                fwSpark(x, y, d[0]*sp, d[1]*sp, pal, 0.012 + Math.random()*0.006);
+            }
+            // 内环辅色：慢一拍，双色叠出层次
+            const s2 = 0.3 * (0.9 + Math.random()*0.2);
+            fwSpark(x, y, d[0]*s2, d[1]*s2, sub, 0.014 + Math.random()*0.006);
+        });
+        for (let i = 0; i < 10; i++){           // 白亮芯
+            const d = FW_DIRS[Math.floor(Math.random()*FW_DIRS.length)];
+            fwSpark(x, y, d[0]*0.12, d[1]*0.12, white, 0.03);
+        }
+        for (let i = 0; i < 8; i++){            // 随机彩点，颜色更杂更热闹
+            const a = Math.random()*Math.PI*2, sp = 0.5 + Math.random()*0.7;
+            fwSpark(x, y, Math.cos(a)*sp, Math.sin(a)*sp, fwPalette(fwHue()), 0.016);
+        }
+        fwRings.push({x:x, y:y, r:0, pal:pal, life:1});
+    }
+    function fwLaunch(){
+        if (fwRockets.length >= 4) return;
+        let x = fwCols*(0.06 + Math.random()*0.88);
+        // 多数爆点偏两侧，少数落在中间，画面满但不糊正文
+        if (x > fwCols*0.3 && x < fwCols*0.7 && Math.random() < 0.55)
+            x = Math.random() < 0.5 ? fwCols*(0.06+Math.random()*0.18) : fwCols*(0.76+Math.random()*0.18);
+        fwRockets.push({x:x, y:fwRows+2, ty:fwRows*(0.05 + Math.random()*0.52),
+            vy:-(2.6 + Math.random()*0.8), hue:fwHue(), trail:[]});
+    }
+    function stopFireworks(){
+        if (fwRaf !== null){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+        fwParts = []; fwRockets = []; fwRings = [];
+        const c = $('fnFireworks');
+        if (c && c.getContext && fwCtx) fwCtx.clearRect(0, 0, c.width, c.height);
+    }
+    function startFireworks(){
+        stopFireworks();
+        if (!fwEnabled || typeof requestAnimationFrame === 'undefined') return;
+        const cs = getComputedStyle(document.documentElement);
+        fwColors = [...new Set(FW_HUES.concat(
+            ['--accent','--warn','--red','--text'].map(k => (cs.getPropertyValue(k) || '').trim())
+        ).map(x => String(x).toLowerCase()).filter(Boolean))];
+        fwPalCache = {};
+        fwResize();
+        if (!fwCtx) return;
+        fwParts = []; fwRockets = []; fwRings = [];
+        // 进场先炸一朵，不用等火箭爬升
+        fwBurst(fwCols*(Math.random() < 0.5 ? 0.2 : 0.8), fwRows*(0.18 + Math.random()*0.22), fwHue());
+        let last = performance.now();
+        fwNext = 0; fwTick = 0;
+        const loop = t => {
+            const dt = Math.min(48, Math.max(8, t - last)) / 16.7;      // 归一到 60fps 步长
+            last = t; fwTick++;
+            fwCtx.clearRect(0, 0, fwCols, fwRows);
+            if (t >= fwNext){
+                fwLaunch();
+                if (Math.random() < 0.3) fwLaunch();    // 偶尔双发
+                fwNext = t + 620 + Math.random()*600;
+            }
+            for (let i = fwRockets.length-1; i >= 0; i--){
+                const r = fwRockets[i], pal = fwPalette(r.hue);
+                r.y += r.vy*dt;
+                r.trail.unshift([r.x, r.y]); if (r.trail.length > 4) r.trail.pop();
+                r.trail.forEach((q, j) => fwPixel(q[0], q[1], pal[Math.min(FW_LV, j+1)]));
+                fwPixel(r.x, r.y, pal[0]);
+                if (r.y <= r.ty){ fwBurst(r.x, r.y, r.hue); fwRockets.splice(i, 1); }
+            }
+            for (let i = fwRings.length-1; i >= 0; i--){   // 爆开瞬间的扩散像素环
+                const g = fwRings[i];
+                g.r += 1.1*dt; g.life -= 0.055*dt;
+                if (g.life <= 0){ fwRings.splice(i, 1); continue; }
+                for (let k = 0; k < 64; k++){
+                    const a = Math.PI*2*k/64;
+                    fwPixel(g.x + Math.cos(a)*g.r, g.y + Math.sin(a)*g.r,
+                        g.pal[Math.min(FW_LV, Math.floor((1-g.life)*4))]);
+                }
+            }
+            const drag = Math.pow(0.988, dt);
+            for (let i = fwParts.length-1; i >= 0; i--){
+                const p = fwParts[i];
+                p.trail.unshift([p.x, p.y]); if (p.trail.length > 2) p.trail.pop();
+                p.x += p.vx*dt; p.y += p.vy*dt;
+                p.vy += 0.012*dt; p.vx *= drag; p.vy *= drag;
+                p.life -= p.decay*dt;
+                if (p.life <= 0){ fwParts.splice(i, 1); continue; }
+                // 寿命越短越暗；后半段按帧闪烁，像素灯灭的感觉
+                if (p.life < 0.4 && (fwTick + p.seed) % 4 === 0) continue;
+                const lv = Math.min(FW_LV, Math.floor((1-p.life)*(FW_LV+1)));
+                p.trail.forEach((q, j) => fwPixel(q[0], q[1], p.pal[Math.min(FW_LV, lv+j+1)]));
+                fwPixel(p.x, p.y, p.pal[lv]);
+            }
+            fwRaf = requestAnimationFrame(loop);
+        };
+        fwRaf = requestAnimationFrame(loop);
+    }
+    /* ---------------- 像素花瓣下落 ---------------- */
+    // 与烟花共用同一套格点画布思路，但花瓣是独立 canvas，形状用 3~5 格的小菱形
+    const PT_CELL = 3;
+    const PT_SHAPES = [
+        [[0,0]],
+        [[0,0],[1,0],[-1,0],[0,-1],[0,1]],              // 十字小花
+        [[0,0],[1,0],[0,1],[1,1]],                      // 方瓣
+        [[0,0],[1,0],[-1,0],[0,1],[1,1]],               // 五格瓣
+        [[0,0],[1,0],[0,1],[2,0],[1,1]]                 // 斜瓣
+    ];
+    const PT_HUES = ['#ffb3c6','#ff8fab','#ffc2d1','#fb6f92','#ffe5ec','#ffc8dd',
+                     '#ffd6a5','#ffdac1','#fdffb6','#fff1a8','#caffbf','#b9fbc0',
+                     '#bdb2ff','#c5a3ff','#a0c4ff','#9bf6ff','#a2d2ff','#e4c1f9',
+                     '#f9c6ff','#e2f0cb','#ffffff','#f7ede2'];
+    let ptRaf = null, ptParts = [], ptCtx = null, ptCols = 0, ptRows = 0, ptTick = 0, ptPool = [];
+    function ptResize(){
+        const c = $('fnPetals'), m = $('finaleMask');
+        if (!c || !c.getContext) return;
+        ptCols = Math.max(1, Math.ceil(m.clientWidth / PT_CELL));
+        ptRows = Math.max(1, Math.ceil(m.clientHeight / PT_CELL));
+        c.width = ptCols; c.height = ptRows;
+        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        ptCtx = c.getContext('2d');
+        if (ptCtx) ptCtx.imageSmoothingEnabled = false;
+    }
+    function ptPalette(c){
+        return fwPalette(c);   // 复用五级实色阶
+    }
+    function ptSpawn(atTop){
+        if (ptParts.length > 120) return;
+        const pal = ptPalette(ptPool[Math.floor(Math.random()*ptPool.length)]);
+        ptParts.push({
+            x: Math.random()*ptCols,
+            y: atTop ? -2 - Math.random()*8 : Math.random()*ptRows,
+            vy: 0.18 + Math.random()*0.28,
+            vx: (Math.random()-0.5)*0.18,
+            sway: Math.random()*Math.PI*2,
+            swaySp: 0.02 + Math.random()*0.03,
+            shape: PT_SHAPES[Math.floor(Math.random()*PT_SHAPES.length)],
+            pal: pal, life: 1
+        });
+    }
+    function stopPetals(){
+        if (ptRaf !== null){ cancelAnimationFrame(ptRaf); ptRaf = null; }
+        ptParts = [];
+        const c = $('fnPetals');
+        if (c && c.getContext && ptCtx) ptCtx.clearRect(0, 0, c.width, c.height);
+    }
+    function startPetals(){
+        stopPetals();
+        if (!fwEnabled || typeof requestAnimationFrame === 'undefined') return;
+        ptResize();
+        if (!ptCtx) return;
+        const cs = getComputedStyle(document.documentElement);
+        ptPool = [...new Set(PT_HUES.concat(
+            ['--accent','--warn','--text'].map(k => (cs.getPropertyValue(k) || '').trim())
+        ).map(x => String(x).toLowerCase()).filter(Boolean))];
+        for (let i = 0; i < 58; i++) ptSpawn(false);   // 进场即已飘着一层
+        let last = performance.now();
+        ptTick = 0;
+        const loop = t => {
+            const dt = Math.min(48, Math.max(8, t - last)) / 16.7;
+            last = t; ptTick++;
+            ptCtx.clearRect(0, 0, ptCols, ptRows);
+            if (ptTick % 11 === 0) ptSpawn(true);       // 持续从顶部补新花瓣（比原先略密）
+            if (ptTick % 150 === 0) sfxThrottled('fxPetals', 2400);
+            for (let i = ptParts.length-1; i >= 0; i--){
+                const p = ptParts[i];
+                p.sway += p.swaySp*dt;
+                p.x += (p.vx + Math.sin(p.sway)*0.22)*dt;
+                p.y += p.vy*dt;
+                if (p.y > ptRows + 3){ ptParts.splice(i, 1); continue; }
+                const dim = p.y > ptRows*0.82 ? 2 : 0;   // 落到底部稍暗
+                p.shape.forEach((s, j) => {
+                    ptCtx.fillStyle = p.pal[Math.min(FW_LV, dim + (j%2))];
+                    ptCtx.fillRect(Math.round(p.x+s[0]), Math.round(p.y+s[1]), 1, 1);
+                });
+            }
+            ptRaf = requestAnimationFrame(loop);
+        };
+        ptRaf = requestAnimationFrame(loop);
+    }
+
+    /* ---------------- 像素星野：缓慢呼吸的星点 + 偶尔斜掠的流星 ---------------- */
+    const ST_CELL = 3;
+    const ST_HUES = ['#ffffff','#fff7e2','#ffe9a8','#ffd6a5','#cfe3ff','#a0c4ff',
+                     '#ffc2d1','#ffb3c6','#b8f2e6','#9bf6ff','#bdb2ff','#c5a3ff',
+                     '#caffbf','#e4c1f9','#f9c6ff','#d0f4de'];
+    // 流星专用亮色池：拖尾头部要亮，太暗的色撑不起来
+    const MET_HUES = ['#ffffff','#fff7e2','#ffe9a8','#cfe3ff','#b8f2e6',
+                      '#bdb2ff','#ffc2d1','#9bf6ff','#caffbf','#f3a6ff'];
+    let stRaf = null, stStars = [], stMeteors = [], stCtx = null,
+        stCols = 0, stRows = 0, stTick = 0, stNext = 0;
+    function stResize(){
+        const c = $('fnStars'), m = $('finaleMask');
+        if (!c || !c.getContext) return;
+        stCols = Math.max(1, Math.ceil(m.clientWidth / ST_CELL));
+        stRows = Math.max(1, Math.ceil(m.clientHeight / ST_CELL));
+        c.width = stCols; c.height = stRows;
+        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        stCtx = c.getContext('2d');
+        if (stCtx) stCtx.imageSmoothingEnabled = false;
+    }
+    function stopStars(){
+        if (stRaf !== null){ cancelAnimationFrame(stRaf); stRaf = null; }
+        stStars = []; stMeteors = [];
+        const c = $('fnStars');
+        if (c && c.getContext && stCtx) stCtx.clearRect(0, 0, c.width, c.height);
+    }
+    function startStars(){
+        stopStars();
+        if (!fwEnabled || typeof requestAnimationFrame === 'undefined') return;
+        stResize();
+        if (!stCtx) return;
+        const cs = getComputedStyle(document.documentElement);
+        const pool = [...new Set(ST_HUES.concat(
+            ['--accent','--warn','--red','--text'].map(k => (cs.getPropertyValue(k) || '').trim())
+        ).map(x => String(x).toLowerCase()).filter(Boolean))];
+        stStars = []; stMeteors = [];
+        // 不靠删单像素点来救画面，而是补上「有形状」的多像素星：
+        // dot(1格) / tiny(2x2) / cross(十字5格) / xshape(斜十字5格) / long(长芒9格)
+        // 单像素仍是多数，但不再是唯一主角；核心与芒分属不同色阶，像星而不是亮点
+        const SHAPES = {
+            dot:    [[0,0]],
+            tiny:   [[0,0],[1,0],[0,1],[1,1]],
+            cross:  [[0,0],[-1,0],[1,0],[0,-1],[0,1]],
+            xshape: [[0,0],[-1,-1],[1,1],[-1,1],[1,-1]],
+            long:   [[0,0],[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0],[0,-2],[0,2]]
+        };
+        const MIX = ['dot','dot','dot','tiny','tiny','cross','cross','xshape','long'];
+        const COUNT = 63;
+        for (let i = 0; i < COUNT; i++){
+            const kind = MIX[Math.floor(Math.random()*MIX.length)];
+            stStars.push({
+                x: Math.random()*stCols, y: Math.random()*stRows*0.94,
+                phase: Math.random()*Math.PI*2,
+                sp: 0.02 + Math.random()*0.025,       // 真闪烁：约 2~5 秒一周期
+                pal: fwPalette(pool[Math.floor(Math.random()*pool.length)]),
+                kind: kind, shape: SHAPES[kind],
+                dark: false                           // 熄灭时换到页面别处重新亮起
+            });
+        }
+        let last = performance.now();
+        stTick = 0; stNext = 0;
+        const loop = t => {
+            const dt = Math.min(48, Math.max(8, t - last)) / 16.7;
+            last = t; stTick++;
+            stCtx.clearRect(0, 0, stCols, stRows);
+            stStars.forEach(s => {
+                s.phase += s.sp*dt;
+                // 五级实色阶跑完整个明暗：sin 峰值最亮、谷底熄灭（不画）
+                const lv = Math.min(FW_LV, Math.max(0, Math.round(2 - 2*Math.sin(s.phase))));
+                if (lv >= FW_LV){
+                    // 每次熄灭都挑一个新坐标，下次亮起就是页面另一处随机冒出的星
+                    if (!s.dark){
+                        s.x = Math.random()*stCols;
+                        s.y = Math.random()*stRows*0.94;
+                        s.dark = true;
+                    }
+                    return;
+                }
+                s.dark = false;
+                const cx = Math.round(s.x), cy = Math.round(s.y);
+                const armLv = Math.min(FW_LV, lv+1);
+                s.shape.forEach((p, j) => {
+                    // 核心最亮；芒暗一级；长芒星的最外圈再暗一级，形成三层像素星
+                    let k = j === 0 ? lv : (s.kind === 'long' && j >= 6 ? Math.min(FW_LV, lv+2) : armLv);
+                    stCtx.fillStyle = s.pal[k];
+                    stCtx.fillRect(cx + p[0], cy + p[1], 1, 1);
+                });
+            });
+            if (t >= stNext && stMeteors.length < 12){
+                // 方向固定左上→右下；落角折中到约 45°（22° 太横、60° 太陡切）
+                // 起点仍撒到整页各处，寿命放到能一路滑到底部出界
+                const spawn = k => {
+                    const vx = 1.05 + Math.random()*0.25;
+                    stMeteors.push({
+                        x: stCols*(Math.random()*0.9 + k*0.03),
+                        y: stRows*(Math.random()*0.9 + k*0.02),
+                        vx: vx,
+                        vy: vx*(0.9 + Math.random()*0.2),
+                        pal: fwPalette(MET_HUES[Math.floor(Math.random()*MET_HUES.length)]), life: 1
+                    });
+                };
+                const n = 2 + Math.floor(Math.random()*3);
+                for (let k = 0; k < n && stMeteors.length < 12; k++) spawn(k);
+                sfxThrottled('fxStars', 2400);
+                stNext = t + 700 + Math.random()*800;
+            }
+            for (let i = stMeteors.length-1; i >= 0; i--){
+                const m = stMeteors[i];
+                m.x += m.vx*dt; m.y += m.vy*dt; m.life -= 0.0014*dt;
+                // 只按 y 出界清理：陡落时 x 位移小，过早用 x 判定会把右侧流星拦腰截断
+                if (m.life <= 0 || m.y > stRows + 2){ stMeteors.splice(i, 1); continue; }
+                for (let j = 0; j < 18; j++){        // 18 格长尾，五级色阶拉成一条渐暗斜线
+                    stCtx.fillStyle = m.pal[Math.min(FW_LV, Math.floor(j/4)+1)];
+                    stCtx.fillRect(Math.round(m.x - m.vx*j), Math.round(m.y - m.vy*j), 1, 1);
+                }
+            }
+            stRaf = requestAnimationFrame(loop);
+        };
+        stRaf = requestAnimationFrame(loop);
+    }
+
+    /* ---------------- 像素雨天：斜落下短线 + 落地涟漪 ---------------- */
+    // 雨滴是 2~4 格实色竖短线；落到底部水面后扩散成扁椭圆像素环，五级色阶渐暗
+    const RA_CELL = 3;
+    const RA_HUES = ['#7fdbff','#b8e6ff','#cfe3ff','#9fb8c8','#e8f4ff','#ffffff',
+                     '#9bf6ff','#a0c4ff','#74b9ff','#81ecec','#55efc4','#b8f2e6',
+                     '#bdb2ff','#c5a3ff','#d0f4de','#f0f7ff'];
+    let rnRaf = null, rnDrops = [], rnRipples = [], rnCtx = null,
+        rnCols = 0, rnRows = 0, rnTick = 0, rnPool = [];
+    function rnResize(){
+        const c = $('fnRain'), m = $('finaleMask');
+        if (!c || !c.getContext) return;
+        rnCols = Math.max(1, Math.ceil(m.clientWidth / RA_CELL));
+        rnRows = Math.max(1, Math.ceil(m.clientHeight / RA_CELL));
+        c.width = rnCols; c.height = rnRows;
+        c.style.width = m.clientWidth+'px'; c.style.height = m.clientHeight+'px';
+        rnCtx = c.getContext('2d');
+        if (rnCtx) rnCtx.imageSmoothingEnabled = false;
+    }
+    function stopRain(){
+        if (rnRaf !== null){ cancelAnimationFrame(rnRaf); rnRaf = null; }
+        rnDrops = []; rnRipples = [];
+        const c = $('fnRain');
+        if (c && c.getContext && rnCtx) rnCtx.clearRect(0, 0, c.width, c.height);
+    }
+    function rnSpawn(){
+        if (rnDrops.length > 130) return;
+        rnDrops.push({
+            x: Math.random()*(rnCols + 24) - 12,
+            y: -3 - Math.random()*10,
+            vy: 2.4 + Math.random()*1.8,
+            vx: 0.16 + Math.random()*0.1,          // 统一微斜，方向固定
+            len: 2 + Math.floor(Math.random()*3),
+            // 落点散在底部 ~12% 的带状水面，涟漪不会挤成一条线
+            floor: rnRows*(0.86 + Math.random()*0.12),
+            pal: fwPalette(rnPool[Math.floor(Math.random()*rnPool.length)])
+        });
+    }
+    function rnSplash(d){
+        if (rnRipples.length >= 18) return;
+        rnRipples.push({x:d.x, y:d.floor, r:0.8, pal:d.pal, life:1});
+    }
+    function startRain(){
+        stopRain();
+        if (!fwEnabled || typeof requestAnimationFrame === 'undefined') return;
+        rnResize();
+        if (!rnCtx) return;
+        const cs = getComputedStyle(document.documentElement);
+        rnPool = [...new Set(RA_HUES.concat(
+            ['--accent','--warn','--text'].map(k => (cs.getPropertyValue(k) || '').trim())
+        ).map(x => String(x).toLowerCase()).filter(Boolean))];
+        rnDrops = []; rnRipples = [];
+        for (let i = 0; i < 54; i++){ rnSpawn(); rnDrops[rnDrops.length-1].y = Math.random()*rnRows*0.8; }
+        let last = performance.now();
+        rnTick = 0;
+        const loop = t => {
+            const dt = Math.min(48, Math.max(8, t - last)) / 16.7;
+            last = t; rnTick++;
+            rnCtx.clearRect(0, 0, rnCols, rnRows);
+            if (rnTick % 2 === 0){ rnSpawn(); if (Math.random() < 0.6) rnSpawn(); }
+            // 雨声触发：140 帧（2.3s）→ 90 帧（1.5s）→ 60 帧（约 1.0s），节流同步放到 900ms
+            if (rnTick % 60 === 0) sfxThrottled('fxRain', 900);
+            for (let i = rnDrops.length-1; i >= 0; i--){
+                const d = rnDrops[i];
+                d.x += d.vx*dt; d.y += d.vy*dt;
+                if (d.y >= d.floor){ rnSplash(d); rnDrops.splice(i, 1); continue; }
+                for (let j = 0; j < d.len; j++){    // 头部亮、尾部渐暗的实色短线
+                    rnCtx.fillStyle = d.pal[Math.min(FW_LV, j+1)];
+                    rnCtx.fillRect(Math.round(d.x - d.vx*j*1.1), Math.round(d.y - j), 1, 1);
+                }
+            }
+            for (let i = rnRipples.length-1; i >= 0; i--){
+                const g = rnRipples[i];
+                g.r += 0.26*dt; g.life -= 0.030*dt;
+                if (g.life <= 0){ rnRipples.splice(i, 1); continue; }
+                const lv = Math.min(FW_LV, Math.floor((1-g.life)*(FW_LV+1)));
+                // 像素水纹：不画整圈椭圆，只让左右两段短横随半径向外滑开、渐暗
+                // 水面透视下只看得见两侧的波峰，中间留空才干净
+                const arm = Math.max(1, Math.round(g.r));
+                const bar = g.life > 0.55 ? 2 : 1;         // 初生稍长，散开后缩成一点
+                const cx = Math.round(g.x), cy = Math.round(g.y);
+                rnCtx.fillStyle = g.pal[lv];
+                for (let k = 0; k < bar; k++){
+                    rnCtx.fillRect(cx - arm - k, cy, 1, 1);
+                    rnCtx.fillRect(cx + arm + k, cy, 1, 1);
+                }
+                // 内侧一道更淡的余波，错开半拍，泛开感更轻
+                const inner = Math.max(1, Math.round(g.r*0.5));
+                if (inner < arm){
+                    rnCtx.fillStyle = g.pal[Math.min(FW_LV, lv+1)];
+                    rnCtx.fillRect(cx - inner, cy, 1, 1);
+                    rnCtx.fillRect(cx + inner, cy, 1, 1);
+                }
+                if (g.r < 1.6){                            // 刚落下的一点亮芯
+                    rnCtx.fillStyle = g.pal[0];
+                    rnCtx.fillRect(cx, cy - 1, 1, 1);
+                }
+                // 一点点水花：只在初生那两帧，两粒斜上溅起再落回，抛物线收尾
+                // 不新增对象、不扩半径，免得把干净的水纹搅成噪点
+                if (g.r < 2.4){
+                    const h = Math.round(2*Math.sin(Math.PI*(g.r - 0.8)/1.6));
+                    rnCtx.fillStyle = g.pal[0];
+                    rnCtx.fillRect(cx - 1, cy - 1 - h, 1, 1);
+                    rnCtx.fillRect(cx + 1, cy - 1 - h, 1, 1);
+                    if (h > 0){
+                        rnCtx.fillStyle = g.pal[Math.min(FW_LV, lv+1)];
+                        rnCtx.fillRect(cx, cy - 2 - h, 1, 1);   // 顶端一点更淡的碎光
+                    }
+                }
+            }
+            rnRaf = requestAnimationFrame(loop);
+        };
+        rnRaf = requestAnimationFrame(loop);
+    }
+
+    /* ---------------- 效果统一调度：下拉多选，可叠加 ---------------- */
+    const FX_DEFS = [
+        {key:'fireworks', canvas:'fnFireworks', start:startFireworks, stop:stopFireworks, resize:fwResize, raf:()=>fwRaf},
+        {key:'petals',    canvas:'fnPetals',    start:startPetals,    stop:stopPetals,    resize:ptResize, raf:()=>ptRaf},
+        {key:'stars',     canvas:'fnStars',     start:startStars,     stop:stopStars,     resize:stResize, raf:()=>stRaf},
+        {key:'rain',      canvas:'fnRain',      start:startRain,      stop:stopRain,      resize:rnResize, raf:()=>rnRaf}
+    ];
+    const fxSet = {fireworks:true, petals:false, stars:false, rain:false};
+    function fxCount(){ return FX_DEFS.filter(d => fxSet[d.key]).length; }
+    function stopFx(){ FX_DEFS.forEach(d => d.stop()); }
+    function startFx(){
+        stopFx();
+        FX_DEFS.forEach(d => { $(d.canvas).hidden = !fxSet[d.key]; });
+        if (!fwEnabled) return;
+        FX_DEFS.forEach(d => { if (fxSet[d.key]) d.start(); });
+    }
+    // 勾选单项：只启停这一层，其他正在跑的效果不闪断
+    function applyFxOne(key){
+        const d = FX_DEFS.filter(x => x.key === key)[0];
+        if (!d) return;
+        $(d.canvas).hidden = !fxSet[key];
+        if (!fwEnabled || !fxSet[key]){ d.stop(); return; }
+        if (d.raf() === null) d.start();
+    }
+    function setFxPop(open){
+        $('fnFxPop').hidden = !open;
+        $('fnFxSel').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function syncFxBar(){
+        $('fnFxSel').textContent = '▾ 特效 ' + fxCount() + ' / ' + FX_DEFS.length;
+        const b = $('fnFwToggle');
+        b.textContent = fwEnabled ? '✦ 开 / ON' : '✦ 关 / OFF';
+        b.classList.toggle('off', !fwEnabled);
+        $('fnFxPop').querySelectorAll('.fx-opt').forEach(el => {
+            const on = !!fxSet[el.dataset.fx];
+            el.classList.toggle('on', on);
+            el.querySelector('.dia').textContent = on ? '◈' : '◇';
+        });
+    }
+    $('fnFxSel').addEventListener('click', e => {
+        e.stopPropagation();
+        setFxPop($('fnFxPop').hidden);
+    });
+    $('fnFxPop').addEventListener('click', e => {
+        const opt = e.target.closest && e.target.closest('.fx-opt');
+        if (!opt) return;
+        const k = opt.dataset.fx;
+        fxSet[k] = !fxSet[k];
+        syncFxBar();
+        if (fxSet[k]){
+            const kind = 'fx'+k[0].toUpperCase()+k.slice(1);
+            sfxLast[kind] = performance.now();   // 标志音刚响，环境音隔一会儿再来
+            sfx(kind);
+        } else sfx('key');
+        if ($('finaleMask').classList.contains('open')) applyFxOne(k);
+    });
+    $('fnFwToggle').addEventListener('click', () => {
+        fwEnabled = !fwEnabled;
+        syncFxBar();
+        if ($('finaleMask').classList.contains('open')) startFx();
+    });
+    $('fnSfxBtn').addEventListener('click', () => setSfx(!sfxOn));
+    syncFxBar();
+    window.addEventListener('resize', () => {
+        if (!$('finaleMask').classList.contains('open')) return;
+        FX_DEFS.forEach(d => { if (fxSet[d.key] && d.raf() !== null) d.resize(); });
+    });
+    // 钟鸣开场：点开时间胶囊与「再看一遍」共用，字幕重播时音效也跟着铺一次
+    function finaleIntro(){
+        // 连点时先掐掉仍在响的上一记长音，免得两记 1.8s 钟鸣叠成一片
+        sfxLive.slice().forEach(n => { try{ n.stop(); }catch(_){} });
+        sfxLive.length = 0;
+        sfx('finale');
+        // 开场先让钟鸣铺开，压住进场那朵烟花的一记 pop，免得同频段糊在一起
+        sfxLast.fwPop = performance.now();
+    }
+    function openFinale(){
+        if (unlocked.size < Object.keys(ACHS).length) return;
+        $('achMask').classList.remove('open');
+        $('finaleBtn').hidden = true;
+        $('finaleMask').classList.add('open');
+        finaleIntro();
+        playFinale();
+        startFx();
+    }
+    function playFinale(){
+        clearTimeout(finaleTimer);
+        finalePlaying = true;
+        const lines = finaleLines();
+        const body = $('fnBody');
+        body.innerHTML = ''; $('fnGrid').innerHTML = '';
+        let i = 0;
+        const step = () => {
+            if (i < lines.length){
+                const d = document.createElement('div');
+                d.className = 'fn-line ' + lines[i][1];
+                d.textContent = lines[i][0] || '\u00a0';
+                body.appendChild(d);
+                i++;
+                $('finaleCard').scrollTop = $('finaleCard').scrollHeight;
+                finaleTimer = setTimeout(step, 165);
+            } else {
+                finalePlaying = false;             // 播完后再点正文不再重绘、不闪烁
+                $('fnGrid').innerHTML = finaleGrid();
+            }
+        };
+        step();
+    }
+    function skipFinale(){
+        if (!finalePlaying) return;                // 仅播放中允许跳过
+        clearTimeout(finaleTimer);
+        finalePlaying = false;
+        $('fnBody').innerHTML = finaleLines().map(l =>
+            '<div class="fn-line '+l[1]+'">'+(l[0] || '&nbsp;')+'</div>').join('');
+        $('fnGrid').innerHTML = finaleGrid();
+    }
+    function closeFinale(){
+        clearTimeout(finaleTimer);
+        finalePlaying = false;
+        stopFx();
+        setFxPop(false);
+        $('finaleMask').classList.remove('open');
+        showArchive();
+    }
+    $('finaleBtn').addEventListener('click', openFinale);
+    $('fnBack').addEventListener('click', closeFinale);
+    $('fnReplay').addEventListener('click', () => { finaleIntro(); playFinale(); });
+    $('fnBody').addEventListener('click', skipFinale);
+    $('finaleMask').addEventListener('click', e => {
+        if (!$('fnFxPop').hidden && !$('fnFxBar').contains(e.target)) setFxPop(false);
+        if (e.target === $('finaleMask')) closeFinale();
+    });
+
+    let savedTheme = 'matrix';
+    try{ savedTheme = localStorage.getItem(THEME_STORE) || 'matrix'; }catch(e){}
+    applyTheme(savedTheme);
+
+    /* ---------------- 原有时钟 ---------------- */
+    function tickClock(){ $('clock').textContent = fmtTime(new Date()); }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // 单位表：fixed 走毫秒累加，calendar 走历法增减（自动处理大小月/闰年）
+    const UNITS = {
+        sec:   {label:'秒',   ms:1000},
+        min:   {label:'分钟', ms:60000},
+        hour:  {label:'小时', ms:3600000},
+        day:   {label:'天',   ms:86400000},
+        month: {label:'个月', calendar:'month'},
+        year:  {label:'年',   calendar:'year'}
+    };
+    const history = [];
+    let busy = false, finished = false, task = null, uiTimer = null, waitTimer = null, uiRaf = null;
+
+    /* 所有单行式 ERR 统一成与「无效的跃迁时长」同族的登记块：
+       红色 err 首行 + 详请 logline + 锚点 logline + ABORT 收尾
+       tail 可换掉默认的「该坐标不在时间轴上」，供已看懂笔迹、只是精度不够的驳回使用 */
+    function errBlock(label, detail, anchor, tail){
+        return '<span class="err">[ ERR ] '+esc(label)+'</span>' +
+               '<div class="logline">'+detail+(tail === undefined ? ' · 该坐标不在时间轴上' : tail)+'</div>' +
+               '<div class="logline">当前锚点 '+fmtDate(anchor || new Date())+' · 因果律不予签发</div>' +
+               '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
+    }
+
+    /* ---------------- 2.0：回溯请求（负时长）只计算、不执行 ---------------- */
+    // 输入负数 → 算出对应过去时刻并给出警告；不启动计时、不写存档、不计入记录
+    function showPastWarn(v, key, depart){
+        const u = UNITS[key];
+        const back = calcArrive(depart, v, key);
+        const o = $('output');
+        o.className = '';
+        if (!isFinite(back.date.getTime())){
+            o.innerHTML = errBlock('回溯点超出可计算时间范围', '回溯点未登记', depart);
+            sfx('err');
+            return;
+        }
+        o.innerHTML =
+            '<span class="warn">[ WARN ] 时间不接受撤回</span>' +
+            '<div class="logline">已计算回溯点 <span class="hl">'+fmtDate(back.date)+'</span>（'+v+' '+u.label+'）</div>' +
+            '<div class="logline">当前锚点 '+fmtDate(depart)+' · 因果律拒绝逆向解</div>' +
+            (back.clampFrom ? '<div class="logline warn">[ CAL ] 日号 '+back.clampFrom+' 超出目标月，回溯点已夹取至月末 '+back.date.getDate()+' 日</div>' : '') +
+            '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
+        sfx('warn');
+        unlockAch('noreturn', {back:back.date, amount:v, label:u.label, clampFrom:back.clampFrom});
+        grantArriveSpecials(back.date);
+    }
+    // 指定抵达日落在过去：同样只算时间点、只警告，不启动计时
+    function showDatePastWarn(back, depart){
+        const o = $('output');
+        o.className = '';
+        o.innerHTML =
+            '<span class="warn">[ WARN ] 时间不接受撤回</span>' +
+            '<div class="logline">已计算回溯点 <span class="hl">'+fmtDate(back)+'</span>（指定抵达日）</div>' +
+            '<div class="logline">当前锚点 '+fmtDate(depart)+' · 因果律拒绝逆向解</div>' +
+            '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
+        sfx('warn');
+        unlockAch('noreturn', {back:back, label:''});
+    }
+    function renderHist(){
+        $('histList').innerHTML = history.length
+            ? history.map(h => '<li><span>'+h.target+'</span><span>'+h.arrive+'</span></li>').join('')
+            : '<li><span>暂无记录，等待首次跃迁…</span><span>—</span></li>';
+    }
+    renderHist();
+
+    function saveTask(){ try{ localStorage.setItem(STORE, JSON.stringify(task)); }catch(e){} }
+    function clearTask(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+    function loadTask(){ try{ return JSON.parse(localStorage.getItem(STORE) || 'null'); }catch(e){ return null; } }
+
+    // 计算目标时刻：历法增减 + 月末夹取，避免 1/31+1月→3/3、闰日+1年→3/1
+    // 返回 {date, clampFrom}；clampFrom>0 表示原日号超出目标月，已夹到月末
+    function calcArrive(depart, v, key){
+        const u = UNITS[key], d = new Date(depart.getTime()), dom = d.getDate();
+        if (u.calendar === 'month' || u.calendar === 'year'){
+            const base = new Date(depart.getTime());
+            base.setDate(1);   // 先归到 1 号，杜绝 setFullYear/setMonth 的日溢出
+            base.setFullYear(base.getFullYear() + (u.calendar === 'year'  ? v : 0),
+                             base.getMonth()    + (u.calendar === 'month' ? v : 0), 1);
+            const last = calDate(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+            d.setFullYear(base.getFullYear(), base.getMonth(), Math.min(dom, last));
+            return {date:d, clampFrom: dom > last ? dom : 0};
+        }
+        d.setTime(d.getTime() + v * u.ms);
+        return {date:d, clampFrom:0};
+    }
+    function fmtRemain(ms){
+        const t = Math.floor(Math.max(0,ms)/1000);
+        const d = Math.floor(t/86400), h = Math.floor(t%86400/3600), m = Math.floor(t%3600/60), s = t%60;
+        return (d>0 ? d+'天 ' : '') + pad(h)+':'+pad(m)+':'+pad(s);
+    }
+    function fmtSpan(ms){
+        const t = Math.round(ms/1000);
+        const d = Math.floor(t/86400), h = Math.floor(t%86400/3600), m = Math.floor(t%3600/60), s = t%60;
+        return (d>0 ? d+'天' : '') + (h>0 ? h+'小时' : '') + (m>0 ? m+'分' : '') + s + '秒';
+    }
+    // 启动倒计时专用：数字与单位之间统一留一个空格（19 秒 / 1 分 40 秒）
+    function fmtCountdown(ms){
+        const t = Math.round(ms/1000);
+        const d = Math.floor(t/86400), h = Math.floor(t%86400/3600), m = Math.floor(t%3600/60), s = t%60;
+        const parts = [];
+        if (d > 0) parts.push(d+' 天');
+        if (h > 0) parts.push(h+' 小时');
+        if (m > 0) parts.push(m+' 分');
+        parts.push(s+' 秒');
+        return parts.join(' ');
+    }
+
+    /* ---------------- 4.0：六套主题各自的进度条形态 ---------------- */
+    // 形态只由 HTML 结构与 CSS 呈现，进度值统一写成容器上的 --pct
+    const PG_KEY = {matrix:'a', cyber:'b', amber:'c', neon:'d', ice:'e', blood:'f'};
+    function pgKey(){
+        return PG_KEY[document.documentElement.getAttribute('data-theme')] || 'a';
+    }
+    function progressHtml(){
+        const wave = '<svg class="wave" viewBox="0 0 200 14" preserveAspectRatio="none">' +
+            '<path d="M0 7 Q 12.5 1 25 7 T 50 7 T 75 7 T 100 7 T 125 7 T 150 7 T 175 7 T 200 7"/></svg>';
+        return {
+            a: Array(40).fill('<i class="cell"></i>').join(''),
+            b: '<div class="scan"></div><div class="fx-fill"></div><div class="fx-ghost"></div>' +
+               '<div class="fx-head"></div><div class="fx-sweep"></div>',
+            c: wave + '<div class="fx-wave">'+wave+'</div>',
+            d: '<div class="fx-fill"></div><div class="fx-head"></div>',
+            e: '<div class="line"><div class="fx-fill"></div><div class="fx-head"></div></div><div class="minor"></div>',
+            f: '<div class="fx-fill"></div><div class="fx-head"></div>'
+        }[pgKey()];
+    }
+    function syncProgress(pct){
+        const p = $('progress'); if (!p) return;
+        p.style.setProperty('--pct', pct);
+        const cells = p.querySelectorAll('.cell');
+        if (!cells.length) return;
+        const n = Math.round(parseFloat(pct) / 100 * cells.length);
+        // 逐帧推进时只在跨过一格才改 className，避免每帧重写 40 个节点
+        if (p.dataset.n === String(n)) return;
+        p.dataset.n = String(n);
+        cells.forEach((el, i) => {
+            el.className = 'cell' + (i < n ? ' lit' : (i === n && n > 0 && n < cells.length ? ' cur' : ''));
+        });
+    }
+
+    // 等待界面：一切进度都由「目标时间戳 - 当前时间戳」实时计算，不做累加，零漂移
+    function renderWaiting(resumed){
+        const arrive = new Date(task.arriveMs), depart = new Date(task.departMs);
+        $('output').className = '';
+        $('output').innerHTML =
+            '正在穿越时空，请稍候...' +
+            '<div class="prog-pct"><span class="pct-side">已跃迁 </span><span class="hl" id="pct">0.000000%</span><span class="pct-side"> · 时空曲率稳定</span></div>' +
+            '<div class="progress" id="progress" data-pg="'+pgKey()+'">'+progressHtml()+'</div>' +
+            '<div class="logline">[ 00 ] 跃迁引擎启动 · 目标 <span class="hl">'+task.target+'</span></div>' +
+            '<div class="logline">[ WARM ] 时光机正在预热 · 启动倒计时 <span class="hl" id="warm">'+fmtCountdown(task.spanMs)+'</span></div>' +
+            '<div class="logline">出发 '+fmtDate(depart)+' → 抵达 <span class="hl">'+fmtDate(arrive)+'</span></div>' +
+            (task.clampFrom ? '<div class="logline warn">[ CAL ] 日号 '+task.clampFrom+' 超出目标月，已夹取至月末 '+arrive.getDate()+' 日 · 时序不偏移</div>' : '') +
+            (task.dateMode ? '<div class="logline">[ DATE ] 指定抵达日已锁定 · 以本机时区为准</div>' : '') +
+            (resumed ? '<div class="logline warn">[ RESUME ] 已从本机时钟恢复跃迁进度</div>' : '');
+        delete $('output').dataset.gate;
+        $('btn').disabled = true;
+        $('btn').textContent = '执行穿越程序'; $('btn').classList.remove('ready');
+        $('abort').hidden = false;
+        if (!resumed) sfx('launch');
+        updateUI();
+    }
+
+    function updateUI(){
+        if (!task || finished) return;
+        const now = Date.now(), remain = task.arriveMs - now;
+        if (remain <= 0){ finish(); return; }
+        const ratio = (now - task.departMs) / task.spanMs;
+        const pct = (ratio*100).toFixed(6)+'%';
+        syncProgress(pct);
+        const pctEl = $('pct'); if (pctEl && pctEl.textContent !== pct) pctEl.textContent = pct;
+        const warm = $('warm');
+        if (warm){ const t = fmtCountdown(remain); if (warm.textContent !== t) warm.textContent = t; }
+    }
+
+    // 严格按到达时间戳等待：分段挂载避免单次定时器溢出，每段重新用 Date.now() 校准
+    function armWait(){
+        const remain = task.arriveMs - Date.now();
+        if (remain <= 0){ finish(); return; }
+        waitTimer = setTimeout(armWait, Math.min(remain, MAX_DELAY));
+    }
+
+    // 进度条按渲染帧推进：仍由「目标时间戳 - 当前时间戳」实时算，不做累加、零漂移。
+    // 六位小数文本与倒计时保持每秒一次，避免逐帧刷屏；后台标签页 rAF 自动暂停，
+    // 抵达结算仍由 armWait 的目标时间戳负责，回来后按本机时钟续接。
+    function updateBar(){
+        if (!task || finished) return;
+        const ratio = (Date.now() - task.departMs) / task.spanMs;
+        syncProgress((Math.max(0, Math.min(1, ratio)) * 100).toFixed(6) + '%');
+        uiRaf = requestAnimationFrame(updateBar);
+    }
+    function startTimers(){
+        clearInterval(uiTimer); clearTimeout(waitTimer);
+        if (uiRaf) cancelAnimationFrame(uiRaf);
+        uiTimer = setInterval(updateUI, 1000);
+        uiRaf = requestAnimationFrame(updateBar);
+        armWait();
+    }
+
+    function finish(){
+        if (finished) return;
+        finished = true;
+        clearInterval(uiTimer); clearTimeout(waitTimer);
+        if (uiRaf) cancelAnimationFrame(uiRaf); uiRaf = null;
+        clearTask();
+        const drift = Date.now() - task.arriveMs; // 相对理论抵达时刻的实际偏差
+        let extra = '';
+        grantSpecial(task.v, task.target, task.spanMs);   // 存档续接的补结算兜底，不重复弹
+        grantArriveSpecials(new Date(task.arriveMs));
+        if (task.key === 'year' && task.v >= 100) extra += '<div class="logline">[ NOTE ] 长距跃迁完成，返程票已自动作废。</div>';
+        $('output').innerHTML =
+            (task.dateMode ? '恭喜你成功穿越到 <span class="hl">'+task.target+'</span>！'
+                           : '恭喜你成功穿越到 '+task.target+'后！') +
+            '<div class="logline">出发 '+fmtDate(new Date(task.departMs))+'</div>' +
+            '<div class="logline">抵达 <span class="hl">'+fmtDate(new Date(task.arriveMs))+'</span></div>' +
+            '<div class="logline">实际等待 '+fmtSpan(task.spanMs)+' · 时钟偏差 <span class="hl">+'+drift+'ms</span></div>' +
+            '<div class="logline">抵达坐标 <span class="hl">'+task.code+'</span> · 生命体征正常</div>' + extra;
+        $('output').className = 'success';
+        sfx('arrive');
+        sessionStats.arrived++;          // 真实抵达次数，不受展示列表上限影响
+        history.unshift({target:task.target, arrive:fmtDate(new Date(task.arriveMs))});
+        if (history.length > 5) history.pop();   // 展示列表只留最近 5 条
+        renderHist();
+        bumpAchievement();
+        busy = false; $('btn').disabled = false; $('abort').hidden = true;
+    }
+
+    function abort(){
+        const t = task;
+        clearInterval(uiTimer); clearTimeout(waitTimer);
+        if (uiRaf) cancelAnimationFrame(uiRaf); uiRaf = null;
+        clearTask(); finished = true; busy = false; task = null;
+        sessionStats.aborted++;
+        if (t) unlockAch('unfinished', {
+            target:t.target,
+            remain:fmtRemain(t.arriveMs - Date.now())
+        });
+        $('btn').disabled = false; $('abort').hidden = true;
+        $('output').innerHTML = '<span class="warn">[ ABORT ] 跃迁已紧急中止，未计入跃迁记录。</span>';
+        $('output').className = '';
+        sfx('abort');
+    }
+
+    /* ---------------- 2.0：01 区「时长 / 日期」并列切换 ---------------- */
+    let mode = 'span';
+    function setMode(m){
+        mode = m;
+        const isDate = m === 'date';
+        $('tabSpan').classList.toggle('active', !isDate);
+        $('tabDate').classList.toggle('active', isDate);
+        $('tabSpan').setAttribute('aria-selected', String(!isDate));
+        $('tabDate').setAttribute('aria-selected', String(isDate));
+        $('rowSpan').hidden = isDate;
+        $('rowDate').hidden = !isDate;
+        $('dateHint').hidden = !isDate;
+        $('modeLabel').textContent = isDate ? '请选择抵达日期与时间：' : '请输入穿越时长与单位：';
+    }
+    $('tabSpan').addEventListener('click', () => setMode('span'));
+    $('tabDate').addEventListener('click', () => setMode('date'));
+
+    /* ---------------- 2.0：自绘选择层，仿原生三段式但完全跟随主题 ---------------- */
+    // 原生 <select> 与 <input type="datetime-local"> 仅作为隐藏值容器，业务逻辑照旧读它们的 value
+    const UNIT_KEYS = Object.keys(UNITS);
+    let pickKind = '';
+    let cal = {y:0, m:0, d:0, h:0, min:0};
+    let calView = 'cal';          // cal / year / month / clock
+    let clockMode = 'h';          // h / m
+    let clockTmp = {h:0, min:0};
+    let yearBase = 0;
+    let freeAnchor = null;        // 打开弹层时锁定的预设，硬性，不随写入 / 确定漂移
+    let freeShown  = null;        // 五格当前应显示的值
+    let freeBounced = false;      // 最近一次结算是否回弹过，输入时清零
+    let freePendingErr = false;   // 输错过、还没被用户确认看到，失焦不清
+
+    function openPick(kind){
+        pickKind = kind;
+        if (kind === 'unit'){
+            $('pickHead').hidden = false;
+            $('pickHead').textContent = '[ SELECT / 时间单位 ]';
+            renderUnitPick();
+        } else {
+            $('pickHead').hidden = true;
+            loadCal(); calView = 'cal'; yearBase = cal.y;
+            freeAnchor = calSegs(); freeShown = freeAnchor.slice();
+            freeBounced = false; freePendingErr = false;
+            renderDatePick();
+        }
+        $('pickMask').classList.add('open');
+    }
+    function closePick(){
+        $('pickMask').classList.remove('open');
+        pickKind = '';
+        freeBounced = false;
+        freePendingErr = false;
+        setFreeMsg('');
+    }
+    function renderUnitPick(){
+        const cur = $('unit').value || 'sec';
+        $('pickBody').innerHTML = '<div class="pick-list">' +
+            UNIT_KEYS.map(k =>
+                '<button type="button" class="pick-item'+(k === cur ? ' on' : '')+'" data-k="'+k+'">' +
+                '<span class="dot"></span><span>'+UNITS[k].label+'</span>' +
+                '<span class="k">'+k.toUpperCase()+'</span></button>').join('') +
+            '</div><div class="pick-hint">单击选定 · Esc 或点空白处取消</div>';
+    }
+    // 低年份安全构造：new Date(y,...) 会把 0–99 年自动映射到 19xx，
+    // 改用 setFullYear 绕开，让 0001–0099 也按真正的公元年份算星期 / 月末
+    function calDate(y, m, d){
+        const t = new Date(0);
+        t.setFullYear(y, m, d === undefined ? 1 : d);
+        t.setHours(0, 0, 0, 0);
+        return t;
+    }
+    function clampYearBase(){ yearBase = Math.max(4, Math.min(9996, yearBase)); }
+    function loadCal(){
+        const raw = $('datePick').value;
+        const base = raw ? new Date(raw) : new Date();
+        const b = isFinite(base.getTime()) ? base : new Date();
+        cal = {y:b.getFullYear(), m:b.getMonth(), d:b.getDate(), h:b.getHours(), min:b.getMinutes()};
+        const last = calDate(cal.y, cal.m + 1, 0).getDate();
+        if (cal.d > last) cal.d = last;
+    }
+    function calValue(){ return String(cal.y).padStart(4,'0')+'-'+pad(cal.m+1)+'-'+pad(cal.d)+'T'+pad(cal.h)+':'+pad(cal.min); }
+    function calLabel(){ return String(cal.y).padStart(4,'0')+'-'+pad(cal.m+1)+'-'+pad(cal.d)+' '+pad(cal.h)+':'+pad(cal.min); }
+    function calHero(inner, cls, interactive){
+        let body = inner, extra = '';
+        if (interactive){
+            body = '<span class="hero-line">' +
+                   '<button type="button" class="seg on" data-view="year">'+String(cal.y).padStart(4,'0')+' 年</button>' +
+                   ' ' +
+                   '<button type="button" class="seg on" data-view="month">'+pad(cal.m+1)+' 月</button>' +
+                   ' '+pad(cal.d)+' 日</span>' +
+                   '<button type="button" class="clock-jump" data-view="clock" aria-label="调整时刻" title="点此调整时刻">'+pad(cal.h)+':'+pad(cal.min)+'</button>';
+            extra = ' hero-main';
+        }
+        return '<div class="cal-hero"><div class="big '+(cls || '')+extra+'">'+body+'</div></div>';
+    }
+    function calFoot(cancelAct, okLabel){
+        return '<div class="cal-foot">' +
+            '<button type="button" class="cancel" data-act="'+cancelAct+'">取消 / ESC</button>' +
+            '<button type="button" class="ok" data-act="ok">'+okLabel+'</button></div>';
+    }
+    // 日期网格：周一起排 / 选中 / 过去态，点某日即选定
+    function calGridHtml(){
+        const first = (calDate(cal.y, cal.m, 1).getDay() + 6) % 7;   // 周一开头
+        const last = calDate(cal.y, cal.m + 1, 0).getDate();
+        const today = new Date();
+        const today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+        let cells = '';
+        for (let i = 0; i < first; i++) cells += '<span class="cal-day blank"></span>';
+        for (let d = 1; d <= last; d++){
+            const past = calDate(cal.y, cal.m, d).getTime() < today0;
+            cells += '<button type="button" class="cal-day'+(d === cal.d ? ' sel' : '')+(past ? ' past' : '')+
+                     '" data-d="'+d+'">'+d+'</button>';
+        }
+        return '<div class="cal-grid">' +
+            ['一','二','三','四','五','六','日'].map(x => '<span class="cal-wd">'+x+'</span>').join('') + cells +
+            '</div>';
+    }
+    // 上方日历区单独成块：五格输入时只刷这一块，不重建输入框，焦点与光标不丢
+    function calTopHtml(){
+        return calHero('', '', true) +
+            '<div class="cal-nav">' +
+                '<button type="button" data-nav="-1" aria-label="上个月">‹</button>' +
+                '<span class="cal-title">' +
+                    '<button type="button" class="jump" data-view="month" title="点此选择月份">'+pad(cal.m+1)+' 月</button>' +
+                '</span>' +
+                '<button type="button" data-nav="1" aria-label="下个月">›</button>' +
+            '</div>' + calGridHtml();
+    }
+    function renderDatePick(){
+        if (calView === 'year') return renderYearView();
+        if (calView === 'month') return renderMonthView();
+        if (calView === 'clock') return renderClockView();
+        // 日历态重绘后，五格显示与日历保持一致，旧错误提示随之收起
+        if (freeShown) freeShown = calSegs();
+        freePendingErr = false;
+        $('pickBody').innerHTML =
+            '<div id="calTop">' + calTopHtml() + '</div>' +
+            '<div class="cal-free">' +
+                '<div class="free-seg">' +
+                    '<input type="text" id="fy" data-free-seg="4" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="年" value="'+freeVals()[0]+'"><i>-</i>' +
+                    '<input type="text" id="fmo" data-free-seg="2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="月" value="'+freeVals()[1]+'"><i>-</i>' +
+                    '<input type="text" id="fd" data-free-seg="2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="日" value="'+freeVals()[2]+'"><i class="sp"> </i>' +
+                    '<input type="text" id="fh" data-free-seg="2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="时" value="'+freeVals()[3]+'"><i>:</i>' +
+                    '<input type="text" id="fmi" data-free-seg="2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="分" value="'+freeVals()[4]+'">' +
+                '</div>' +
+            '</div><div class="free-err" id="freeErr"></div>' +
+            calFoot('cancel', '确定 / OK');
+    }
+    // 年份滚轮：竖排七项，选中放大高亮，‹ › 一次移七年
+    function renderYearView(){
+        clampYearBase();   // 保证七项都落在 0001–9999，不出现 0 或公元前年份
+        let list = '';
+        for (let y = yearBase - 3; y <= yearBase + 3; y++)
+            list += '<button type="button" class="cal-year'+(y === cal.y ? ' on' : '')+
+                    '" data-y="'+y+'">'+String(y).padStart(4,'0')+'</button>';
+        $('pickBody').innerHTML =
+            calHero(pad(cal.m+1)+'月'+pad(cal.d)+'日') +
+            '<div class="cal-nav">' +
+                '<button type="button" data-yshift="-7" aria-label="前七年">‹</button>' +
+                '<span class="cal-title">[ YEAR / 年份 ]</span>' +
+                '<button type="button" data-yshift="7" aria-label="后七年">›</button>' +
+            '</div>' +
+            '<div class="cal-years">' + list + '</div>' +
+            '<div class="cal-foot"><button type="button" class="cancel" data-view="cal">← 返回日历</button></div>' +
+            '<div class="pick-hint">点年份即选定，月历会同步夹取日号</div>';
+    }
+    // 月份直选：12 个固定值一屏放得下，不像年份需要滚轮翻页
+    function renderMonthView(){
+        let list = '';
+        for (let m = 1; m <= 12; m++)
+            list += '<button type="button" class="cal-month'+(m === cal.m + 1 ? ' on' : '')+
+                    '" data-m="'+m+'">'+pad(m)+' 月</button>';
+        $('pickBody').innerHTML =
+            calHero(pad(cal.m+1)+'月'+pad(cal.d)+'日') +
+            '<div class="cal-nav solo"><span class="cal-title">[ MONTH / 月份 ]</span></div>' +
+            '<div class="cal-months">' + list + '</div>' +
+            '<div class="cal-foot"><button type="button" class="cancel" data-view="cal">← 返回日历</button></div>' +
+            '<div class="pick-hint">点月份即选定，日号会夹取至该月月末</div>';
+    }
+    function clockNum(a, r, label, attr, v, cls){
+        const sel = v === (clockMode === 'h' ? clockTmp.h : clockTmp.min) ? ' sel' : '';
+        return '<button type="button" class="clock-num '+(cls || '')+sel+
+               '" style="--a:'+a+'deg;--r:'+r+'px" data-'+attr+'="'+v+'">'+label+'</button>';
+    }
+    // 时钟表盘：时模式外圈 0-11 时 / 内圈 12-23 时，分模式 60 格，指针 + 实心选中点
+    // 大号时:分本身是两个输入框，可直接敲；表盘支持按住拖动（pointer 事件）
+    function heroInputs(){
+        return '<input type="number" class="hero-time'+(clockMode === 'h' ? '' : ' dim')+'" id="heroH" ' +
+               'data-clock-input="h" min="0" max="23" value="'+pad(clockTmp.h)+'" aria-label="时">' +
+               ':<input type="number" class="hero-time'+(clockMode === 'm' ? '' : ' dim')+'" id="heroM" ' +
+               'data-clock-input="m" min="0" max="59" value="'+pad(clockTmp.min)+'" aria-label="分">';
+    }
+    function clockAreaHtml(){
+        const isH = clockMode === 'h';
+        const val = isH ? clockTmp.h : clockTmp.min;
+        let nums = '', selA = 0, selR = 100;
+        if (isH){
+            for (let i = 0; i < 12; i++){
+                const a = i * 30;
+                nums += clockNum(a, 100, i === 0 ? '12' : i, 'h', i, '');       // 外圈 0-11 时
+                nums += clockNum(a, 68, pad(i + 12), 'h', i + 12, 'in');          // 内圈 12-23 时
+            }
+            selA = (val % 12) * 30; selR = val < 12 ? 100 : 68;
+        } else {
+            for (let i = 0; i < 60; i++){
+                const a = i * 6;
+                nums += i % 5 === 0
+                    ? clockNum(a, 100, pad(i), 'v', i, '')
+                    : clockNum(a, 100, '', 'v', i, 'dot');
+            }
+            selA = val * 6; selR = 100;
+        }
+        return '<div class="clock-cap" id="clockCap">'+(isH ? '[ HOUR / 时 ]' : '[ MINUTE / 分 ]')+'</div>' +
+               '<div class="clock-face" id="clockFace">' +
+                   '<div class="clock-hand" style="--rot:'+selA+'deg;--hr:'+selR+'px"></div>' + nums +
+               '</div>';
+    }
+    function renderClockFace(){
+        $('clockArea').innerHTML = clockAreaHtml();
+        syncHeroValue();
+    }
+    // 拖动过程中的局部刷新：只改指针角度与选中点，绝不重建 #clockFace
+    // 否则触摸手势隐式捕获的元素被移除，浏览器会发 pointercancel，拖一下就断
+    function updateClockFace(){
+        const isH = clockMode === 'h';
+        const val = isH ? clockTmp.h : clockTmp.min;
+        const face = $('clockFace');
+        if (face){
+            const hand = face.querySelector('.clock-hand');
+            if (hand){
+                hand.style.setProperty('--rot', (isH ? (val % 12) * 30 : val * 6)+'deg');
+                hand.style.setProperty('--hr', (isH ? (val < 12 ? 100 : 68) : 100)+'px');
+            }
+            face.querySelectorAll('.clock-num').forEach(n => {
+                const nv = Number(isH ? n.dataset.h : n.dataset.v);
+                n.classList.toggle('sel', Number.isFinite(nv) && nv === val);
+            });
+        }
+        syncHeroValue();
+    }
+    function syncHeroValue(){
+        const hh = $('heroH'), mm = $('heroM');
+        if (hh){ hh.value = pad(clockTmp.h); hh.classList.toggle('dim', clockMode !== 'h'); }
+        if (mm){ mm.value = pad(clockTmp.min); mm.classList.toggle('dim', clockMode !== 'm'); }
+    }
+    function renderClockView(){
+        $('pickBody').innerHTML =
+            calHero(heroInputs(), 'hero-clock') +
+            '<div id="clockArea">'+clockAreaHtml()+'</div>' +
+            calFoot('clock-cancel', '确定 / OK') +
+            '<div class="pick-hint">按住表盘可一路拖着调 · 上方时 / 分可直接敲或点切换</div>';
+    }
+    // 由指针坐标反算表盘值：12 点方向为 0 度，顺时针递增
+    function clockFromPoint(e){
+        const el = $('clockFace');
+        if (!el || !el.getBoundingClientRect) return false;
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width/2);
+        const dy = e.clientY - (r.top + r.height/2);
+        const dist = Math.hypot(dx, dy);
+        if (dist < 8) return false;
+        let a = Math.atan2(dx, -dy) * 180 / Math.PI;
+        if (a < 0) a += 360;
+        const scale = r.width / 236;   // 表盘设计尺寸 236，内圈分界 84
+        const before = clockMode === 'h' ? clockTmp.h : clockTmp.min;
+        if (clockMode === 'h'){
+            const idx = Math.round(a / 30) % 12;
+            clockTmp.h = (dist / scale < 84) ? idx + 12 : idx;
+        } else {
+            clockTmp.min = Math.round(a / 6) % 60;
+        }
+        return before !== (clockMode === 'h' ? clockTmp.h : clockTmp.min);
+    }
+    let dragging = false, dragMoved = false;
+    function setClockMode(m, focusIt){
+        clockMode = m;
+        renderClockFace();
+        if (focusIt){
+            const t = $(m === 'h' ? 'heroH' : 'heroM');
+            if (t && t.focus) t.focus();
+        }
+    }
+    function applyHeroInput(el){
+        const k = el.dataset.clockInput;
+        const n = Number(el.value);
+        if (!Number.isFinite(n)) return;
+        if (k === 'h'){ clockTmp.h = Math.min(23, Math.max(0, Math.floor(n))); clockMode = 'h'; }
+        else { clockTmp.min = Math.min(59, Math.max(0, Math.floor(n))); clockMode = 'm'; }
+        renderClockFace();
+        const hh = $('heroH'), mm = $('heroM');
+        if (k === 'h' && hh) hh.value = el.value;      // 不覆盖正在输入的原文
+        if (k === 'm' && mm) mm.value = el.value;
+    }
+    // 硬性预设：时刻拆成 5 个固定数字格，分隔符是删不掉的静态文本；
+    // 每格只能改自己的数字，整体骨架永远是一个合法完整时刻
+    const FREE_SEGS = [
+        {id:'fy',  max:4, label:'年份'}, {id:'fmo', max:2, label:'月份'},
+        {id:'fd',  max:2, label:'日号'}, {id:'fh',  max:2, label:'时刻'},
+        {id:'fmi', max:2, label:'分钟'}
+    ];
+    function freeSegs(){ return FREE_SEGS.map(s => $(s.id)); }
+    // 日历当前态对应的五格值
+    function calSegs(){
+        return [String(cal.y).padStart(4,'0'), pad(cal.m+1), pad(cal.d), pad(cal.h), pad(cal.min)];
+    }
+    // 重绘时五格显示什么：优先沿用已显示的值，否则用锁定的预设
+    function freeVals(){ return freeShown || freeAnchor || calSegs(); }
+    function setFreeMsg(text, bad){
+        const err = $('freeErr'); if (!err) return;
+        err.textContent = text || '';
+        err.className = text && !bad ? 'free-err ok' : 'free-err';
+    }
+    function sanitizeSeg(el, max){
+        const v = (el.value || '').replace(/\D/g,'').slice(0, max);
+        if (v !== el.value) el.value = v;
+        freeBounced = false;
+        freePendingErr = false;   // 用户已看过提示、重新敲数，错误状态作废
+        liveFree();
+    }
+    // 五格结算：位数不足一律左补零（年 / 月 / 日 / 时 / 分一视同仁），再按范围校验；
+    // 空 / 越界回弹到锁定的预设值（固定在打开弹层那一刻）
+    // live=true 用于输入过程中：不改写未敲满的输入框，逐字符输入不会被打断
+    function checkFree(live){
+        const pres = freeAnchor || calSegs(), els = freeSegs();
+        if (els.some(e => !e)) return null;
+        const rawVals = els.map(e => e.value || '');
+        // 删空 / 准备敲：静默等待，不再给「需 N 位数字」这类位数提示
+        if (live && rawVals.some(v => !v)) return {incomplete:true};
+        const short = rawVals.map((v, i) => v.length < FREE_SEGS[i].max);
+        const vals = rawVals.map((v, i) => v.padStart(FREE_SEGS[i].max, '0'));
+        const errs = [];
+        const push = (i, why, fallback) => errs.push({i:i, why:why, fallback:fallback});
+        if (!(+vals[0] >= 1 && +vals[0] <= 9999))
+            push(0, rawVals[0] ? '年份需在 0001–9999 之间 · 已回到预设' : '年份未填写 · 已回到预设');
+        if (!(+vals[1] >= 1 && +vals[1] <= 12)) push(1, '月份超出范围 · 已回到预设');
+        const lastDay = calDate(+vals[0], +vals[1], 0).getDate();
+        // 锚点日号可能不适合当前月（如锚点 31 日、当前 2 月），回弹时夹到该月月末，
+        // 否则会一直判非法、日历也会画出不存在的选中日
+        const dayFallback = String(Math.min(+pres[2], lastDay)).padStart(2,'0');
+        if (!(+vals[2] >= 1 && +vals[2] <= lastDay))
+            push(2, +dayFallback !== +pres[2]
+                ? '日号超出本月 · 已夹取至月末 ' + (+dayFallback) + ' 日'
+                : '日号超出范围 · 已回到预设', dayFallback);
+        if (!(+vals[3] <= 23)) push(3, '时刻超出范围 · 已回到预设');
+        if (!(+vals[4] <= 59)) push(4, '分钟超出范围 · 已回到预设');
+        // 未敲满的格补齐后越界：先给一条即时范围提示，但不回弹、不改 DOM、不动日历，
+        // 用户还能继续逐字符敲（如 25 → 252 → 2028）。若已有敲满格的确定错误，
+        // 以那个为准，走下面的即时回弹路径
+        const definite = errs.filter(e => !short[e.i]);
+        const pending = errs.filter(e => short[e.i]);
+        if (live && !definite.length && pending.length)
+            return {incomplete:true, msg:'[ ERR ] '+pending[0].why.replace(' · 已回到预设',' · 待补全')
+                                              .replace(' · 已夹取至月末',' · 待补全')};
+        const forced = new Set();
+        errs.forEach(e => {
+            vals[e.i] = e.fallback !== undefined ? e.fallback : pres[e.i];
+            forced.add(e.i);
+        });
+        els.forEach((el, i) => {
+            if (forced.has(i) || (!live && el.value !== vals[i])) el.value = vals[i];
+        });
+        freeShown = vals.slice();
+        return {incomplete:false, vals:vals, bounced:errs.length > 0,
+                reason: errs.length ? errs[0].why : ''};
+    }
+    // 只刷上方日历区，五格 DOM 原封不动，输入过程不会被打断
+    function syncCalFromFree(vals){
+        const v = vals.map(Number);
+        cal = {y:v[0], m:v[1]-1, d:v[2], h:v[3], min:v[4]};
+        yearBase = cal.y;
+        const top = $('calTop');
+        if (top) top.innerHTML = calTopHtml();
+    }
+    // 输入即实时反馈：短位数字自动补零参与结算，上方日历立刻跟着变
+    // 短位补齐后越界给「待补全」范围提示（不回弹、不打断）；删空静默等待
+    function liveFree(){
+        const r = checkFree(true);
+        if (!r){ setFreeMsg(''); return; }
+        if (r.incomplete){ setFreeMsg(r.msg || '', true); return; }
+        syncCalFromFree(r.vals);
+        if (r.bounced){
+            freeBounced = true; freePendingErr = true;
+            setFreeMsg('[ ERR ] '+r.reason, true);
+        } else {
+            setFreeMsg('[ DATE ] '+calLabel()+' · 点确定以确认', false);
+        }
+    }
+    // 失焦 / 确定时结算：半截数字补零、非法格回弹，并让日历与五格对齐
+    function settleFree(){
+        const r = checkFree(false);
+        if (!r){ freeBounced = false; return false; }
+        syncCalFromFree(r.vals);
+        if (r.bounced){
+            freeBounced = true; freePendingErr = true;
+            setFreeMsg('[ ERR ] '+r.reason, true);
+        } else freeBounced = false;   // 值已合法不代表用户看过刚才的错误
+        return r.bounced;
+    }
+    function applyClock(){
+        cal.h = clockTmp.h; cal.min = clockTmp.min;
+        calView = 'cal'; renderDatePick();
+    }
+    // 「确定」提交日历当前态（五格已实时同步）。
+    // 输入过程中曾经回弹报错的， settlements 后值已合法，也要先留一拍把 [ ERR ] 看清，
+    // 否则会自动回弹成合法值并静默提交，用户看不到自己输错过
+    function confirmCalView(){
+        settleFree();
+        if (freeBounced || freePendingErr){
+            freePendingErr = false;   // 留这一拍把 [ ERR ] 看清，再点确定才提交
+            return;
+        }
+        confirmCal();
+    }
+    function confirmCal(){
+        $('datePick').value = calValue();
+        $('dateBtn').textContent = calLabel();
+        closePick();
+        grantDateSpecials(new Date(calValue()));   // 确定后才解锁，与时长模式的生日编号对齐
+    }
+    function pickEscape(){
+        if (pickKind === 'date' && calView !== 'cal'){ calView = 'cal'; renderDatePick(); }
+        else closePick();
+    }
+    function pickEnter(){
+        if (pickKind !== 'date'){ closePick(); return; }
+        if (calView === 'clock') applyClock();
+        else if (calView !== 'cal'){ calView = 'cal'; renderDatePick(); }
+        else confirmCalView();
+    }
+    $('unitBtn').addEventListener('click', () => openPick('unit'));
+    $('dateBtn').addEventListener('click', () => openPick('date'));
+    $('pickMask').addEventListener('click', e => { if (e.target === $('pickMask')) pickEscape(); });
+
+    // 表盘拖动：按住不放可以一路连续调整，中途绝不重建表盘、绝不自动停下手式
+    document.addEventListener('pointerdown', e => {
+        if (pickKind !== 'date' || calView !== 'clock' || !$('clockFace')) return;
+        const onFace = e.target && (e.target.id === 'clockFace' ||
+            (e.target.closest && e.target.closest('.clock-face')));
+        if (!onFace) return;
+        dragging = true; dragMoved = false;
+        const face = $('clockFace');
+        if (face.setPointerCapture && e.pointerId !== undefined){
+            try{ face.setPointerCapture(e.pointerId); }catch(_){}
+        }
+        face.classList.add('dragging');
+        if (clockFromPoint(e)){ updateClockFace(); sfxThrottled('tick', 40); }
+        if (e.preventDefault) e.preventDefault();
+    });
+    document.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        dragMoved = true;
+        if (clockFromPoint(e)){ updateClockFace(); sfxThrottled('tick', 40); }
+    });
+    document.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        const face = $('clockFace');
+        if (face) face.classList.remove('dragging');
+        // 拖动过就保持当前模式，抬手后还能再按住接着调；纯点按才沿用原生「时→分」跳转
+        if (!dragMoved && clockMode === 'h') setClockMode('m');
+    });
+    document.addEventListener('pointercancel', () => {
+        dragging = false;
+        const face = $('clockFace');
+        if (face) face.classList.remove('dragging');
+    });
+    // 大号时/分输入框：直接敲数值，或点一下切换表盘模式
+    $('pickBody').addEventListener('input', e => {
+        if (e.target && e.target.dataset && e.target.dataset.clockInput) applyHeroInput(e.target);
+        else if (e.target && e.target.dataset && e.target.dataset.freeSeg)
+            sanitizeSeg(e.target, Number(e.target.dataset.freeSeg));
+    });
+    $('pickBody').addEventListener('focusout', e => {
+        if (e.target && e.target.dataset && e.target.dataset.freeSeg) settleFree();
+    });
+    $('pickBody').addEventListener('click', e => {
+        const b = e.target.closest('button, .seg, .hero-time');
+        if (!b) return;
+        const d = b.dataset;
+        if (pickKind === 'unit' && d.k){
+            $('unit').value = d.k;
+            $('unitBtn').textContent = UNITS[d.k].label;
+            closePick();
+            return;
+        }
+        if (pickKind !== 'date') return;
+        if (d.clockInput){ setClockMode(d.clockInput, true); return; }
+        if (d.view === 'year'){ calView = 'year'; yearBase = cal.y; renderYearView(); return; }
+        if (d.view === 'month'){ calView = 'month'; renderMonthView(); return; }
+        if (d.view === 'cal'){ calView = 'cal'; renderDatePick(); return; }
+        if (d.view === 'clock'){
+            clockTmp = {h:cal.h, min:cal.min}; clockMode = 'h';
+            calView = 'clock'; renderClockView(); return;
+        }
+        if (calView === 'year'){
+            if (d.yshift){ yearBase += Number(d.yshift); renderYearView(); }
+            else if (d.y !== undefined){
+                cal.y = Math.max(1, Math.min(9999, Number(d.y)));
+                const last = calDate(cal.y, cal.m + 1, 0).getDate();
+                if (cal.d > last) cal.d = last;
+                calView = 'cal'; yearBase = cal.y; renderDatePick();
+            }
+            return;
+        }
+        if (calView === 'month'){
+            if (d.m !== undefined){
+                cal.m = Number(d.m) - 1;
+                const last = calDate(cal.y, cal.m + 1, 0).getDate();
+                if (cal.d > last) cal.d = last;
+                yearBase = cal.y; calView = 'cal'; renderDatePick();
+            }
+            return;
+        }
+        if (calView === 'clock'){
+            if (d.h !== undefined){ clockTmp.h = Number(d.h); renderClockFace(); setClockMode('m'); }
+            else if (d.v !== undefined){ clockTmp.min = Number(d.v); renderClockFace(); }
+            else if (d.act === 'clock-cancel'){ calView = 'cal'; renderDatePick(); }
+            else if (d.act === 'ok') applyClock();
+            return;
+        }
+        if (d.nav){
+            const step = Number(d.nav);
+            // 到 0001 年 1 月 / 9999 年 12 月就停住，不绕到上一年末或 10000 年
+            if ((step < 0 && cal.y <= 1 && cal.m === 0) || (step > 0 && cal.y >= 9999 && cal.m === 11)) return;
+            cal.m += step;
+            if (cal.m < 0){ cal.m = 11; cal.y--; }
+            if (cal.m > 11){ cal.m = 0; cal.y++; }
+            cal.y = Math.max(1, Math.min(9999, cal.y));
+            const last = calDate(cal.y, cal.m + 1, 0).getDate();
+            if (cal.d > last) cal.d = last;
+            yearBase = cal.y; renderDatePick();
+        } else if (d.d){ cal.d = Number(d.d); renderDatePick(); }
+        else if (d.act === 'cancel') closePick();
+        else if (d.act === 'ok') confirmCalView();
+    });
+
+    // 日期模式：把所选时刻当抵达日，自动算出距今跨度，再按严格时序照常签发
+    // 不参与时长模式的解析、彩蛋与数字成就，两套输入互不干扰
+    function doDateTravel(){
+        if (busy) return;
+        const raw = $('datePick').value;   // "YYYY-MM-DDTHH:mm"，本地时区
+        const output = $('output');
+        if (!raw){
+            output.innerHTML = errBlock('未选择抵达时刻', '抵达时刻未登记');
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        const arrive = new Date(raw);      // 秒、毫秒自动补 0
+        const badDate = () => errBlock('无效的抵达时刻',
+            '输入 "<span class="hl">'+esc(raw)+'</span>" 未登记');
+        if (!isFinite(arrive.getTime())){
+            output.innerHTML = badDate();
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        // JS 会把 2 月 30 日顺延成 3 月 2 日；这里只认原生控件能选出的真实日期
+        const canonical = String(arrive.getFullYear()).padStart(4,'0')+'-'+pad(arrive.getMonth()+1)+'-'+pad(arrive.getDate())
+                        +'T'+pad(arrive.getHours())+':'+pad(arrive.getMinutes());
+        if (raw.slice(0,16) !== canonical){
+            output.innerHTML = badDate();
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        grantDateSpecials(arrive);        // 日期彩蛋与生日对齐，unlockAch 自带会话去重
+        const depart = new Date();
+        const spanMs = arrive.getTime() - depart.getTime();
+        if (spanMs <= 0){ showDatePastWarn(arrive, depart); return; }
+        if (!Number.isSafeInteger(spanMs) || spanMs > 8640000000000000 - depart.getTime()){
+            output.innerHTML = errBlock('超出可计算时间范围', '抵达点超出可计算边界', depart);
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        finished = false; busy = true;
+        task = {departMs:depart.getTime(), arriveMs:arrive.getTime(), spanMs:spanMs,
+                v:0, key:'sec', target:fmtDate(arrive), code:coord(), clampFrom:0,
+                dateMode:true};
+        sessionStats.signed++;
+        saveTask();
+        renderWaiting(false);
+        startTimers();
+    }
+
+    function travel(){
+        // 隐藏彩蛋先于总闸：不签发、不计入、不做任何笔迹判定
+        if ($('startCmd').value.trim() === EGG_CMD){ openEgg(); return; }
+        // 启动口令是总闸：未确认前不做任何笔迹判定、不弹任何成就、不写输出
+        if ($('startCmd').value.trim() !== '开始穿越'){
+            const output = $('output');
+            output.innerHTML =
+                '<span class="err">[ ERR ] 指令错误</span>' +
+                '<div class="logline">请输入 <span class="hl">开始穿越</span> · 未签发指令不予受理</div>' +
+                '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 因果律不予签发</div>' +
+                '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        achBatch = [];
+        try{ mode === 'date' ? doDateTravel() : doTravel(); }
+        finally{ flushAchBatch(); achBatch = null; }
+    }
+    // 输入框改为 text 后，自行复刻 number 框的数值写法白名单
+    // 避免 0x10 / 5 秒 等原本会被浏览器净化的串被 Number 误解析成合法值
+    const NUMERIC_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+    // ^ / 上标数字与根号（√ 族 / sqrt）同属「写出来的算式」，一律不代算；
+    // 只作归类，不再单独挂成就
+    const ARITH_RE = /[+\-*/×÷\^⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ√∛∜]|sqrt/i;
+    // 算式不进入时序计算，输出一段与回溯警告对仗的登记块
+    function isArithmetic(raw){
+        return !!raw && !NUMERIC_RE.test(raw) && ARITH_RE.test(raw);
+    }
+    function esc(s){
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    // 唯一例外：1000-7 额外弹一次成就
+    function grantArithmetic(raw){
+        if (raw === '1000-7') unlockAch('arithmetic', {raw:raw});
+    }
+    function doTravel(){
+        if (busy) return;
+        const raw = $('amount').value.trim();
+        grantExponent(raw);    // 确属指数写法才触发「幂写光阴」，先看笔迹，再判时序
+        grantArithmetic(raw);  // 1000-7 的例外，先看笔迹
+        grantDateText(raw);    // 时长框里写出日期彩蛋（含负数符号归一化），同样先看笔迹
+        grantSignedSpecial(raw); // 纯数字梗的负数写法，只看笔迹、不签发
+        // 仅合法数值写法才整体转 Number；parseInt 会截成 1，不能用
+        const v = NUMERIC_RE.test(raw) ? Number(raw) : NaN;
+        const key = $('unit').value;
+        const output = $('output');
+
+        // 什么都没写：单独一段登记块，不与「写了但无效」混用同一句
+        if (!raw){
+            output.innerHTML =
+                '<span class="err">[ ERR ] 未填写跃迁时长</span>' +
+                '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 刻度尚未落笔</div>' +
+                '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>';
+            output.className = '';
+            sfx('err');
+            return;
+        }
+        // 沿用原有校验：非数值 / 零值 / 非安全整数均不支持（零值另有专属驳回块）
+        // 安全整数可避免 v*u.ms 在毫秒换算时丢失精度
+        // 写了但无效：与回溯警告、不予验算同款的登记块，原式高亮并转义
+        const invalidBlock = raw => errBlock('无效的跃迁时长',
+            '输入 "<span class="hl">'+esc(raw)+'</span>" 未登记');
+        // 笔迹是合法数值、也看懂了，只是精度不够（小数或超出安全整数范围）：与「未登记」分开说
+        const precisionBlock = raw => errBlock('刻度超出可登记精度',
+            '输入 "<span class="hl">'+esc(raw)+'</span>" 已登记', undefined, ' · 时序仅登记安全整数刻度');
+        // 零跨度：笔迹看懂了、也专门发「零刻度」成就，不再说「未登记」
+        const zeroBlock = raw => errBlock('零跨度不予签发',
+            '输入 "<span class="hl">'+esc(raw)+'</span>" 已登记', undefined, ' · 光阴不肯从零起算，却记下了这一笔');
+        if (!Number.isFinite(v) || !Number.isSafeInteger(v)){
+            const precision = Number.isFinite(v) && !Number.isSafeInteger(v) && NUMERIC_RE.test(raw);
+            output.innerHTML = isArithmetic(raw)
+                ? '<span class="warn">[ REFUSE ] 不予验算</span>' +
+                  '<div class="logline">式子 "<span class="hl">'+esc(raw)+'</span>" 已登记 · 时间不代算，只认笔迹。</div>' +
+                  '<div class="logline">当前锚点 '+fmtDate(new Date())+' · 因果律不受理算式</div>' +
+                  '<div class="logline">[ ABORT ] 跃迁已取消，未计入记录。</div>'
+                : (precision ? precisionBlock(raw) : invalidBlock(raw));
+            output.className = '';
+            sfx(isArithmetic(raw) ? 'refuse' : 'err');
+            grantProbe(raw, v);
+            // 负的非整数同样是回溯请求（此前被安全整数校验顺带挡下），一并计算回溯点
+            if (v < 0 && Number.isFinite(v)){
+                const back = calcArrive(new Date(), v, key).date;
+                if (isFinite(back.getTime())){
+                    unlockAch('noreturn', {back:back, amount:v, label:UNITS[key].label});
+                    grantArriveSpecials(back);
+                }
+            }
+            return;
+        }
+        // 负时长 = 回溯请求：只算时间点并警告，绝不启动计时
+        if (v < 0){ showPastWarn(v, key, new Date()); return; }
+        if (v === 0){
+            output.innerHTML = zeroBlock(raw);
+            output.className = '';
+            sfx('err');
+            grantProbe(raw, v);
+            unlockAch('zero', {raw:raw});
+            return;
+        }
+        const u = UNITS[key];
+        const target = '+'+v+' '+u.label;
+        const depart = new Date();
+        const res = calcArrive(depart, v, key);
+        const arrive = res.date;
+        const spanMs = arrive.getTime() - depart.getTime();
+        if (!isFinite(arrive.getTime()) || spanMs <= 0){
+            output.innerHTML = errBlock('超出可计算时间范围', '抵达点超出可计算边界', depart);
+            output.className = '';
+            sfx('err');
+            return;
+        }
+
+        finished = false; busy = true;
+        task = {departMs:depart.getTime(), arriveMs:arrive.getTime(), spanMs:spanMs,
+                v:v, key:key, target:target, code:coord(), clampFrom:res.clampFrom};
+        sessionStats.signed++;
+        saveTask();
+        renderWaiting(false);
+        grantArriveSpecials(arrive);
+        const specialLog = grantSpecial(v, target, spanMs);
+        if (specialLog) output.innerHTML += specialLog;
+        startTimers();
+    }
+
+    // 页面重新打开：按本机时钟续接；若离开期间已抵达，直接结算
+    function restore(){
+        const t = loadTask();
+        if (!t || !isFinite(t.arriveMs) || !isFinite(t.departMs)) return;
+        if (Date.now() >= t.arriveMs){
+            task = t; finished = false; busy = true;
+            $('output').innerHTML = '<span class="logline">[ RESUME ] 检测到未结算跃迁，正在核对本机时钟…</span>';
+            finish();
+            return;
+        }
+        task = t; finished = false; busy = true;
+        renderWaiting(true);
+        startTimers();
+    }
+    restore();
+
+    ['amount','startCmd','unit','datePick'].forEach(id => $(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') travel();
+    }));
+    // 4.0 启动口令引导：A 明示写在 placeholder，C 状态全在输入框之外。
+    // 只在未签发的初始态更新 output；等待中 / 已结算的结果块不会被覆写
+    const GATE_STANDBY = '<div class="standby"><span class="tag">&gt; STANDBY</span> · 01 设定 → 02 口令 → 执行</div>';
+    const GATE_READY   = '<div class="ready-line"><span class="tag">&gt; READY</span> · 口令已验 · 点「▸ 签发跃迁」执行</div>';
+    function syncGate(){
+        const ok = $('startCmd').value.trim() === '开始穿越';
+        if (!busy){
+            $('btn').textContent = ok ? '▸ 签发跃迁' : '执行穿越程序';
+            $('btn').classList.toggle('ready', ok);
+        }
+        const out = $('output');
+        if (!busy && (!task || out.dataset.gate)){
+            out.className = '';
+            out.innerHTML = ok ? GATE_READY : GATE_STANDBY;
+            out.dataset.gate = ok ? 'ready' : 'standby';
+        }
+    }
+    $('startCmd').addEventListener('input', syncGate);
+    syncGate();
+</script>
+
+</body>
+</html>
